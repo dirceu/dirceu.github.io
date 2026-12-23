@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="{{ site.Language.LanguageCode }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}{{ site.Params.name }}{{ else }}{{ partial "title.html" . }}{{ end }} · dirceu.info</title>
+  <meta name="author" content="{{ site.Params.name }}">
+  <meta name="description" content="{{ .Summary | plainify | htmlUnescape | truncate 170 | default site.Params.description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="/lakeside/heart.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" href="/index.xml" title="{{ site.Title }}">
+  {{- hugo.Generator }}
+  {{- template "_internal/schema.html" . }}
+  {{- template "_internal/opengraph.html" . }}
+  {{- template "_internal/twitter_cards.html" . }}
+  <script>
+    {{- /* Keep the reader's previous Paper theme setting. */ -}}
+    let night = matchMedia('(prefers-color-scheme: dark)').matches;
+    try {
+      const saved = localStorage.getItem('dark');
+      if (saved !== null) night = saved === 'true';
+    } catch {}
+    document.documentElement.classList.toggle('dark', night);
+  </script>
+  <link rel="preload" href="/lakeside/jersey.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/lakeside/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  {{- with resources.Get "lakeside.css" | minify }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+  {{- with resources.Get "lakeside.js" | minify }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a href="/" class="logo"><img src="/lakeside/heart.svg" width="33" height="30" alt="">dirceu.info</a>
+      <nav id="menu" aria-label="Main">
+        {{- range site.Menus.main }}
+          <a href="{{ .URL }}"{{ if or (eq $.RelPermalink .URL) (and (eq .URL "/posts/") (eq $.Section "posts")) }} aria-current="page"{{ end }}>{{ .Name }}</a>
+        {{- end }}
+      </nav>
+      <div class="controls">
+        <button hidden id="sound" aria-label="Sound effects" title="Sound effects" aria-pressed="false">
+          {{ partial "icon.html" "muted" }}{{ partial "icon.html" "sound" }}
+        </button>
+        <button hidden id="theme" aria-label="Night mode" title="Night mode" aria-pressed="false">
+          {{ partial "icon.html" "moon" }}{{ partial "icon.html" "sun" }}
+        </button>
+        <button hidden id="menu-toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu">
+          {{ partial "icon.html" "menu" }}{{ partial "icon.html" "close" }}
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">{{ block "main" . }}{{ end }}</main>
+  <footer class="wrap site-footer">
+    <span>© {{ now.Year }} {{ site.Params.name }}</span>
+    <nav aria-label="Elsewhere">
+      <a rel="me" href="https://github.com/{{ site.Params.github }}">GitHub</a>
+      <a rel="me" href="https://twitter.com/{{ site.Params.twitter }}">Twitter</a>
+      <a rel="me" href="https://linkedin.com/in/{{ site.Params.linkedin }}">LinkedIn</a>
+      <a rel="alternate" href="/index.xml">RSS</a>
+    </nav>
+  </footer>
+</body>
+</html>

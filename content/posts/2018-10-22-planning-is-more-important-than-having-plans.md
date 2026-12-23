@@ -1,4 +1,5 @@
 ---
+item: book
 title: "Planning is more important than having plans"
 date: 2018-10-22
 ---

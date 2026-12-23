@@ -1,4 +1,5 @@
 ---
+item: flame
 title: "The floor is lava!"
 date: 2018-10-28
 ---

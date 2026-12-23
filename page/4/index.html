@@ -1,358 +1,165 @@
 <!doctype html>
-
-
-
-
-
-
-
-<html
-  class="not-ready lg:text-base"
-  style="--bg:#faf8f1"
-  lang="en-us"
-  dir="ltr"
-><head>
-  <meta charset="utf-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1, shrink-to-fit=no"
-  />
-
-  
-  <title>@dirceu</title>
-
-  
-  <meta name="theme-color" />
-
-  
-  <meta
-    name="description"
-    content="A personal blog"
-  />
-  <meta name="author" content="Dirceu Pereira Tiegs" /><link rel="preload stylesheet" as="style" href="https://dirceu.info/main.min.css" />
-
-  
-  <link rel="preload" as="image" href="https://dirceu.info/theme.png" />
-
-  <link rel="preload" as="image" href="https://www.gravatar.com/avatar/ea03ba48f7041d9bf675a067806d9d76?s=160&amp;d=identicon" />
-
-  <link rel="preload" as="image" href="https://dirceu.info/twitter.svg" /><link rel="preload" as="image" href="https://dirceu.info/github.svg" /><link rel="preload" as="image" href="https://dirceu.info/linkedin.svg" /><link rel="preload" as="image" href="https://dirceu.info/rss.svg" />
-
-  
-
-  
-  <link
-    rel="icon"
-    href="https://dirceu.info/favicon.ico"
-  />
-  <link
-    rel="apple-touch-icon"
-    href="https://dirceu.info/apple-touch-icon.png"
-  />
-
-  <meta name="generator" content="Hugo 0.158.0">
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dirceu Pereira Tiegs · dirceu.info</title>
+  <meta name="author" content="Dirceu Pereira Tiegs">
+  <meta name="description" content="Dirceu Pereira Tiegs writes about AI, books, video games and life in Toronto.">
+  <link rel="canonical" href="https://dirceu.info/">
+  <link rel="icon" href="/lakeside/heart.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" href="/index.xml" title="@dirceu"><meta name="generator" content="Hugo 0.158.0">
   <meta itemprop="name" content="@dirceu">
+  <meta itemprop="description" content="Dirceu Pereira Tiegs writes about AI, books, video games and life in Toronto.">
   <meta itemprop="datePublished" content="2025-05-02T00:00:00+00:00">
-  <meta itemprop="dateModified" content="2025-05-02T00:00:00+00:00"><meta property="og:url" content="https://dirceu.info/">
+  <meta itemprop="dateModified" content="2025-05-02T00:00:00+00:00">
+  <meta itemprop="image" content="https://dirceu.info/lakeside/day.webp"><meta property="og:url" content="https://dirceu.info/">
   <meta property="og:site_name" content="@dirceu">
   <meta property="og:title" content="@dirceu">
+  <meta property="og:description" content="Dirceu Pereira Tiegs writes about AI, books, video games and life in Toronto.">
   <meta property="og:locale" content="en_us">
   <meta property="og:type" content="website">
+    <meta property="og:image" content="https://dirceu.info/lakeside/day.webp">
 
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://dirceu.info/lakeside/day.webp">
   <meta name="twitter:title" content="@dirceu">
-<link
-    rel="alternate"
-    type="application/rss&#43;xml"
-    href="https://dirceu.info/index.xml"
-    title="@dirceu"
-  />
-  <link rel="canonical" href="https://dirceu.info/" />
-</head>
-<body
-    class="bg-(--bg) text-black antialiased duration-200 ease-out [-webkit-tap-highlight-color:transparent] dark:text-white"
-  ><header
-  class="mx-auto flex h-[4.5rem] max-w-(--w) px-8 whitespace-nowrap lg:justify-center"
->
-  <div class="relative z-50 flex items-center ltr:mr-auto rtl:ml-auto">
-    <a
-      class="-translate-y-[1px] text-2xl font-medium"
-      href="https://dirceu.info/"
-      >@dirceu</a
-    >
-    <div
-      class="btn-dark text-[0px] ltr:ml-4 rtl:mr-4 h-6 w-6 shrink-0 cursor-pointer [background:url(./theme.png)_left_center/_auto_theme('spacing.6')_no-repeat] [transition:_background-position_0.4s_steps(5)] dark:[background-position:right]"
-      role="button"
-      aria-label="Dark"
-    ></div>
-  </div>
+  <meta name="twitter:description" content="Dirceu Pereira Tiegs writes about AI, books, video games and life in Toronto.">
 
-  <div
-    class="btn-menu relative z-50 flex h-[4.5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden ltr:-mr-8 rtl:-ml-8"
-    role="button"
-    aria-label="Menu"
-  ></div>
-
-  <script>
-    
-    const htmlClass = document.documentElement.classList;
-    setTimeout(() => {
-      htmlClass.remove('not-ready');
-    }, 10);
-
-    
-    const btnMenu = document.querySelector('.btn-menu');
-    btnMenu.addEventListener('click', () => {
-      htmlClass.toggle('open');
-    });
-
-    
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    const lightBg = '#faf8f1'.replace(/"/g, '');
-    const setDark = (isDark) => {
-      metaTheme.setAttribute('content', isDark ? '#000' : lightBg);
-      htmlClass[isDark ? 'add' : 'remove']('dark');
-      localStorage.setItem('dark', isDark);
-    };
-
-    
-    const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
-    if (htmlClass.contains('dark')) {
-      setDark(true);
-    } else {
-      const darkVal = localStorage.getItem('dark');
-      setDark(darkVal ? darkVal === 'true' : darkScheme.matches);
-    }
-
-    
-    darkScheme.addEventListener('change', (event) => {
-      setDark(event.matches);
-    });
-
-    
-    const btnDark = document.querySelector('.btn-dark');
-    btnDark.addEventListener('click', () => {
-      setDark(localStorage.getItem('dark') !== 'true');
-    });
+  <script>let night = matchMedia('(prefers-color-scheme: dark)').matches;
+    try {
+      const saved = localStorage.getItem('dark');
+      if (saved !== null) night = saved === 'true';
+    } catch {}
+    document.documentElement.classList.toggle('dark', night);
   </script>
+  <link rel="preload" href="/lakeside/jersey.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/lakeside/dm-sans.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/lakeside.min.css"><script defer src="/lakeside.min.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap topbar">
+      <a href="/" class="logo"><img src="/lakeside/heart.svg" width="33" height="30" alt="">dirceu.info</a>
+      <nav id="menu" aria-label="Main">
+          <a href="/" aria-current="page">Home</a>
+          <a href="/posts/">Writing</a>
+          <a href="/about/">About</a>
+          <a href="/now/">Now</a>
+      </nav>
+      <div class="controls">
+        <button hidden id="sound" aria-label="Sound effects" title="Sound effects" aria-pressed="false">
+          <svg aria-hidden="true" class="icon muted" width="24" height="24"><use href="/lakeside/items.svg#muted"></use></svg><svg aria-hidden="true" class="icon sound" width="24" height="24"><use href="/lakeside/items.svg#sound"></use></svg>
+        </button>
+        <button hidden id="theme" aria-label="Night mode" title="Night mode" aria-pressed="false">
+          <svg aria-hidden="true" class="icon moon" width="24" height="24"><use href="/lakeside/items.svg#moon"></use></svg><svg aria-hidden="true" class="icon sun" width="24" height="24"><use href="/lakeside/items.svg#sun"></use></svg>
+        </button>
+        <button hidden id="menu-toggle" aria-controls="menu" aria-expanded="false" aria-label="Menu">
+          <svg aria-hidden="true" class="icon menu" width="24" height="24"><use href="/lakeside/items.svg#menu"></use></svg><svg aria-hidden="true" class="icon close" width="24" height="24"><use href="/lakeside/items.svg#close"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main id="main">
 
-  <div
-    class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full flex-col justify-center bg-(--bg) pb-16 duration-200 select-none lg:static lg:h-auto lg:flex-row lg:bg-transparent! lg:pb-0 lg:transition-none"
-  ><nav
-      class="lg:ml-12 lg:flex lg:flex-row lg:items-center lg:space-x-10 rtl:space-x-reverse"
-    ><a
-        class="block text-center text-xl leading-[5rem] lg:text-base lg:font-normal"
-        href="/about/"
-        >Who?</a
-      ><a
-        class="block text-center text-xl leading-[5rem] lg:text-base lg:font-normal"
-        href="/now/"
-        >Now</a
-      ></nav><nav
-      class="mt-12 flex justify-center space-x-10 lg:mt-0 lg:items-center ltr:lg:ml-14 rtl:space-x-reverse rtl:lg:mr-14 dark:invert"
-    >
-      <a
-        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-        style="--url: url(./twitter.svg)"
-        href="https://twitter.com/dirceu"
-        target="_blank"
-        rel="me"
-      >twitter</a>
-      <a
-        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-        style="--url: url(./github.svg)"
-        href="https://github.com/dirceu"
-        target="_blank"
-        rel="me"
-      >github</a>
-      <a
-        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-        style="--url: url(./linkedin.svg)"
-        href="https://linkedin.com/in/dirceu"
-        target="_blank"
-        rel="me"
-      >linkedin</a>
-      <a
-        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-        style="--url: url(./rss.svg)"
-        href="https://dirceu.info/index.xml"
-        target="_blank"
-        rel="alternate"
-      >rss</a>
+  <section class="wrap writing" aria-labelledby="list-title">
+    <div class="heading">
+        <h1 id="list-title"><svg aria-hidden="true" class="icon book" width="24" height="24"><use href="/lakeside/items.svg#book"></use></svg>All posts</h1><a href="/posts/" class="more">All posts <svg aria-hidden="true" class="icon arrow" width="24" height="24"><use href="/lakeside/items.svg#arrow"></use></svg></a>
+    </div>
+    <ul class="entries">
+        <li>
+          <a href="/posts/2017-11-29-blank-slate/">
+            <svg aria-hidden="true" class="icon scroll" width="24" height="24"><use href="/lakeside/items.svg#scroll"></use></svg>
+            <span>Blank slate</span>
+            <time datetime="2017-11-29">Nov 29, 2017</time>
+            <svg aria-hidden="true" class="icon right" width="24" height="24"><use href="/lakeside/items.svg#right"></use></svg>
+          </a>
+        </li>
+        <li>
+          <a href="/posts/2017-11-26-travel-light/">
+            <svg aria-hidden="true" class="icon scroll" width="24" height="24"><use href="/lakeside/items.svg#scroll"></use></svg>
+            <span>Travel light</span>
+            <time datetime="2017-11-26">Nov 26, 2017</time>
+            <svg aria-hidden="true" class="icon right" width="24" height="24"><use href="/lakeside/items.svg#right"></use></svg>
+          </a>
+        </li>
+        <li>
+          <a href="/posts/2017-11-25-improving-my-mood/">
+            <svg aria-hidden="true" class="icon scroll" width="24" height="24"><use href="/lakeside/items.svg#scroll"></use></svg>
+            <span>Improving my mood</span>
+            <time datetime="2017-11-25">Nov 25, 2017</time>
+            <svg aria-hidden="true" class="icon right" width="24" height="24"><use href="/lakeside/items.svg#right"></use></svg>
+          </a>
+        </li>
+        <li>
+          <a href="/posts/2017-11-24-319-2/">
+            <svg aria-hidden="true" class="icon scroll" width="24" height="24"><use href="/lakeside/items.svg#scroll"></use></svg>
+            <span>Quote from Nov 24, 2017</span>
+            <time datetime="2017-11-24">Nov 24, 2017</time>
+            <svg aria-hidden="true" class="icon right" width="24" height="24"><use href="/lakeside/items.svg#right"></use></svg>
+          </a>
+        </li>
+        <li>
+          <a href="/posts/2017-11-24-answers-questions/">
+            <svg aria-hidden="true" class="icon scroll" width="24" height="24"><use href="/lakeside/items.svg#scroll"></use></svg>
+            <span>Answers questions</span>
+            <time datetime="2017-11-24">Nov 24, 2017</time>
+            <svg aria-hidden="true" class="icon right" width="24" height="24"><use href="/lakeside/items.svg#right"></use></svg>
+          </a>
+        </li>
+        <li>
+          <a href="/posts/2017-11-22-advice-to-myself/">
+            <svg aria-hidden="true" class="icon scroll" width="24" height="24"><use href="/lakeside/items.svg#scroll"></use></svg>
+            <span>Advice to myself</span>
+            <time datetime="2017-11-22">Nov 22, 2017</time>
+            <svg aria-hidden="true" class="icon right" width="24" height="24"><use href="/lakeside/items.svg#right"></use></svg>
+          </a>
+        </li>
+        <li>
+          <a href="/posts/2017-11-21-defining-the-problem/">
+            <svg aria-hidden="true" class="icon scroll" width="24" height="24"><use href="/lakeside/items.svg#scroll"></use></svg>
+            <span>Defining the problem</span>
+            <time datetime="2017-11-21">Nov 21, 2017</time>
+            <svg aria-hidden="true" class="icon right" width="24" height="24"><use href="/lakeside/items.svg#right"></use></svg>
+          </a>
+        </li>
+        <li>
+          <a href="/posts/2017-11-19-special/">
+            <svg aria-hidden="true" class="icon scroll" width="24" height="24"><use href="/lakeside/items.svg#scroll"></use></svg>
+            <span>Special</span>
+            <time datetime="2017-11-19">Nov 19, 2017</time>
+            <svg aria-hidden="true" class="icon right" width="24" height="24"><use href="/lakeside/items.svg#right"></use></svg>
+          </a>
+        </li>
+        <li>
+          <a href="/posts/2017-11-18-298-2/">
+            <svg aria-hidden="true" class="icon scroll" width="24" height="24"><use href="/lakeside/items.svg#scroll"></use></svg>
+            <span>Quote from Nov 18, 2017</span>
+            <time datetime="2017-11-18">Nov 18, 2017</time>
+            <svg aria-hidden="true" class="icon right" width="24" height="24"><use href="/lakeside/items.svg#right"></use></svg>
+          </a>
+        </li>
+        <li>
+          <a href="/posts/2017-11-18-wanting-more/">
+            <svg aria-hidden="true" class="icon scroll" width="24" height="24"><use href="/lakeside/items.svg#scroll"></use></svg>
+            <span>Wanting more</span>
+            <time datetime="2017-11-18">Nov 18, 2017</time>
+            <svg aria-hidden="true" class="icon right" width="24" height="24"><use href="/lakeside/items.svg#right"></use></svg>
+          </a>
+        </li>
+    </ul>
+      <nav class="pager" aria-label="More posts"><a href="/page/3/">← Newer posts</a><a class="older" href="/page/5/">Older posts →</a>
+      </nav>
+  </section>
+</main>
+  <footer class="wrap site-footer">
+    <span>© 2026 Dirceu Pereira Tiegs</span>
+    <nav aria-label="Elsewhere">
+      <a rel="me" href="https://github.com/dirceu">GitHub</a>
+      <a rel="me" href="https://twitter.com/dirceu">Twitter</a>
+      <a rel="me" href="https://linkedin.com/in/dirceu">LinkedIn</a>
+      <a rel="alternate" href="/index.xml">RSS</a>
     </nav>
-  </div>
-</header>
-<main
-      class="prose prose-neutral dark:prose-invert relative mx-auto min-h-[calc(100vh-9rem)] max-w-(--w) px-8 pt-14 pb-16"
-    >
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!"></h2>
-  <section><blockquote>
-<p>Every day is a blank slate for what I need to do. If something I was supposed to get done yesterday didn’t get done yesterday, it’s not automatically on my mind for today. Today’s mind is a clear mind, not yesterday’s remnants.</p>
-</blockquote>
-<p>Jason Fried</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Nov 29, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-11-29-blank-slate/"
-    ></a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!"></h2>
-  <section><blockquote>
-<p>&ldquo;The higher you want to climb, the lighter you have to travel.&rdquo;</p>
-</blockquote>
-<p>Krishnamurti</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Nov 26, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-11-26-travel-light/"
-    ></a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Improving my mood</h2>
-  <section><p>I&rsquo;m getting better at detecting my mood through mindfulness; I&rsquo;m still noticing it on a small subset of cases, but it&rsquo;s improving! The trick is simple, but hard to execute: I just stop and think &ldquo;<em>what am I feeling right now?</em>&rdquo; and then asking &ldquo;<em>why?</em>&rdquo; until I get to the root cause.</p>
-<p>Sometimes, noticing is enough for things to improve.</p>
-<p>Other times, I just realize that I&rsquo;m slightly dehydrated or sleepy, and I need water or a nap (or both!).</p>
-<p>There are a few times, though, that I&rsquo;m sad or angry about something that&rsquo;s happening; this has been going on more and more recently due to some health issues in the family, and this is trickier for me to notice and much harder to fix. When I do realize this is happening, there are two actions I take to improve my mood that work extremely well in just a few minutes.</p>
-<h3 id="writing-down-3-things-im-grateful-for">Writing down 3 things I&rsquo;m grateful for</h3>
-<p>This is pretty self-explanatory: you pick up a notebook / blank file and write down three things you&rsquo;re grateful for on that day.</p>
-<p>I try to always think about different things, depending on the situation. If I&rsquo;m thinking about health issues, I like to remind myself that I&rsquo;m breathing well (I usually take that for granted, even though I live with asthma); if I&rsquo;m thinking about a fight with someone, I remember they are alive and well. All things considered, I also like to remember that <strong>I</strong> am alive and well.</p>
-<p>The tricky part here is to not just write this quickly and move on, but to actually <em>feel</em> it. This is not a to-do list item, put some heart to it!</p>
-<h3 id="wishing-other-people-to-be-happy">Wishing other people to be happy</h3>
-<p>This is extremely effective and super quick to do. It&rsquo;s something that I first found via Tim Ferriss and have used by myself and with the help of the Calm iOS app.</p>
-<p>Here is what you do: you think about someone you love, and repeat (in your head) the following mantra:</p>
-<p>&ldquo;<em>I wish you to be happy. I wish you to be safe. I wish you to be healthy. I wish you to be at peace.</em>&rdquo;</p>
-<p>Then, think about someone difficult, and repeat the same mantra. <em>Feel</em> the words. Feel the meaning. Let yourself really get into that mindset.</p>
-<p>Last by not least, think about <strong>yourself</strong> and repeat the same mantra. Love yourself.</p>
-<hr>
-<p>This is it. I hope it helps!</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Nov 25, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-11-25-improving-my-mood/"
-    >Improving my mood</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!"></h2>
-  <section><blockquote>
-<p>&ldquo;If you’re living in a world of supposed-to’s, then you’re living in hell.&rdquo;</p>
-</blockquote>
-<p>Neil Strauss</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Nov 24, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-11-24-319-2/"
-    ></a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!"></h2>
-  <section><blockquote>
-<p>&ldquo;Good-tier people go after answers, great-tier people go after questions.&rdquo;</p>
-</blockquote>
-<p>@MecaYilmazoglu</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Nov 24, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-11-24-answers-questions/"
-    ></a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Advice to myself</h2>
-  <section><p>I read a lot. I have had periods in my life in which I read hundreds of non-fiction books per year, writing notes about them, trying to apply them, and trying to absorb them. Sometimes I go back through my notes of advice for life, work, and relationships and I inevitably think <em>&ldquo;damn, that could have helped me just yesterday with X and last week with Y! If only I could keep this in mind&hellip;&rdquo;</em>.</p>
-<p>This is a really hard problem. Just like math teachers that regularly play the lottery, we are really bad at both a) remembering useful advice and b) applying it in different domains.</p>
-<p>Inspired by Derek Sivers &ldquo;do directives&rdquo; I recently started iterating over some advice for myself, compiled from what I learned in many different ways. I read it every morning, and I change it a little bit from time to time, depending on what do I need or what doesn&rsquo;t serve me anymore. Below is the current incarnation of it, as of November 22nd, 2017.</p>
-<p>The content itself might not make sense or be helpful to you as they are to me, but the <strong>practice</strong> of writing this down and evaluating on a daily basis has been a very powerful tool in keeping myself happy, healthy, and even productive in a very difficult period of my life. Try it yourself!</p>
-<h3 id="advice-to-myself">Advice to myself</h3>
-<ul>
-<li>The past doesn&rsquo;t matter and the future is not here yet. Focus on the present moment.</li>
-<li>Lower your expectations and be grateful for what is.</li>
-<li>You can&rsquo;t <strong>make</strong> yourself happy; you can only <strong>let</strong> yourself be happy.</li>
-<li>Disregard physical posessions. Freedom and health are the most valuable things you can &ldquo;have&rdquo;.</li>
-<li>New information, new games, new books, new gadgets&hellip; you already have more than enough to be informed and entertained for years.</li>
-<li>Eat meat and vegetables. Drink water. Walk. You don&rsquo;t need much effort to be healthy.</li>
-<li>Ask yourself: &ldquo;Have I simplified enough?&rdquo;</li>
-<li>Ask yourself: “Does this bring me joy?”</li>
-<li>Everything is impermanent. Everyone will die. Nothing matters. Have fun!</li>
-</ul>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Nov 22, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-11-22-advice-to-myself/"
-    >Advice to myself</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!"></h2>
-  <section><blockquote>
-<p>&ldquo;If I had an hour to save the world, I would spend 59 minutes defining the problem &amp; one minute finding the solution.&rdquo;</p>
-</blockquote>
-<p>Albert Einstein</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Nov 21, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-11-21-defining-the-problem/"
-    ></a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!"></h2>
-  <section><p><img src="/images/1504538203-20170904.png" alt=""></p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Nov 19, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-11-19-special/"
-    ></a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!"></h2>
-  <section><blockquote>
-<p>&ldquo;John Maynard Keynes predicted that in the future we&rsquo;d only work 15 hours a week because he didn&rsquo;t anticipate that we&rsquo;d all be mentally ill.&rdquo;</p>
-</blockquote>
-<p>Ron Charles</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Nov 18, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-11-18-298-2/"
-    ></a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!"></h2>
-  <section><p><img src="/images/dt170328.gif" alt=""></p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Nov 18, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-11-18-wanting-more/"
-    ></a
-  >
-</section><nav class="mt-14 flex"><a class="btn not-prose" href="/page/3/"
-    >←Prev Page</a
-  ><a class="btn not-prose ml-auto" href="/page/5/"
-    >Next Page→</a
-  ></nav></main><footer
-  class="mx-auto flex h-[4.5rem] max-w-(--w) items-center px-8 text-xs tracking-wider uppercase opacity-60"
->
-  <a class="link mx-6" href="https://gohugo.io/" rel="noopener" target="_blank"
-    >powered by hugo️️</a
-  >️
-</footer>
+  </footer>
 </body>
 </html>
