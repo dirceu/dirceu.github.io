@@ -1,4 +1,5 @@
 ---
+aliases: ["/posts/2025-04-24-how-i-use-ai/"]
 title: "My AI setup"
 date: 2025-04-24
 ---

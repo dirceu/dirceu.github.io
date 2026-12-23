@@ -1,0 +1,21 @@
+{{ define "main" }}
+  <article class="article">
+    {{- if eq .Section "posts" }}
+      <a class="back" href="/posts/">← All posts</a>
+    {{- end }}
+    <h1>{{ partial "title.html" . }}</h1>
+    {{- if eq .Section "posts" }}
+      <div class="byline">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+        · {{ site.Params.name }} · {{ .ReadingTime }} min read
+      </div>
+    {{- end }}
+    <div class="prose">{{ .Content }}</div>
+    {{- if eq .Section "posts" }}
+      <nav class="pager" aria-label="More posts">
+        {{- with .NextInSection }}<a href="{{ .RelPermalink }}">← {{ partial "title.html" . }}</a>{{ end }}
+        {{- with .PrevInSection }}<a class="older" href="{{ .RelPermalink }}">{{ partial "title.html" . }} →</a>{{ end }}
+      </nav>
+    {{- end }}
+  </article>
+{{ end }}

@@ -2,4 +2,4 @@
 date: 2017-11-03
 ---
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/mE49u3hK2js?rel=0" frameborder="0" allowfullscreen></iframe>
+[Watch Taxonomy of bugs on YouTube](https://www.youtube.com/watch?v=mE49u3hK2js)

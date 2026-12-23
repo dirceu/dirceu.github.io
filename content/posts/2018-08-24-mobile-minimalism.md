@@ -17,7 +17,7 @@ I have a much healthier relationship with my phone now; in fact, I barely use it
 
 This is what my home screen looks like:
 
-![phone](/wp-content/uploads/2018/08/IMG_1374.jpg)
+![phone](/images/IMG_1374.jpg)
 
 I have no other apps. With this configuration, I help myself do three things:
 
