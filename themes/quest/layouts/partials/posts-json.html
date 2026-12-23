@@ -1,0 +1,5 @@
+{{- $out := slice -}}
+{{- range where .Site.RegularPages "Section" "posts" -}}
+  {{- $out = $out | append (dict "t" (partial "title.html" . | htmlUnescape) "u" .RelPermalink "y" .Date.Year) -}}
+{{- end -}}
+{{- return $out -}}

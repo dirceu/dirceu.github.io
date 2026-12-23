@@ -1,7 +1,7 @@
 baseURL = 'https://dirceu.info/'
 languageCode = 'en-us'
 title = '@dirceu'
-theme = 'paper'
+theme = 'quest'
 ignoreLogs = ['warning-goldmark-raw-html']
 
 [menu]

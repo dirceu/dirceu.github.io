@@ -1,0 +1,11 @@
+{{- /* Many short posts have no title: fall back to the slug, or to the first words for slugs like "298-2". */ -}}
+{{- $t := .Title -}}
+{{- if not $t -}}
+  {{- $slug := replaceRE `^\d{4}-\d{2}-\d{2}-` "" .File.ContentBaseName -}}
+  {{- if findRE `^\d+-\d+$` $slug -}}
+    {{- $t = truncate 48 (trim (.Plain | htmlUnescape) " \n\"“”") -}}
+  {{- else -}}
+    {{- $t = humanize $slug -}}
+  {{- end -}}
+{{- end -}}
+{{- return $t -}}

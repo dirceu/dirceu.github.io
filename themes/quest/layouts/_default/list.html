@@ -1,0 +1,13 @@
+{{ define "main" }}
+<main id="main" class="win page log">
+  <h1>{{ if eq .Section "posts" }}Quest log{{ else }}{{ .Title }}{{ end }}</h1>
+  {{- if eq .Section "posts" }}
+  {{ partial "log.html" . }}
+  {{- else if .Pages }}
+  <ul>{{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+  {{- else }}
+  <p>You search the shelves. There is nothing here.</p>
+  {{- end }}
+  <nav class="menu"><a href="/">Back to the overworld</a></nav>
+</main>
+{{ end }}

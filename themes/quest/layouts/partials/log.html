@@ -1,0 +1,8 @@
+{{- range (where .Site.RegularPages "Section" "posts").GroupByDate "2006" }}
+<h3>{{ .Key }}</h3>
+<ul>
+  {{- range .Pages }}
+  <li><a href="{{ .RelPermalink }}">{{ partial "title.html" . | htmlUnescape }}</a> <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time></li>
+  {{- end }}
+</ul>
+{{- end }}
