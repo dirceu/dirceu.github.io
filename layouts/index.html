@@ -1,0 +1,269 @@
+{{ define "main" }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+
+<section class="overworld-hero" aria-label="Overworld introduction">
+  <div class="hero-stage">
+    <div class="overworld-frame">
+      <img
+        src="/images/jrpg/overworld-banner.jpg"
+        alt="16-bit pixel art overworld connecting a red Toronto streetcar stop, a cozy Japanese retro bookstore, winged sandals, and Luke the French bulldog on a sunlit stone path"
+        class="overworld-art"
+      />
+      <div class="overworld-caption-bar">
+        <span class="caption-loc">📍 TORONTO ⇄ TOKYO ⇄ FLORIPA</span>
+        <span class="caption-note">OVERWORLD MAP · MUSIC OPENS UP WHEN YOU LEAVE TOWN</span>
+      </div>
+    </div>
+
+    <div class="rpg-command-grid">
+      <!-- Classic Dragon Quest Command Menu -->
+      <aside class="dq-box command-box" aria-label="Command menu">
+        <div class="dq-box-head">
+          <span class="pixel-tag">COMMAND</span>
+          <span class="key-hint">↑↓ + ↵</span>
+        </div>
+        <ul class="command-list" id="command-list" role="menu">
+          <li role="none">
+            <a href="#chronicle" class="cmd-item is-selected" role="menuitem" data-cmd="read">
+              <span class="cmd-cursor" aria-hidden="true">▶</span>
+              <span>READ CHRONICLE</span>
+              <span class="cmd-meta">{{ len $posts }}</span>
+            </a>
+          </li>
+          <li role="none">
+            <a href="/about/" class="cmd-item" role="menuitem" data-cmd="who">
+              <span class="cmd-cursor" aria-hidden="true">▶</span>
+              <span>WHO? (INSPECT)</span>
+              <span class="cmd-meta">RIGHT</span>
+            </a>
+          </li>
+          <li role="none">
+            <a href="/now/" class="cmd-item" role="menuitem" data-cmd="now">
+              <span class="cmd-cursor" aria-hidden="true">▶</span>
+              <span>DOING NOW</span>
+              <span class="cmd-meta">2026</span>
+            </a>
+          </li>
+          <li role="none">
+            <button type="button" class="cmd-item" role="menuitem" id="cmd-random-quest" data-cmd="random">
+              <span class="cmd-cursor" aria-hidden="true">▶</span>
+              <span>RANDOM QUEST</span>
+              <span class="cmd-meta">🎲</span>
+            </button>
+          </li>
+          <li role="none">
+            <button type="button" class="cmd-item" role="menuitem" id="cmd-farmer-oracle" data-cmd="tao">
+              <span class="cmd-cursor" aria-hidden="true">▶</span>
+              <span>ASK THE FARMER</span>
+              <span class="cmd-meta">TAO</span>
+            </button>
+          </li>
+        </ul>
+      </aside>
+
+      <!-- Party Status + Narrative Dialogue Box -->
+      <div class="dq-box party-dialogue-box">
+        <div class="party-row">
+          <img
+            src="/images/jrpg/luke-badge.jpg"
+            alt="16-bit pixel art portrait of Luke the 12-year-old French bulldog"
+            class="luke-portrait"
+            width="76"
+            height="76"
+          />
+          <div class="party-stats">
+            <div class="party-member">
+              <span class="member-name">DIRCEU</span>
+              <span class="member-class">EM · AI AGENTS @ SHOPIFY</span>
+            </div>
+            <div class="stat-bars">
+              <div class="stat-chip">
+                <span class="stat-label">STATUS</span>
+                <span class="stat-val stat-gold">FELIX FELICIS</span>
+              </div>
+              <div class="stat-chip">
+                <span class="stat-label">LUKE (12YO)</span>
+                <span class="stat-val stat-green">SWEETNESS MAX</span>
+              </div>
+              <div class="stat-chip">
+                <span class="stat-label">OTHER DOGS</span>
+                <span class="stat-val stat-red">-999</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="dialogue-copy" id="dialogue-box">
+          <h1 class="hero-headline">Still seeing what a computer can do on its own while I’m off reading something funny.</h1>
+          <p id="dialogue-text">
+            Started in 2008 with a Ruby cronjob so my favourite webcomics would have working RSS feeds.
+            Eighteen years later I’m building AI agents in Toronto with Morgana and Luke — aiming for
+            <em>an abundance of opportunities to contribute, with very few obligations to do so.</em>
+          </p>
+        </div>
+
+        <div class="dialogue-actions">
+          <button type="button" class="dq-action-btn" id="btn-romero-seal">🏆 JOHN ROMERO VERDICT</button>
+          <button type="button" class="dq-action-btn dq-action-secondary" id="btn-oracle-roll">📜 “WE’LL SEE.” ORACLE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Final Fantasy Pixel Remaster Shortcut Bar -->
+<section class="shortcut-bar-section" aria-label="Pixel Remaster Shortcuts">
+  <div class="shortcut-bar">
+    <div class="shortcut-intro">
+      <span class="pixel-tag pixel-tag-navy">SHORTCUTS</span>
+      <span class="shortcut-sub">“I love easy. I love the right kinds of shortcuts.”</span>
+    </div>
+    <div class="shortcut-toggles">
+      <button type="button" class="boost-btn" id="toggle-4x-exp" aria-pressed="false">
+        <span class="boost-icon" aria-hidden="true">⚡</span>
+        <span>4× EXP</span>
+      </button>
+      <button type="button" class="boost-btn" id="toggle-no-encounters" aria-pressed="false">
+        <span class="boost-icon" aria-hidden="true">🛡️</span>
+        <span>NO RANDOM ENCOUNTERS</span>
+      </button>
+      <button type="button" class="boost-btn" id="toggle-magick-eyes" aria-pressed="false">
+        <span class="boost-icon" aria-hidden="true">✨</span>
+        <span>MAGICK EYES</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Magick Eyes Marginalia Strip (revealed when toggled) -->
+  <div class="magick-eyes-strip" id="magick-eyes-strip" hidden>
+    <div class="magick-note">
+      <span class="pixel-tag pixel-tag-gold">MAGICK EYES #1</span>
+      <p>First practical insight unlocked through magick eyes: <strong>you can just buy fresh socks.</strong></p>
+    </div>
+    <div class="magick-note">
+      <span class="pixel-tag pixel-tag-gold">IMMUTABLE TRUTH #2</span>
+      <p><strong>Tifa is the best</strong>, and if you disagree you are wrong. (Also: owned Skyrim on PS3, Steam, PS4 &amp; Switch.)</p>
+    </div>
+    <div class="magick-note">
+      <span class="pixel-tag pixel-tag-gold">SECRET ARCHIVE #3</span>
+      <p>Officially edited-out taste: <strong>vampire stuff</strong>. Officially endorsed reading shortcut: skipping the opening chapters of <em>Sapiens</em> and never looking back.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Rereading for Mood Spellbook -->
+<section class="mood-section quirky-widget" aria-labelledby="mood-heading">
+  <div class="section-header">
+    <div>
+      <span class="pixel-tag pixel-tag-navy">SPELLBOOK</span>
+      <h2 id="mood-heading">Cast a Mood, Pick a Post</h2>
+    </div>
+    <p class="section-desc">For years I’ve used rereading to steer my mood. Pick the feeling you’re after:</p>
+  </div>
+
+  <div class="spell-tabs" role="tablist" aria-label="Mood spells">
+    <button type="button" class="spell-tab is-active" role="tab" aria-selected="true" data-spell="write">✍️ Want to write</button>
+    <button type="button" class="spell-tab" role="tab" aria-selected="false" data-spell="build">💻 Want to build</button>
+    <button type="button" class="spell-tab" role="tab" aria-selected="false" data-spell="light">🪶 Buy fewer things</button>
+    <button type="button" class="spell-tab" role="tab" aria-selected="false" data-spell="calm">🌊 Settle down</button>
+    <button type="button" class="spell-tab" role="tab" aria-selected="false" data-spell="silly">🎮 Silly &amp; cozy</button>
+  </div>
+
+  <div class="spell-result" id="spell-result" role="tabpanel">
+    <!-- Populated & updated interactively via jrpg.js, with default server-rendered fallback -->
+    <div class="spell-book-meta">
+      <span class="spell-tome">📖 Reread Catalyst: <strong>Stephen King’s <em>On Writing</em></strong></span>
+      <p class="spell-blurb">A few pages and suddenly your fingers itch to open a blank page, pace around the house, and find out what you actually think.</p>
+    </div>
+    <div class="spell-posts">
+      <a href="/posts/2017-12-22-improving-my-journaling-habit/" class="spell-post-link">▶ Improving my journaling habit</a>
+      <a href="/posts/2017-12-18-i-love-long-bus-rides/" class="spell-post-link">▶ I love long bus rides</a>
+    </div>
+  </div>
+</section>
+
+<!-- Pinned Key Quests -->
+<section class="featured-quests quirky-widget" aria-labelledby="featured-heading">
+  <div class="section-header">
+    <div>
+      <span class="pixel-tag pixel-tag-navy">KEY QUESTS</span>
+      <h2 id="featured-heading">Start Here (Save Points)</h2>
+    </div>
+    <p class="section-desc">Six posts that explain the whole map pretty well.</p>
+  </div>
+  <div class="quest-cards">
+    <a class="quest-card" href="/posts/2025-05-02-learning-with-llms/">
+      <span class="quest-year">2025</span>
+      <h3>Learning with AI</h3>
+      <p>Explaining a subject back to the machine until you hear the hole in your own explanation.</p>
+    </a>
+    <a class="quest-card" href="/posts/2024-12-30-2024-recommendations/">
+      <span class="quest-year">2024</span>
+      <h3>2024 recommendations</h3>
+      <p>Personal agency, wholesome Japanese fiction, and the definitive Tifa thesis.</p>
+    </a>
+    <a class="quest-card" href="/posts/2018-08-23-reading-for-mood-vs-reading-to-learn/">
+      <span class="quest-year">2018</span>
+      <h3>Reading for mood vs. reading to learn</h3>
+      <p>Paying attention to what a book leaves behind instead of treating reading like homework.</p>
+    </a>
+    <a class="quest-card" href="/posts/2018-03-25-silly-things/">
+      <span class="quest-year">2018</span>
+      <h3>Silly things</h3>
+      <p>Why trading escalating misery for Animal Crossing, Dr. Slump, and goofy joy works.</p>
+    </a>
+    <a class="quest-card" href="/posts/2017-12-19-breaking-up-with-skyrim/">
+      <span class="quest-year">2017</span>
+      <h3>Breaking up with Skyrim</h3>
+      <p>Bought it on four platforms. Still in my top 3. It’s complicated.</p>
+    </a>
+    <a class="quest-card" href="/posts/2008-10-16-creating-rss-feeds-with-rssifier/">
+      <span class="quest-year">2008</span>
+      <h3>Creating RSS feeds with rssifier</h3>
+      <p>The origin story: fixing missing webcomic images with Ruby and a cronjob.</p>
+    </a>
+  </div>
+</section>
+
+<!-- Full Adventurer's Chronicle -->
+<section class="chronicle-section" id="chronicle" aria-labelledby="chronicle-heading">
+  <div class="chronicle-header">
+    <div>
+      <span class="pixel-tag pixel-tag-navy">ADVENTURER’S LOG</span>
+      <h2 id="chronicle-heading">All Dispatches ({{ len $posts }})</h2>
+    </div>
+    <div class="chronicle-controls">
+      <label class="sr-only" for="quest-search">Filter posts by title</label>
+      <input type="search" id="quest-search" class="quest-search" placeholder="Search {{ len $posts }} quests..." autocomplete="off" />
+    </div>
+  </div>
+
+  <div class="era-filters" role="group" aria-label="Filter by era">
+    <button type="button" class="era-btn is-active" data-era="all">All</button>
+    <button type="button" class="era-btn" data-era="recent">2024–2025</button>
+    <button type="button" class="era-btn" data-era="2018">2018</button>
+    <button type="button" class="era-btn" data-era="2017">2017</button>
+    <button type="button" class="era-btn" data-era="classic">2007–2015</button>
+  </div>
+
+  <ol class="chronicle-list" id="chronicle-list">
+    {{ range $posts }}
+      {{ $y := .Date.Format "2006" }}
+      {{ $era := "classic" }}
+      {{ if or (eq $y "2024") (eq $y "2025") (eq $y "2026") }}{{ $era = "recent" }}
+      {{ else if eq $y "2018" }}{{ $era = "2018" }}
+      {{ else if eq $y "2017" }}{{ $era = "2017" }}
+      {{ end }}
+      <li class="chronicle-item" data-era="{{ $era }}" data-title="{{ lower .Title }}">
+        <a href="{{ .RelPermalink }}" class="chronicle-link">
+          <span class="chronicle-arrow" aria-hidden="true">▶</span>
+          <time class="chronicle-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+          <span class="chronicle-title">{{ .Title }}</span>
+          <span class="chronicle-turns">{{ .ReadingTime }} min</span>
+        </a>
+      </li>
+    {{ end }}
+  </ol>
+  <p class="empty-search-msg" id="empty-search-msg" hidden>No quests match that spell. Try clearing the search box — or ask the farmer (“We’ll see.”).</p>
+</section>
+{{ end }}

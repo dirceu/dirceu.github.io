@@ -1,0 +1,49 @@
+{{ define "main" }}
+<article class="chronicle-article">
+  <div class="article-breadcrumb">
+    <a href="/" class="back-link">◀ Back to Overworld</a>
+    {{ if eq .Section "posts" }}
+      <span class="breadcrumb-sep">·</span>
+      <span class="pixel-tag pixel-tag-navy">QUEST LOG</span>
+    {{ end }}
+  </div>
+
+  <header class="article-header">
+    <h1>{{ .Title }}</h1>
+    <div class="article-meta">
+      {{ if not .Date.IsZero }}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      {{ end }}
+      {{ if eq .Section "posts" }}
+        <span>·</span>
+        <span>{{ .ReadingTime }} min read ({{ .ReadingTime }} turns)</span>
+      {{ end }}
+    </div>
+  </header>
+
+  <div class="article-prose">
+    {{ .Content }}
+  </div>
+
+  {{ if eq .Section "posts" }}
+  <nav class="post-pager" aria-label="Adjacent posts">
+    <div class="pager-slot">
+      {{ with .PrevInSection }}
+        <a href="{{ .RelPermalink }}" class="pager-link">
+          <span class="pager-dir">◀ EARLIER QUEST</span>
+          <span class="pager-title">{{ .Title }}</span>
+        </a>
+      {{ end }}
+    </div>
+    <div class="pager-slot pager-slot-next">
+      {{ with .NextInSection }}
+        <a href="{{ .RelPermalink }}" class="pager-link">
+          <span class="pager-dir">NEWER QUEST ▶</span>
+          <span class="pager-title">{{ .Title }}</span>
+        </a>
+      {{ end }}
+    </div>
+  </nav>
+  {{ end }}
+</article>
+{{ end }}

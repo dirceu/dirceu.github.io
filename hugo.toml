@@ -1,8 +1,15 @@
 baseURL = 'https://dirceu.info/'
 languageCode = 'en-us'
 title = '@dirceu'
-theme = 'paper'
 ignoreLogs = ['warning-goldmark-raw-html']
+
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
 
 [menu]
 
@@ -19,11 +26,8 @@ ignoreLogs = ['warning-goldmark-raw-html']
 [params]
   twitter = 'dirceu'
   github = 'dirceu'
-  # instagram = 'dirceut'
   linkedin = 'dirceu'
-  # mastodon = 'https://mastodon.social/@dirceut'
-  # threads = '@dirceut'
-  # bluesky = 'dirceu.bsky.social'
   rss = true
   avatar = 'dirceutiegs@gmail.com'
   name = 'Dirceu Pereira Tiegs'
+  description = 'Engineering manager, AI agents, cozy JRPGs, long bus rides, and finding out what a computer can do while I read something funny.'

@@ -4,7 +4,7 @@
     <title>Categories on @dirceu</title>
     <link>https://dirceu.info/categories/</link>
     <description>Recent content in Categories on @dirceu</description>
-    <generator>Hugo</generator>
+    <generator>Hugo -- gohugo.io</generator>
     <language>en-us</language>
     <atom:link href="https://dirceu.info/categories/index.xml" rel="self" type="application/rss+xml" />
   </channel>
