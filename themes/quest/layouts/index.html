@@ -1,0 +1,28 @@
+{{ define "main" }}
+<section id="game" aria-label="Dirceu Quest, a small game. Every post is also listed below it.">
+  <canvas id="screen" tabindex="0" aria-label="Game map. Use arrow keys to walk and Enter to talk, or tap where you want to go."></canvas>
+  <div id="title">
+    <h1><span>Dirceu</span> Quest</h1>
+    <p>A blog, cursed long ago into the shape of a JRPG</p>
+    <div class="win menu">
+      <button data-start="music">New game</button>
+      <button data-start="quiet">New game, but quietly</button>
+      <a href="#log">I'm only here for the blog</a>
+    </div>
+  </div>
+  <div id="hud" class="win" hidden></div>
+  <button id="menubtn" class="win" hidden>Menu</button>
+  <div id="ui" aria-live="polite"></div>
+  <p id="hint" class="win" hidden></p>
+</section>
+<main id="main">
+  <div id="log" class="win log">
+    <h2>Quest log</h2>
+    <p>Everything I've written, for adventurers in a hurry. It's the same loot the monsters drop.</p>
+    {{ partial "log.html" . }}
+  </div>
+</main>
+<script id="data" type="application/json">{{ dict "posts" (partial "posts-json.html" .) "now" ((.Site.GetPage "/now").Plain) | jsonify | safeJS }}</script>
+<script src="/quest/art.js" defer></script>
+<script src="/quest/game.js" defer></script>
+{{ end }}

@@ -1,0 +1,25 @@
+{{ define "main" }}
+<main id="main" class="win page">
+  <article>
+    <h1>{{ partial "title.html" . | htmlUnescape }}</h1>
+    {{- if eq .Section "posts" }}
+    <p class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p>
+    {{- end }}
+    <div class="prose">{{ .Content }}</div>
+  </article>
+  {{- if eq .Section "posts" }}
+  {{- $exp := add 1 .WordCount }}
+  <aside class="gain">
+    <p>You finished reading. You gain {{ $exp }} experience points.</p>
+    {{- if gt .WordCount 1000 }}<p>Courage goes up! Attention span goes up!</p>{{ else if lt .WordCount 60 }}<p>Technically that counts.</p>{{ else }}<p>Wisdom goes up by 1!</p>{{ end }}
+  </aside>
+  <nav class="menu two" aria-label="More posts">
+    {{- with .PrevInSection }}<a href="{{ .RelPermalink }}" rel="prev">Older: {{ partial "title.html" . | htmlUnescape }}</a>{{ end }}
+    {{- with .NextInSection }}<a href="{{ .RelPermalink }}" rel="next">Newer: {{ partial "title.html" . | htmlUnescape }}</a>{{ end }}
+    <a href="/">Back to the overworld</a>
+  </nav>
+  {{- else }}
+  <nav class="menu" aria-label="Leave"><a href="/">Back to the overworld</a></nav>
+  {{- end }}
+</main>
+{{ end }}

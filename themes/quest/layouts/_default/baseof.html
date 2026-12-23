@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="{{ .Site.LanguageCode }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {{- $title := .Site.Title }}
+  {{- if and .IsPage .File }}{{ $title = printf "%s · %s" (partial "title.html" . | htmlUnescape) .Site.Title }}{{ else if not .IsHome }}{{ with .Title }}{{ $title = printf "%s · %s" . $.Site.Title }}{{ end }}{{ end }}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ if .IsPage }}{{ .Summary | plainify | htmlUnescape | truncate 150 }}{{ else }}A personal blog that is also a small JRPG.{{ end }}">
+  <meta name="author" content="{{ .Site.Params.name }}">
+  <meta name="theme-color" content="#101038">
+  <meta property="og:title" content="{{ $title }}">
+  <meta property="og:type" content="{{ if .IsPage }}article{{ else }}website{{ end }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" href="/index.xml" title="{{ .Site.Title }}">
+  <link rel="preload" href="/quest/dotgothic16.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/quest/quest.css">
+</head>
+<body class="{{ if .IsHome }}home{{ else }}inner{{ end }}">
+  <a class="skip" href="#main">Skip to the words</a>
+  <header class="win nav">
+    <a class="brand" href="/">@dirceu</a>
+    <nav aria-label="Main">
+      <a href="{{ if .IsHome }}#log{{ else }}/#log{{ end }}">Posts</a>
+      {{- range .Site.Menus.main }}
+      <a href="{{ .URL }}"{{ if eq $.RelPermalink .URL }} aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+    </nav>
+  </header>
+  {{ block "main" . }}{{ end }}
+  <footer>
+    <p>
+      <a href="https://twitter.com/{{ .Site.Params.twitter }}" rel="me">Twitter</a>
+      <a href="https://github.com/{{ .Site.Params.github }}" rel="me">GitHub</a>
+      <a href="https://linkedin.com/in/{{ .Site.Params.linkedin }}" rel="me">LinkedIn</a>
+      <a href="/index.xml">RSS</a>
+    </p>
+    <p>No slimes were harmed. Several vanity metrics were.</p>
+  </footer>
+</body>
+</html>
