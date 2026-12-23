@@ -1,378 +1,151 @@
 <!doctype html>
-
-
-
-
-
-
-
-<html
-  class="not-ready lg:text-base"
-  style="--bg:#faf8f1"
-  lang="en-us"
-  dir="ltr"
-><head>
-  <meta charset="utf-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1, shrink-to-fit=no"
-  />
-
-  
-  <title>Posts-@dirceu</title>
-
-  
-  <meta name="theme-color" />
-
-  
-  <meta
-    name="description"
-    content="A personal blog"
-  />
-  <meta name="author" content="Dirceu Pereira Tiegs" /><link rel="preload stylesheet" as="style" href="https://dirceu.info/main.min.css" />
-
-  
-  <link rel="preload" as="image" href="https://dirceu.info/theme.png" />
-
-  <link rel="preload" as="image" href="https://www.gravatar.com/avatar/ea03ba48f7041d9bf675a067806d9d76?s=160&amp;d=identicon" />
-
-  <link rel="preload" as="image" href="https://dirceu.info/twitter.svg" /><link rel="preload" as="image" href="https://dirceu.info/github.svg" /><link rel="preload" as="image" href="https://dirceu.info/linkedin.svg" /><link rel="preload" as="image" href="https://dirceu.info/rss.svg" />
-
-  
-
-  
-  <link
-    rel="icon"
-    href="https://dirceu.info/favicon.ico"
-  />
-  <link
-    rel="apple-touch-icon"
-    href="https://dirceu.info/apple-touch-icon.png"
-  />
-
-  <meta name="generator" content="Hugo 0.158.0">
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Posts · The Dirceu Gazette</title>
+  <meta name="author" content="Dirceu Pereira Tiegs">
+  <meta name="description" content="The Dirceu Gazette, a personal blog by Dirceu Pereira Tiegs.">
+  <link rel="canonical" href="https://dirceu.info/posts/">
+  <link rel="alternate" type="application/rss+xml" href="/index.xml" title="@dirceu">
+  <link rel="icon" href="/gazette/icon.svg" type="image/svg+xml"><meta name="generator" content="Hugo 0.158.0">
   <meta itemprop="name" content="Posts">
+  <meta itemprop="description" content="The Dirceu Gazette, a personal blog by Dirceu Pereira Tiegs.">
   <meta itemprop="datePublished" content="2025-05-02T00:00:00+00:00">
-  <meta itemprop="dateModified" content="2025-05-02T00:00:00+00:00"><meta property="og:url" content="https://dirceu.info/posts/">
+  <meta itemprop="dateModified" content="2025-05-02T00:00:00+00:00">
+  <meta itemprop="image" content="https://dirceu.info/gazette/eye.webp"><meta property="og:url" content="https://dirceu.info/posts/">
   <meta property="og:site_name" content="@dirceu">
   <meta property="og:title" content="Posts">
+  <meta property="og:description" content="The Dirceu Gazette, a personal blog by Dirceu Pereira Tiegs.">
   <meta property="og:locale" content="en_us">
   <meta property="og:type" content="website">
+    <meta property="og:image" content="https://dirceu.info/gazette/eye.webp">
 
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://dirceu.info/gazette/eye.webp">
   <meta name="twitter:title" content="Posts">
-<link
-    rel="alternate"
-    type="application/rss&#43;xml"
-    href="https://dirceu.info/posts/index.xml"
-    title="@dirceu"
-  />
-  <link rel="canonical" href="https://dirceu.info/posts/" />
-</head>
-<body
-    class="bg-(--bg) text-black antialiased duration-200 ease-out [-webkit-tap-highlight-color:transparent] dark:text-white"
-  ><header
-  class="mx-auto flex h-[4.5rem] max-w-(--w) px-8 whitespace-nowrap lg:justify-center"
->
-  <div class="relative z-50 flex items-center ltr:mr-auto rtl:ml-auto">
-    <a
-      class="-translate-y-[1px] text-2xl font-medium"
-      href="https://dirceu.info/"
-      >@dirceu</a
-    >
-    <div
-      class="btn-dark text-[0px] ltr:ml-4 rtl:mr-4 h-6 w-6 shrink-0 cursor-pointer [background:url(./theme.png)_left_center/_auto_theme('spacing.6')_no-repeat] [transition:_background-position_0.4s_steps(5)] dark:[background-position:right]"
-      role="button"
-      aria-label="Dark"
-    ></div>
-  </div>
-
-  <div
-    class="btn-menu relative z-50 flex h-[4.5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden ltr:-mr-8 rtl:-ml-8"
-    role="button"
-    aria-label="Menu"
-  ></div>
+  <meta name="twitter:description" content="The Dirceu Gazette, a personal blog by Dirceu Pereira Tiegs.">
 
   <script>
-    
-    const htmlClass = document.documentElement.classList;
-    setTimeout(() => {
-      htmlClass.remove('not-ready');
-    }, 10);
-
-    
-    const btnMenu = document.querySelector('.btn-menu');
-    btnMenu.addEventListener('click', () => {
-      htmlClass.toggle('open');
-    });
-
-    
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    const lightBg = '#faf8f1'.replace(/"/g, '');
-    const setDark = (isDark) => {
-      metaTheme.setAttribute('content', isDark ? '#000' : lightBg);
-      htmlClass[isDark ? 'add' : 'remove']('dark');
-      localStorage.setItem('dark', isDark);
-    };
-
-    
-    const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
-    if (htmlClass.contains('dark')) {
-      setDark(true);
-    } else {
-      const darkVal = localStorage.getItem('dark');
-      setDark(darkVal ? darkVal === 'true' : darkScheme.matches);
-    }
-
-    
-    darkScheme.addEventListener('change', (event) => {
-      setDark(event.matches);
-    });
-
-    
-    const btnDark = document.querySelector('.btn-dark');
-    btnDark.addEventListener('click', () => {
-      setDark(localStorage.getItem('dark') !== 'true');
-    });
+    try { document.documentElement.classList.toggle('dark', localStorage.getItem('dark') === 'true'); } catch {}
   </script>
-
-  <div
-    class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full flex-col justify-center bg-(--bg) pb-16 duration-200 select-none lg:static lg:h-auto lg:flex-row lg:bg-transparent! lg:pb-0 lg:transition-none"
-  ><nav
-      class="lg:ml-12 lg:flex lg:flex-row lg:items-center lg:space-x-10 rtl:space-x-reverse"
-    ><a
-        class="block text-center text-xl leading-[5rem] lg:text-base lg:font-normal"
-        href="/about/"
-        >Who?</a
-      ><a
-        class="block text-center text-xl leading-[5rem] lg:text-base lg:font-normal"
-        href="/now/"
-        >Now</a
-      ></nav><nav
-      class="mt-12 flex justify-center space-x-10 lg:mt-0 lg:items-center ltr:lg:ml-14 rtl:space-x-reverse rtl:lg:mr-14 dark:invert"
-    >
-      <a
-        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-        style="--url: url(./twitter.svg)"
-        href="https://twitter.com/dirceu"
-        target="_blank"
-        rel="me"
-      >twitter</a>
-      <a
-        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-        style="--url: url(./github.svg)"
-        href="https://github.com/dirceu"
-        target="_blank"
-        rel="me"
-      >github</a>
-      <a
-        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-        style="--url: url(./linkedin.svg)"
-        href="https://linkedin.com/in/dirceu"
-        target="_blank"
-        rel="me"
-      >linkedin</a>
-      <a
-        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-        style="--url: url(./rss.svg)"
-        href="https://dirceu.info/index.xml"
-        target="_blank"
-        rel="alternate"
-      >rss</a>
-    </nav>
+  <link rel="stylesheet" href="/gazette.min.css">
+  <script defer src="/gazette.min.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="top sheet compact">
+  <div class="mast">
+    <a class="cut editor" id="editor" href="/posts/2017-11-22-advice-to-myself/" title="Luke’s advice column" aria-label="Luke’s advice column"></a>
+    <a class="name" href="/">The Dirceu Gazette</a>
+    <a class="stamp" href="/about/" title="See the original reply" aria-label="John Romero’s reply to Dirceu">
+      <svg viewBox="0 0 112 112" aria-hidden="true">
+        <circle cx="56" cy="56" r="53" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="56" cy="56" r="49.5" fill="none" stroke="currentColor"/>
+        <path id="seal-top" d="M16 57a40 40 0 1 1 80 0" fill="none"/>
+        <path id="seal-base" d="M12 54a44 44 0 1 0 88 0" fill="none"/>
+        <text><textPath href="#seal-top" startOffset="50%">JOHN ROMERO</textPath></text>
+        <text><textPath href="#seal-base" startOffset="50%">@DIRCEU</textPath></text>
+        <path stroke="currentColor" d="M27 33h58M27 79h58"/>
+        <text x="56" y="53" class="verdict">YOU’RE</text>
+        <text x="56" y="73" class="verdict">RIGHT</text>
+        <text x="16" y="60">★</text><text x="96" y="60">★</text>
+      </svg>
+    </a>
   </div>
+  <div class="bar">
+    <span class="folio small">No. 083</span>
+    <nav class="links" aria-label="Main">
+      <a href="/" >Front page</a>
+      <a href="/posts/" aria-current="page">Archive</a>
+        <a href="/about/" >Who?</a>
+        <a href="/now/" >Now</a>
+      <button hidden id="random">Random post</button>
+    </nav>
+    <div class="tools">
+      <a href="/index.xml" aria-label="RSS feed" title="RSS feed"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><circle cx="4.5" cy="19.5" r="1.25"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17"/></svg></a>
+      <button id="theme" hidden aria-label="Night edition" title="Night edition"><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 1 1 0 16Z"/></svg></button>
+    </div>
+  </div>
+  <script type="application/json" id="destinations">["/posts/2025-05-02-learning-with-llms/","/posts/2025-04-24-my-ai-setup/","/posts/2024-12-30-2024-recommendations/","/posts/2018-11-05-make-harmful-habits-harder-to-do/","/posts/2018-10-28-the-floor-is-lava/","/posts/2018-10-26-help-me-help-you/","/posts/2018-10-24-unblock-yourself/","/posts/2018-10-22-planning-is-more-important-than-having-plans/","/posts/2018-10-20-am-i-having-fun/","/posts/2018-10-18-missed-a-day-dont-overreact/","/posts/2018-10-16-what-if-im-wrong/","/posts/2018-10-14-whats-the-next-step/","/posts/2018-08-27-blocking-websites/","/posts/2018-08-27-minimalism-and-games/","/posts/2018-08-25-auth0-architecture/","/posts/2018-08-25-minimalism-and-to-do-lists/","/posts/2018-08-24-mobile-minimalism/","/posts/2018-08-23-reading-for-mood-vs-reading-to-learn/","/posts/2018-08-22-reading-devices/","/posts/2018-08-21-number-of-finished-books-is-a-vanity-metric/","/posts/2018-03-25-silly-things/","/posts/2018-03-20-control/","/posts/2017-12-29-summer-sleep-deprivation/","/posts/2017-12-22-improving-my-journaling-habit/","/posts/2017-12-19-breaking-up-with-skyrim/","/posts/2017-12-18-i-love-long-bus-rides/","/posts/2017-12-17-resting-is-part-of-the-job/","/posts/2017-12-16-two-good-things/","/posts/2017-12-15-5-bullet-friday-dec-15th-2017/","/posts/2017-11-30-adventures-in-burnout-one-physicians-story/","/posts/2017-11-29-blank-slate/","/posts/2017-11-26-travel-light/","/posts/2017-11-25-improving-my-mood/","/posts/2017-11-24-319-2/","/posts/2017-11-24-answers-questions/","/posts/2017-11-22-advice-to-myself/","/posts/2017-11-21-defining-the-problem/","/posts/2017-11-19-special/","/posts/2017-11-18-298-2/","/posts/2017-11-18-wanting-more/","/posts/2017-11-16-you-just-have-to-keep-moving-forward/","/posts/2017-11-15-firefly/","/posts/2017-11-15-keeping-momentum/","/posts/2017-11-12-sense-of-self/","/posts/2017-11-11-consumption-output/","/posts/2017-11-10-creative-output/","/posts/2017-11-09-i-have-a-tattoo-now/","/posts/2017-11-09-i-made-something-in-audio-form/","/posts/2017-11-08-podcasts/","/posts/2017-11-07-random-quotes/","/posts/2017-11-05-248-2/","/posts/2017-11-03-taxonomy-of-bugs/","/posts/2017-04-15-success/","/posts/2017-04-13-fear-based-feelings/","/posts/2017-03-26-desire/","/posts/2017-03-22-experiments/","/posts/2017-03-19-groundlessness/","/posts/2015-08-15-on-final-things/","/posts/2015-07-10-perspective/","/posts/2014-06-22-hello-floripa/","/posts/2009-11-03-installing-raindrop-on-mac-os-x/","/posts/2009-10-10-mini-review-erlang-programming/","/posts/2009-10-09-dealing-with-distractions/","/posts/2009-08-10-installing-erlang-yaws-and-erlyweb-on-mac-os-x/","/posts/2009-04-13-im-a-mac-again/","/posts/2009-03-09-usando-emacs/","/posts/2008-11-26-why-you-should-switch-to-git/","/posts/2008-10-16-creating-rss-feeds-with-rssifier/","/posts/2008-10-07-quick-tip-testing-django-send_mail/","/posts/2008-09-03-browsers-gone-wild/","/posts/2008-08-30-usando-o-git-svn/","/posts/2008-08-18-gsoc-summary/","/posts/2008-08-15-gsoc-report-week-12/","/posts/2008-08-09-gsoc-report-week-11/","/posts/2008-08-02-gsoc-report-week-10/","/posts/2008-07-26-gsoc-report-week-9/","/posts/2008-07-18-gsoc-report-week-8/","/posts/2008-06-28-gsoc-report-week-5/","/posts/2008-06-22-gsoc-report-week-4/","/posts/2008-06-16-gsoc-report-week-3/","/posts/2008-05-11-gsoc-application-accepted/","/posts/2007-09-14-pyconbrasil-3/","/posts/2007-08-31-pyconbrasil-3-introducao-ao-grok/"]</script>
 </header>
-<main
-      class="prose prose-neutral dark:prose-invert relative mx-auto min-h-[calc(100vh-9rem)] max-w-(--w) px-8 pt-14 pb-16"
-    >
+<dialog closedby="any" aria-labelledby="advice">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <div class="cut editor"></div>
+  <h2 id="advice">Luke’s advice column</h2>
+  <div class="small">From “Advice to myself” · 2017</div>
+    <blockquote hidden>The past doesn’t matter and the future is not here yet. Focus on the present moment.</blockquote>
+    <blockquote hidden>Lower your expectations and be grateful for what is.</blockquote>
+    <blockquote hidden>You can’t make yourself happy; you can only let yourself be happy.</blockquote>
+    <blockquote hidden>Disregard physical posessions. Freedom and health are the most valuable things you can “have”.</blockquote>
+    <blockquote hidden>New information, new games, new books, new gadgets… you already have more than enough to be informed and entertained for years.</blockquote>
+    <blockquote hidden>Eat meat and vegetables. Drink water. Walk. You don’t need much effort to be healthy.</blockquote>
+    <blockquote hidden>Ask yourself: “Have I simplified enough?”</blockquote>
+    <blockquote hidden>Ask yourself: “Does this bring me joy?”</blockquote>
+    <blockquote hidden>Everything is impermanent. Everyone will die. Nothing matters. Have fun!</blockquote>
+  <button class="read" id="next">Another clipping ↻</button>
+  <a href="/posts/2017-11-22-advice-to-myself/">Read the original →</a>
+</dialog>
 
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!"></h2>
-  <section><blockquote>
-<p>&ldquo;&lsquo;Oh, I don&rsquo;t know if I&rsquo;m doing it right. These other guys seem to know.&rsquo; No, they don&rsquo;t know. None of them know. That&rsquo;s the beauty of it. You don&rsquo;t have to know. You just have to keep moving forward.&rdquo;</p>
-</blockquote>
-<p>Robert Rodriguez</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Nov 16, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-11-16-you-just-have-to-keep-moving-forward/"
-    ></a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!"></h2>
-  <section><blockquote>
-<p>&ldquo;Your life is a firefly that blinks once in a night. You&rsquo;re here for such a brief period of time. If you fully acknowledge the futility of what you&rsquo;re doing, then I think it can bring great happiness and peace because you realize that this is a game. But it&rsquo;s a fun game..&rdquo;</p>
-</blockquote>
-<p>Naval Ravikant</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Nov 15, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-11-15-firefly/"
-    ></a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Keeping momentum</h2>
-  <section><p>It&rsquo;s being increasingly hard to keep up with my daily creative output habit. When I started this I was on vacation and had 6-12 extra hours <strong>per day</strong> to do anything I wanted; I could do all those activities in a much more relaxed rhythm and concentrate more on <em>doing</em> and less on being <em>efficient</em> at it.</p>
-<p>Now, when I finish work I&rsquo;m usually drained and don&rsquo;t want to do much else&hellip; at least until I start doing it.</p>
-<p>Inertia is a powerful thing. I can procrastinate all day long on opening LMMS and starting to play around, but when I actually do it, it&rsquo;s very easy to lose track of time and enter a state of flow.</p>
-<p>Around 6 years ago I took on the habit of journaling (which is a fantastic tool to refine thinking, and very useful to revisit when evaluating life decisions, but I can talk about that in some other post); I tried many different things to make it work until I reached the final solution: every night before going to bed, I&rsquo;d put my personal laptop on the kitchen table, with wi-fi turned off and everything closed except Emacs (which I used to write at the time). When I woke up, the first thing I&rsquo;d do is open the lid and start writing.</p>
-<p>That worked really well, so I&rsquo;m going to test the same strategy for my current / soon-to-be habits. Every day I&rsquo;ll put my personal laptop on the kitchen table with wi-fi turned off and the required apps already open and set up on new documents / projects. I&rsquo;ll see how that goes and post the results here in a few weeks!</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Nov 15, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-11-15-keeping-momentum/"
-    >Keeping momentum</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!"></h2>
-  <section><blockquote>
-<p>&ldquo;You want your sense of self muted so you can be in the present at all times – not dwelling in the past or the future, wishing for things as you think they should be/were; but experiencing the present as it is.&rdquo;</p>
-</blockquote>
-<p>Naval Ravikant</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Nov 12, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-11-12-sense-of-self/"
-    ></a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!"></h2>
-  <section><blockquote>
-<p>&ldquo;When you limit consumption, you start to hear the sound of your own voice.&rdquo;</p>
-</blockquote>
-<p>Srinivas Rao</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Nov 11, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-11-11-consumption-output/"
-    ></a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Creative output</h2>
-  <section><p>Recently I started making a conscious effort to create something new every day. Every day, I:</p>
-<ul>
-<li>Write and publish a blog post</li>
-<li>Take a new picture and post to Instagram</li>
-<li>Write and publish something on Twitter</li>
-<li>Write on my private journal</li>
-<li>Create a track and post to SoundCloud</li>
-<li>Work on different coding projects</li>
-</ul>
-<p>I started these on different days and I&rsquo;m not keeping track of it in any way (to-do lists, calendar streaks, etc), since I don&rsquo;t want to add any unnecessary pressure; I want this to be <em>fun</em> and interesting, not a chore.</p>
-<p>It has been an amazing experience: I&rsquo;m proud of myself for creating more content, I&rsquo;m getting some feedback, I&rsquo;m building a foundation with this content, and I&rsquo;m practicing <strong>letting go of perfectionism</strong> and just hitting publish.</p>
-<p>Everything I&rsquo;ve been putting out there is unpolished at best and just plain awful in some cases, but I don&rsquo;t care: the important thing for me is training myself on letting go of perfectionism and <strong>publishing anyway</strong>.</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Nov 10, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-11-10-creative-output/"
-    >Creative output</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">I have a tattoo now!</h2>
-  <section><p>I have considered for a long time having a tattoo in one of my arms with a reminder: I wanted something that would bring me back to the present. I spend a lot of time thinking about the past, worrying about the future, or just daydreaming&hellip; and the more I learn about life, the more certain I am that being present is key.</p>
-<p>With that in mind, today I went to the Black Ink Tattoo studio and got this:</p>
-<p><img src="/images/IMG_4860.jpg" alt=""></p>
-<p>I&rsquo;m really happy with the result. Let&rsquo;s see if it helps!</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Nov 9, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-11-09-i-have-a-tattoo-now/"
-    >I have a tattoo now!</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">I made... something... in audio form</h2>
-  <section><p>I&rsquo;ve been playing around with music composition to learn how to create chiptunes. I&rsquo;m very <strong>very</strong> bad at it, but it&rsquo;s a lot of fun. This is what I made today:</p>
-<!-- raw HTML omitted -->
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Nov 9, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-11-09-i-made-something-in-audio-form/"
-    >I made... something... in audio form</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Podcasts I follow</h2>
-  <section><p>Some friends asked me for podcast recommendations, so this is a quick list of what I currently have on Overcast. Probably half of it is in Brazilian Portuguese.</p>
-<p><strong>Games</strong></p>
-<ul>
-<li>99Vidas</li>
-<li>The Best Games Period</li>
-<li>BigSushi.fm</li>
-<li>Game Dev Loadout</li>
-<li>Game Dev Unchained</li>
-<li>GameDev Breakdown</li>
-<li>Jogabilidade</li>
-<li>Nice Games Club</li>
-<li>Overkill</li>
-<li>pico chat</li>
-<li>Cidade Gamer</li>
-<li>PodQuest</li>
-<li>Pouco Pixel</li>
-<li>WannaPlay</li>
-</ul>
-<p><strong>Entrepreneurship / Freelancing / Work</strong></p>
-<ul>
-<li>Bootstrapped</li>
-<li>Creative Class</li>
-<li>Entreprogrammers Podcast</li>
-<li>Hurry Slowly</li>
-<li>Invisible Office Hours</li>
-<li>Noah Kagan Presents</li>
-<li>Side Hustle School</li>
-<li>Stacking the Bricks</li>
-<li>The James Altucher Show</li>
-<li>Rework</li>
-</ul>
-<p><strong>Others</strong></p>
-<ul>
-<li>Learn French by Podcast</li>
-<li>NerdCast</li>
-<li>The Tim Ferris Show</li>
-</ul>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Nov 8, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-11-08-podcasts/"
-    >Podcasts I follow</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Random quotes</h2>
-  <section><p>I created a small web app to show a random quote from a list I recorded over the years from books, talks, tweets, posts, podcasts, and more. I have been using it as my browsers&rsquo; default page, and it has been helpful in changing my mood and making me take a step back to focus.</p>
-<p>You can check it out here. Hope you enjoy it!</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Nov 7, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-11-07-random-quotes/"
-    >Random quotes</a
-  >
-</section><nav class="mt-14 flex"><a class="btn not-prose" href="/posts/page/4/"
-    >←Prev Page</a
-  ><a class="btn not-prose ml-auto" href="/posts/page/6/"
-    >Next Page→</a
-  ></nav></main><footer
-  class="mx-auto flex h-[4.5rem] max-w-(--w) items-center px-8 text-xs tracking-wider uppercase opacity-60"
->
-  <a class="link mx-6" href="https://gohugo.io/" rel="noopener" target="_blank"
-    >powered by hugo️️</a
-  >️
-</footer>
+  <main id="main">
+    <section class="archive">
+      <div class="archive-top">
+        <h1>Archive</h1><a href="/posts/">All posts →</a>
+      </div>
+      <ul class="entries">
+        <li><a href="/posts/2017-11-16-you-just-have-to-keep-moving-forward/">
+          <span>You just have to keep moving forward</span>
+          <time datetime="2017-11-16">Nov 16, 2017</time>
+        </a></li>
+        <li><a href="/posts/2017-11-15-firefly/">
+          <span>Firefly</span>
+          <time datetime="2017-11-15">Nov 15, 2017</time>
+        </a></li>
+        <li><a href="/posts/2017-11-15-keeping-momentum/">
+          <span>Keeping momentum</span>
+          <time datetime="2017-11-15">Nov 15, 2017</time>
+        </a></li>
+        <li><a href="/posts/2017-11-12-sense-of-self/">
+          <span>Sense of self</span>
+          <time datetime="2017-11-12">Nov 12, 2017</time>
+        </a></li>
+        <li><a href="/posts/2017-11-11-consumption-output/">
+          <span>Consumption output</span>
+          <time datetime="2017-11-11">Nov 11, 2017</time>
+        </a></li>
+        <li><a href="/posts/2017-11-10-creative-output/">
+          <span>Creative output</span>
+          <time datetime="2017-11-10">Nov 10, 2017</time>
+        </a></li>
+        <li><a href="/posts/2017-11-09-i-have-a-tattoo-now/">
+          <span>I have a tattoo now!</span>
+          <time datetime="2017-11-09">Nov 9, 2017</time>
+        </a></li>
+        <li><a href="/posts/2017-11-09-i-made-something-in-audio-form/">
+          <span>I made... something... in audio form</span>
+          <time datetime="2017-11-09">Nov 9, 2017</time>
+        </a></li>
+        <li><a href="/posts/2017-11-08-podcasts/">
+          <span>Podcasts I follow</span>
+          <time datetime="2017-11-08">Nov 8, 2017</time>
+        </a></li>
+        <li><a href="/posts/2017-11-07-random-quotes/">
+          <span>Random quotes</span>
+          <time datetime="2017-11-07">Nov 7, 2017</time>
+        </a></li>
+      </ul>
+        <nav class="pager" aria-label="Pagination"><a href="/posts/page/4/">← Newer posts</a><a class="older" href="/posts/page/6/">Older posts →</a>
+        </nav>
+    </section>
+</main>
+  <footer class="bottom">
+    <a href="/">© 2026 Dirceu Pereira Tiegs</a>
+    <nav aria-label="Elsewhere">
+      <a rel="me" href="https://github.com/dirceu">GitHub</a>
+      <a rel="me" href="https://twitter.com/dirceu">Twitter</a>
+      <a rel="me" href="https://linkedin.com/in/dirceu">LinkedIn</a>
+      <a rel="alternate" href="/index.xml">RSS</a>
+    </nav>
+  </footer>
 </body>
 </html>

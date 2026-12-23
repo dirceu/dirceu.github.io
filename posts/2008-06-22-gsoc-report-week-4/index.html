@@ -1,64 +1,22 @@
 <!doctype html>
-
-
-
-
-
-
-
-<html
-  class="not-ready lg:text-base"
-  style="--bg:#faf8f1"
-  lang="en-us"
-  dir="ltr"
-><head>
-  <meta charset="utf-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1, shrink-to-fit=no"
-  />
-
-  
-  <title>GSoC report - week 4-@dirceu</title>
-
-  
-  <meta name="theme-color" />
-
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GSoC report - week 4 · The Dirceu Gazette</title>
+  <meta name="author" content="Dirceu Pereira Tiegs">
   <meta name="description" content="I had some problems this week (many exams and things to do on university), so this was a slow week on GSoC.
-I worked on creating tests for my last week&rsquo;s patches. Unfortunately I took the wrong direction, writing some code to monkeypatch the gocept.zeoraid.storage.RAIDStorage.__apply_single_storage() method to provide logging and see if the requests are being distributed; Christian later suggested that it should be better to write a simple storage implementation to avoid using monkeypatching (it doesn&rsquo;t need to be a ClientStorage compatible storage, it just need to implement some needed methods such as gocept.zeoraid.tests.failingstorage.FailingStorage does)." />
-  <meta name="author" content="Dirceu Pereira Tiegs" /><link rel="preload stylesheet" as="style" href="https://dirceu.info/main.min.css" />
-
-  
-  <link rel="preload" as="image" href="https://dirceu.info/theme.png" />
-
-  <link rel="preload" as="image" href="https://www.gravatar.com/avatar/ea03ba48f7041d9bf675a067806d9d76?s=160&amp;d=identicon" />
-
-  <link rel="preload" as="image" href="https://dirceu.info/twitter.svg" /><link rel="preload" as="image" href="https://dirceu.info/github.svg" /><link rel="preload" as="image" href="https://dirceu.info/linkedin.svg" /><link rel="preload" as="image" href="https://dirceu.info/rss.svg" />
-
-  <script
-    defer
-    src="https://dirceu.info/highlight.min.js"
-    onload="hljs.initHighlightingOnLoad();"
-  ></script>
-
-  
-  <link
-    rel="icon"
-    href="https://dirceu.info/favicon.ico"
-  />
-  <link
-    rel="apple-touch-icon"
-    href="https://dirceu.info/apple-touch-icon.png"
-  />
-
-  <meta name="generator" content="Hugo 0.158.0">
+I worked on creating tests for my last week’s patches. …">
+  <link rel="canonical" href="https://dirceu.info/posts/2008-06-22-gsoc-report-week-4/">
+  <link rel="alternate" type="application/rss+xml" href="/index.xml" title="@dirceu">
+  <link rel="icon" href="/gazette/icon.svg" type="image/svg+xml"><meta name="generator" content="Hugo 0.158.0">
   <meta itemprop="name" content="GSoC report - week 4">
   <meta itemprop="description" content="I had some problems this week (many exams and things to do on university), so this was a slow week on GSoC.
 I worked on creating tests for my last week’s patches. Unfortunately I took the wrong direction, writing some code to monkeypatch the gocept.zeoraid.storage.RAIDStorage.__apply_single_storage() method to provide logging and see if the requests are being distributed; Christian later suggested that it should be better to write a simple storage implementation to avoid using monkeypatching (it doesn’t need to be a ClientStorage compatible storage, it just need to implement some needed methods such as gocept.zeoraid.tests.failingstorage.FailingStorage does).">
   <meta itemprop="datePublished" content="2008-06-22T00:00:00+00:00">
   <meta itemprop="dateModified" content="2008-06-22T00:00:00+00:00">
-  <meta itemprop="wordCount" content="118"><meta property="og:url" content="https://dirceu.info/posts/2008-06-22-gsoc-report-week-4/">
+  <meta itemprop="wordCount" content="118">
+  <meta itemprop="image" content="https://dirceu.info/gazette/eye.webp"><meta property="og:url" content="https://dirceu.info/posts/2008-06-22-gsoc-report-week-4/">
   <meta property="og:site_name" content="@dirceu">
   <meta property="og:title" content="GSoC report - week 4">
   <meta property="og:description" content="I had some problems this week (many exams and things to do on university), so this was a slow week on GSoC.
@@ -68,153 +26,99 @@ I worked on creating tests for my last week’s patches. Unfortunately I took th
     <meta property="article:section" content="posts">
     <meta property="article:published_time" content="2008-06-22T00:00:00+00:00">
     <meta property="article:modified_time" content="2008-06-22T00:00:00+00:00">
+    <meta property="og:image" content="https://dirceu.info/gazette/eye.webp">
 
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://dirceu.info/gazette/eye.webp">
   <meta name="twitter:title" content="GSoC report - week 4">
   <meta name="twitter:description" content="I had some problems this week (many exams and things to do on university), so this was a slow week on GSoC.
 I worked on creating tests for my last week’s patches. Unfortunately I took the wrong direction, writing some code to monkeypatch the gocept.zeoraid.storage.RAIDStorage.__apply_single_storage() method to provide logging and see if the requests are being distributed; Christian later suggested that it should be better to write a simple storage implementation to avoid using monkeypatching (it doesn’t need to be a ClientStorage compatible storage, it just need to implement some needed methods such as gocept.zeoraid.tests.failingstorage.FailingStorage does).">
 
-  <link rel="canonical" href="https://dirceu.info/posts/2008-06-22-gsoc-report-week-4/" />
-</head>
-<body
-    class="bg-(--bg) text-black antialiased duration-200 ease-out [-webkit-tap-highlight-color:transparent] dark:text-white"
-  ><header
-  class="mx-auto flex h-[4.5rem] max-w-(--w) px-8 whitespace-nowrap lg:justify-center"
->
-  <div class="relative z-50 flex items-center ltr:mr-auto rtl:ml-auto">
-    <a
-      class="-translate-y-[1px] text-2xl font-medium"
-      href="https://dirceu.info/"
-      >@dirceu</a
-    >
-    <div
-      class="btn-dark text-[0px] ltr:ml-4 rtl:mr-4 h-6 w-6 shrink-0 cursor-pointer [background:url(./theme.png)_left_center/_auto_theme('spacing.6')_no-repeat] [transition:_background-position_0.4s_steps(5)] dark:[background-position:right]"
-      role="button"
-      aria-label="Dark"
-    ></div>
-  </div>
-
-  <div
-    class="btn-menu relative z-50 flex h-[4.5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden ltr:-mr-8 rtl:-ml-8"
-    role="button"
-    aria-label="Menu"
-  ></div>
-
   <script>
-    
-    const htmlClass = document.documentElement.classList;
-    setTimeout(() => {
-      htmlClass.remove('not-ready');
-    }, 10);
-
-    
-    const btnMenu = document.querySelector('.btn-menu');
-    btnMenu.addEventListener('click', () => {
-      htmlClass.toggle('open');
-    });
-
-    
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    const lightBg = '#faf8f1'.replace(/"/g, '');
-    const setDark = (isDark) => {
-      metaTheme.setAttribute('content', isDark ? '#000' : lightBg);
-      htmlClass[isDark ? 'add' : 'remove']('dark');
-      localStorage.setItem('dark', isDark);
-    };
-
-    
-    const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
-    if (htmlClass.contains('dark')) {
-      setDark(true);
-    } else {
-      const darkVal = localStorage.getItem('dark');
-      setDark(darkVal ? darkVal === 'true' : darkScheme.matches);
-    }
-
-    
-    darkScheme.addEventListener('change', (event) => {
-      setDark(event.matches);
-    });
-
-    
-    const btnDark = document.querySelector('.btn-dark');
-    btnDark.addEventListener('click', () => {
-      setDark(localStorage.getItem('dark') !== 'true');
-    });
+    try { document.documentElement.classList.toggle('dark', localStorage.getItem('dark') === 'true'); } catch {}
   </script>
-
-  <div
-    class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full flex-col justify-center bg-(--bg) pb-16 duration-200 select-none lg:static lg:h-auto lg:flex-row lg:bg-transparent! lg:pb-0 lg:transition-none"
-  ><nav
-      class="lg:ml-12 lg:flex lg:flex-row lg:items-center lg:space-x-10 rtl:space-x-reverse"
-    ><a
-        class="block text-center text-xl leading-[5rem] lg:text-base lg:font-normal"
-        href="/about/"
-        >Who?</a
-      ><a
-        class="block text-center text-xl leading-[5rem] lg:text-base lg:font-normal"
-        href="/now/"
-        >Now</a
-      ></nav><nav
-      class="mt-12 flex justify-center space-x-10 lg:mt-0 lg:items-center ltr:lg:ml-14 rtl:space-x-reverse rtl:lg:mr-14 dark:invert"
-    >
-      <a
-        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-        style="--url: url(./twitter.svg)"
-        href="https://twitter.com/dirceu"
-        target="_blank"
-        rel="me"
-      >twitter</a>
-      <a
-        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-        style="--url: url(./github.svg)"
-        href="https://github.com/dirceu"
-        target="_blank"
-        rel="me"
-      >github</a>
-      <a
-        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-        style="--url: url(./linkedin.svg)"
-        href="https://linkedin.com/in/dirceu"
-        target="_blank"
-        rel="me"
-      >linkedin</a>
-      <a
-        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-        style="--url: url(./rss.svg)"
-        href="https://dirceu.info/index.xml"
-        target="_blank"
-        rel="alternate"
-      >rss</a>
-    </nav>
+  <link rel="stylesheet" href="/gazette.min.css">
+  <script defer src="/gazette.min.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="top sheet compact">
+  <div class="mast">
+    <a class="cut editor" id="editor" href="/posts/2017-11-22-advice-to-myself/" title="Luke’s advice column" aria-label="Luke’s advice column"></a>
+    <a class="name" href="/">The Dirceu Gazette</a>
+    <a class="stamp" href="/about/" title="See the original reply" aria-label="John Romero’s reply to Dirceu">
+      <svg viewBox="0 0 112 112" aria-hidden="true">
+        <circle cx="56" cy="56" r="53" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="56" cy="56" r="49.5" fill="none" stroke="currentColor"/>
+        <path id="seal-top" d="M16 57a40 40 0 1 1 80 0" fill="none"/>
+        <path id="seal-base" d="M12 54a44 44 0 1 0 88 0" fill="none"/>
+        <text><textPath href="#seal-top" startOffset="50%">JOHN ROMERO</textPath></text>
+        <text><textPath href="#seal-base" startOffset="50%">@DIRCEU</textPath></text>
+        <path stroke="currentColor" d="M27 33h58M27 79h58"/>
+        <text x="56" y="53" class="verdict">YOU’RE</text>
+        <text x="56" y="73" class="verdict">RIGHT</text>
+        <text x="16" y="60">★</text><text x="96" y="60">★</text>
+      </svg>
+    </a>
   </div>
+  <div class="bar">
+    <span class="folio small">No. 083</span>
+    <nav class="links" aria-label="Main">
+      <a href="/" >Front page</a>
+      <a href="/posts/" aria-current="page">Archive</a>
+        <a href="/about/" >Who?</a>
+        <a href="/now/" >Now</a>
+      <button hidden id="random">Random post</button>
+    </nav>
+    <div class="tools">
+      <a href="/index.xml" aria-label="RSS feed" title="RSS feed"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><circle cx="4.5" cy="19.5" r="1.25"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17"/></svg></a>
+      <button id="theme" hidden aria-label="Night edition" title="Night edition"><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 1 1 0 16Z"/></svg></button>
+    </div>
+  </div>
+  <script type="application/json" id="destinations">["/posts/2025-05-02-learning-with-llms/","/posts/2025-04-24-my-ai-setup/","/posts/2024-12-30-2024-recommendations/","/posts/2018-11-05-make-harmful-habits-harder-to-do/","/posts/2018-10-28-the-floor-is-lava/","/posts/2018-10-26-help-me-help-you/","/posts/2018-10-24-unblock-yourself/","/posts/2018-10-22-planning-is-more-important-than-having-plans/","/posts/2018-10-20-am-i-having-fun/","/posts/2018-10-18-missed-a-day-dont-overreact/","/posts/2018-10-16-what-if-im-wrong/","/posts/2018-10-14-whats-the-next-step/","/posts/2018-08-27-blocking-websites/","/posts/2018-08-27-minimalism-and-games/","/posts/2018-08-25-auth0-architecture/","/posts/2018-08-25-minimalism-and-to-do-lists/","/posts/2018-08-24-mobile-minimalism/","/posts/2018-08-23-reading-for-mood-vs-reading-to-learn/","/posts/2018-08-22-reading-devices/","/posts/2018-08-21-number-of-finished-books-is-a-vanity-metric/","/posts/2018-03-25-silly-things/","/posts/2018-03-20-control/","/posts/2017-12-29-summer-sleep-deprivation/","/posts/2017-12-22-improving-my-journaling-habit/","/posts/2017-12-19-breaking-up-with-skyrim/","/posts/2017-12-18-i-love-long-bus-rides/","/posts/2017-12-17-resting-is-part-of-the-job/","/posts/2017-12-16-two-good-things/","/posts/2017-12-15-5-bullet-friday-dec-15th-2017/","/posts/2017-11-30-adventures-in-burnout-one-physicians-story/","/posts/2017-11-29-blank-slate/","/posts/2017-11-26-travel-light/","/posts/2017-11-25-improving-my-mood/","/posts/2017-11-24-319-2/","/posts/2017-11-24-answers-questions/","/posts/2017-11-22-advice-to-myself/","/posts/2017-11-21-defining-the-problem/","/posts/2017-11-19-special/","/posts/2017-11-18-298-2/","/posts/2017-11-18-wanting-more/","/posts/2017-11-16-you-just-have-to-keep-moving-forward/","/posts/2017-11-15-firefly/","/posts/2017-11-15-keeping-momentum/","/posts/2017-11-12-sense-of-self/","/posts/2017-11-11-consumption-output/","/posts/2017-11-10-creative-output/","/posts/2017-11-09-i-have-a-tattoo-now/","/posts/2017-11-09-i-made-something-in-audio-form/","/posts/2017-11-08-podcasts/","/posts/2017-11-07-random-quotes/","/posts/2017-11-05-248-2/","/posts/2017-11-03-taxonomy-of-bugs/","/posts/2017-04-15-success/","/posts/2017-04-13-fear-based-feelings/","/posts/2017-03-26-desire/","/posts/2017-03-22-experiments/","/posts/2017-03-19-groundlessness/","/posts/2015-08-15-on-final-things/","/posts/2015-07-10-perspective/","/posts/2014-06-22-hello-floripa/","/posts/2009-11-03-installing-raindrop-on-mac-os-x/","/posts/2009-10-10-mini-review-erlang-programming/","/posts/2009-10-09-dealing-with-distractions/","/posts/2009-08-10-installing-erlang-yaws-and-erlyweb-on-mac-os-x/","/posts/2009-04-13-im-a-mac-again/","/posts/2009-03-09-usando-emacs/","/posts/2008-11-26-why-you-should-switch-to-git/","/posts/2008-10-16-creating-rss-feeds-with-rssifier/","/posts/2008-10-07-quick-tip-testing-django-send_mail/","/posts/2008-09-03-browsers-gone-wild/","/posts/2008-08-30-usando-o-git-svn/","/posts/2008-08-18-gsoc-summary/","/posts/2008-08-15-gsoc-report-week-12/","/posts/2008-08-09-gsoc-report-week-11/","/posts/2008-08-02-gsoc-report-week-10/","/posts/2008-07-26-gsoc-report-week-9/","/posts/2008-07-18-gsoc-report-week-8/","/posts/2008-06-28-gsoc-report-week-5/","/posts/2008-06-22-gsoc-report-week-4/","/posts/2008-06-16-gsoc-report-week-3/","/posts/2008-05-11-gsoc-application-accepted/","/posts/2007-09-14-pyconbrasil-3/","/posts/2007-08-31-pyconbrasil-3-introducao-ao-grok/"]</script>
 </header>
-<main
-      class="prose prose-neutral dark:prose-invert relative mx-auto min-h-[calc(100vh-9rem)] max-w-(--w) px-8 pt-14 pb-16"
-    ><article>
-  <header class="mb-14">
-    <h1 class="my-0! pb-2.5">GSoC report - week 4</h1><div class="text-xs antialiased opacity-60"><time>Jun 22, 2008</time><span class="mx-1">&middot;</span>
-      <span>Dirceu Pereira Tiegs</span></div></header>
+<dialog closedby="any" aria-labelledby="advice">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <div class="cut editor"></div>
+  <h2 id="advice">Luke’s advice column</h2>
+  <div class="small">From “Advice to myself” · 2017</div>
+    <blockquote hidden>The past doesn’t matter and the future is not here yet. Focus on the present moment.</blockquote>
+    <blockquote hidden>Lower your expectations and be grateful for what is.</blockquote>
+    <blockquote hidden>You can’t make yourself happy; you can only let yourself be happy.</blockquote>
+    <blockquote hidden>Disregard physical posessions. Freedom and health are the most valuable things you can “have”.</blockquote>
+    <blockquote hidden>New information, new games, new books, new gadgets… you already have more than enough to be informed and entertained for years.</blockquote>
+    <blockquote hidden>Eat meat and vegetables. Drink water. Walk. You don’t need much effort to be healthy.</blockquote>
+    <blockquote hidden>Ask yourself: “Have I simplified enough?”</blockquote>
+    <blockquote hidden>Ask yourself: “Does this bring me joy?”</blockquote>
+    <blockquote hidden>Everything is impermanent. Everyone will die. Nothing matters. Have fun!</blockquote>
+  <button class="read" id="next">Another clipping ↻</button>
+  <a href="/posts/2017-11-22-advice-to-myself/">Read the original →</a>
+</dialog>
 
-  <section><p>I had some problems this week (many exams and things to do on university), so this was a slow week on GSoC.</p>
+  <main id="main">
+  <article class="article">
+      <a class="back" href="/posts/">← All posts</a>
+    <h1>GSoC report - week 4</h1>
+      <div class="byline">
+        <time datetime="2008-06-22">Jun 22, 2008</time>
+        · Dirceu Pereira Tiegs · 1 min read
+      </div>
+    <div class="prose"><p>I had some problems this week (many exams and things to do on university), so this was a slow week on GSoC.</p>
 <p>I worked on creating tests for my last week&rsquo;s patches. Unfortunately I took the wrong direction, writing some code to monkeypatch the gocept.zeoraid.storage.RAIDStorage.__apply_single_storage() method to provide logging and see if the requests are being distributed; Christian later suggested that it should be better to write a simple storage implementation to avoid using monkeypatching (it doesn&rsquo;t need to be a ClientStorage compatible storage, it just need to implement some needed methods such as gocept.zeoraid.tests.failingstorage.FailingStorage does).</p>
 <p>Next week I will work on finishing this task and hopefully starting my next task - parallelize requests to multiple backends, probably.</p>
-</section>
-
-  <nav
-    class="mt-24 flex overflow-hidden rounded-xl bg-black/[3%] text-lg leading-[1.2]! *:flex *:w-1/2 *:items-center *:p-5 *:font-medium *:no-underline dark:bg-white/[8%] [&>*:hover]:bg-black/[2%] dark:[&>*:hover]:bg-white/[3%]"
-  ><a class="ltr:pr-3 rtl:pl-3" href="https://dirceu.info/posts/2008-06-28-gsoc-report-week-5/"
-      ><span class="ltr:mr-1.5 rtl:ml-1.5">←</span><span>GSoC report - week 5</span></a
-    ><a
-      class="justify-end pl-3 ltr:ml-auto rtl:mr-auto"
-      href="https://dirceu.info/posts/2008-06-16-gsoc-report-week-3/"
-      ><span>GSoC report - week 3</span><span class="ltr:ml-1.5 rtl:mr-1.5">→</span></a
-    ></nav></article></main><footer
-  class="mx-auto flex h-[4.5rem] max-w-(--w) items-center px-8 text-xs tracking-wider uppercase opacity-60"
->
-  <a class="link mx-6" href="https://gohugo.io/" rel="noopener" target="_blank"
-    >powered by hugo️️</a
-  >️
-</footer>
+</div>
+      <nav class="pager" aria-label="More posts"><a href="/posts/2008-06-28-gsoc-report-week-5/">← GSoC report - week 5</a><a class="older" href="/posts/2008-06-16-gsoc-report-week-3/">GSoC report - week 3 →</a>
+      </nav>
+  </article>
+</main>
+  <footer class="bottom">
+    <a href="/">© 2026 Dirceu Pereira Tiegs</a>
+    <nav aria-label="Elsewhere">
+      <a rel="me" href="https://github.com/dirceu">GitHub</a>
+      <a rel="me" href="https://twitter.com/dirceu">Twitter</a>
+      <a rel="me" href="https://linkedin.com/in/dirceu">LinkedIn</a>
+      <a rel="alternate" href="/index.xml">RSS</a>
+    </nav>
+  </footer>
 </body>
 </html>

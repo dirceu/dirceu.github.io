@@ -1,413 +1,156 @@
 <!doctype html>
-
-
-
-
-
-
-
-<html
-  class="not-ready lg:text-base"
-  style="--bg:#faf8f1"
-  lang="en-us"
-  dir="ltr"
-><head>
-  <meta charset="utf-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1, shrink-to-fit=no"
-  />
-
-  
-  <title>@dirceu</title>
-
-  
-  <meta name="theme-color" />
-
-  
-  <meta
-    name="description"
-    content="A personal blog"
-  />
-  <meta name="author" content="Dirceu Pereira Tiegs" /><link rel="preload stylesheet" as="style" href="https://dirceu.info/main.min.css" />
-
-  
-  <link rel="preload" as="image" href="https://dirceu.info/theme.png" />
-
-  <link rel="preload" as="image" href="https://www.gravatar.com/avatar/ea03ba48f7041d9bf675a067806d9d76?s=160&amp;d=identicon" />
-
-  <link rel="preload" as="image" href="https://dirceu.info/twitter.svg" /><link rel="preload" as="image" href="https://dirceu.info/github.svg" /><link rel="preload" as="image" href="https://dirceu.info/linkedin.svg" /><link rel="preload" as="image" href="https://dirceu.info/rss.svg" />
-
-  
-
-  
-  <link
-    rel="icon"
-    href="https://dirceu.info/favicon.ico"
-  />
-  <link
-    rel="apple-touch-icon"
-    href="https://dirceu.info/apple-touch-icon.png"
-  />
-
-  <meta name="generator" content="Hugo 0.158.0">
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Dirceu Gazette · Dirceu Pereira Tiegs</title>
+  <meta name="author" content="Dirceu Pereira Tiegs">
+  <meta name="description" content="The Dirceu Gazette, a personal blog by Dirceu Pereira Tiegs.">
+  <link rel="canonical" href="https://dirceu.info/">
+  <link rel="alternate" type="application/rss+xml" href="/index.xml" title="@dirceu">
+  <link rel="icon" href="/gazette/icon.svg" type="image/svg+xml"><meta name="generator" content="Hugo 0.158.0">
   <meta itemprop="name" content="@dirceu">
+  <meta itemprop="description" content="The Dirceu Gazette, a personal blog by Dirceu Pereira Tiegs.">
   <meta itemprop="datePublished" content="2025-05-02T00:00:00+00:00">
-  <meta itemprop="dateModified" content="2025-05-02T00:00:00+00:00"><meta property="og:url" content="https://dirceu.info/">
+  <meta itemprop="dateModified" content="2025-05-02T00:00:00+00:00">
+  <meta itemprop="image" content="https://dirceu.info/gazette/eye.webp"><meta property="og:url" content="https://dirceu.info/">
   <meta property="og:site_name" content="@dirceu">
   <meta property="og:title" content="@dirceu">
+  <meta property="og:description" content="The Dirceu Gazette, a personal blog by Dirceu Pereira Tiegs.">
   <meta property="og:locale" content="en_us">
   <meta property="og:type" content="website">
+    <meta property="og:image" content="https://dirceu.info/gazette/eye.webp">
 
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://dirceu.info/gazette/eye.webp">
   <meta name="twitter:title" content="@dirceu">
-<link
-    rel="alternate"
-    type="application/rss&#43;xml"
-    href="https://dirceu.info/index.xml"
-    title="@dirceu"
-  />
-  <link rel="canonical" href="https://dirceu.info/" />
-</head>
-<body
-    class="bg-(--bg) text-black antialiased duration-200 ease-out [-webkit-tap-highlight-color:transparent] dark:text-white"
-  ><header
-  class="mx-auto flex h-[4.5rem] max-w-(--w) px-8 whitespace-nowrap lg:justify-center"
->
-  <div class="relative z-50 flex items-center ltr:mr-auto rtl:ml-auto">
-    <a
-      class="-translate-y-[1px] text-2xl font-medium"
-      href="https://dirceu.info/"
-      >@dirceu</a
-    >
-    <div
-      class="btn-dark text-[0px] ltr:ml-4 rtl:mr-4 h-6 w-6 shrink-0 cursor-pointer [background:url(./theme.png)_left_center/_auto_theme('spacing.6')_no-repeat] [transition:_background-position_0.4s_steps(5)] dark:[background-position:right]"
-      role="button"
-      aria-label="Dark"
-    ></div>
-  </div>
-
-  <div
-    class="btn-menu relative z-50 flex h-[4.5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden ltr:-mr-8 rtl:-ml-8"
-    role="button"
-    aria-label="Menu"
-  ></div>
+  <meta name="twitter:description" content="The Dirceu Gazette, a personal blog by Dirceu Pereira Tiegs.">
 
   <script>
-    
-    const htmlClass = document.documentElement.classList;
-    setTimeout(() => {
-      htmlClass.remove('not-ready');
-    }, 10);
-
-    
-    const btnMenu = document.querySelector('.btn-menu');
-    btnMenu.addEventListener('click', () => {
-      htmlClass.toggle('open');
-    });
-
-    
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    const lightBg = '#faf8f1'.replace(/"/g, '');
-    const setDark = (isDark) => {
-      metaTheme.setAttribute('content', isDark ? '#000' : lightBg);
-      htmlClass[isDark ? 'add' : 'remove']('dark');
-      localStorage.setItem('dark', isDark);
-    };
-
-    
-    const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
-    if (htmlClass.contains('dark')) {
-      setDark(true);
-    } else {
-      const darkVal = localStorage.getItem('dark');
-      setDark(darkVal ? darkVal === 'true' : darkScheme.matches);
-    }
-
-    
-    darkScheme.addEventListener('change', (event) => {
-      setDark(event.matches);
-    });
-
-    
-    const btnDark = document.querySelector('.btn-dark');
-    btnDark.addEventListener('click', () => {
-      setDark(localStorage.getItem('dark') !== 'true');
-    });
+    try { document.documentElement.classList.toggle('dark', localStorage.getItem('dark') === 'true'); } catch {}
   </script>
-
-  <div
-    class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full flex-col justify-center bg-(--bg) pb-16 duration-200 select-none lg:static lg:h-auto lg:flex-row lg:bg-transparent! lg:pb-0 lg:transition-none"
-  ><nav
-      class="lg:ml-12 lg:flex lg:flex-row lg:items-center lg:space-x-10 rtl:space-x-reverse"
-    ><a
-        class="block text-center text-xl leading-[5rem] lg:text-base lg:font-normal"
-        href="/about/"
-        >Who?</a
-      ><a
-        class="block text-center text-xl leading-[5rem] lg:text-base lg:font-normal"
-        href="/now/"
-        >Now</a
-      ></nav><nav
-      class="mt-12 flex justify-center space-x-10 lg:mt-0 lg:items-center ltr:lg:ml-14 rtl:space-x-reverse rtl:lg:mr-14 dark:invert"
-    >
-      <a
-        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-        style="--url: url(./twitter.svg)"
-        href="https://twitter.com/dirceu"
-        target="_blank"
-        rel="me"
-      >twitter</a>
-      <a
-        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-        style="--url: url(./github.svg)"
-        href="https://github.com/dirceu"
-        target="_blank"
-        rel="me"
-      >github</a>
-      <a
-        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-        style="--url: url(./linkedin.svg)"
-        href="https://linkedin.com/in/dirceu"
-        target="_blank"
-        rel="me"
-      >linkedin</a>
-      <a
-        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-        style="--url: url(./rss.svg)"
-        href="https://dirceu.info/index.xml"
-        target="_blank"
-        rel="alternate"
-      >rss</a>
-    </nav>
+  <link rel="stylesheet" href="/gazette.min.css">
+  <script defer src="/gazette.min.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="top sheet ">
+  <div class="dateline small">
+    <span>Toronto, Canada</span>
+    <span>A personal blog by <b>Dirceu Pereira Tiegs</b></span>
+    <span>Est. 2007</span>
   </div>
+  <div class="mast">
+    <a class="cut editor" id="editor" href="/posts/2017-11-22-advice-to-myself/" title="Luke’s advice column" aria-label="Luke’s advice column"></a>
+    <a class="name" href="/">The Dirceu Gazette</a>
+    <a class="stamp" href="/about/" title="See the original reply" aria-label="John Romero’s reply to Dirceu">
+      <svg viewBox="0 0 112 112" aria-hidden="true">
+        <circle cx="56" cy="56" r="53" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="56" cy="56" r="49.5" fill="none" stroke="currentColor"/>
+        <path id="seal-top" d="M16 57a40 40 0 1 1 80 0" fill="none"/>
+        <path id="seal-base" d="M12 54a44 44 0 1 0 88 0" fill="none"/>
+        <text><textPath href="#seal-top" startOffset="50%">JOHN ROMERO</textPath></text>
+        <text><textPath href="#seal-base" startOffset="50%">@DIRCEU</textPath></text>
+        <path stroke="currentColor" d="M27 33h58M27 79h58"/>
+        <text x="56" y="53" class="verdict">YOU’RE</text>
+        <text x="56" y="73" class="verdict">RIGHT</text>
+        <text x="16" y="60">★</text><text x="96" y="60">★</text>
+      </svg>
+    </a>
+  </div>
+  <div class="bar">
+    <span class="folio small">No. 083</span>
+    <nav class="links" aria-label="Main">
+      <a href="/" aria-current="page">Front page</a>
+      <a href="/posts/" >Archive</a>
+        <a href="/about/" >Who?</a>
+        <a href="/now/" >Now</a>
+      <button hidden id="random">Random post</button>
+    </nav>
+    <div class="tools">
+      <a href="/index.xml" aria-label="RSS feed" title="RSS feed"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><circle cx="4.5" cy="19.5" r="1.25"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17"/></svg></a>
+      <button id="theme" hidden aria-label="Night edition" title="Night edition"><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 1 1 0 16Z"/></svg></button>
+    </div>
+  </div>
+  <script type="application/json" id="destinations">["/posts/2025-05-02-learning-with-llms/","/posts/2025-04-24-my-ai-setup/","/posts/2024-12-30-2024-recommendations/","/posts/2018-11-05-make-harmful-habits-harder-to-do/","/posts/2018-10-28-the-floor-is-lava/","/posts/2018-10-26-help-me-help-you/","/posts/2018-10-24-unblock-yourself/","/posts/2018-10-22-planning-is-more-important-than-having-plans/","/posts/2018-10-20-am-i-having-fun/","/posts/2018-10-18-missed-a-day-dont-overreact/","/posts/2018-10-16-what-if-im-wrong/","/posts/2018-10-14-whats-the-next-step/","/posts/2018-08-27-blocking-websites/","/posts/2018-08-27-minimalism-and-games/","/posts/2018-08-25-auth0-architecture/","/posts/2018-08-25-minimalism-and-to-do-lists/","/posts/2018-08-24-mobile-minimalism/","/posts/2018-08-23-reading-for-mood-vs-reading-to-learn/","/posts/2018-08-22-reading-devices/","/posts/2018-08-21-number-of-finished-books-is-a-vanity-metric/","/posts/2018-03-25-silly-things/","/posts/2018-03-20-control/","/posts/2017-12-29-summer-sleep-deprivation/","/posts/2017-12-22-improving-my-journaling-habit/","/posts/2017-12-19-breaking-up-with-skyrim/","/posts/2017-12-18-i-love-long-bus-rides/","/posts/2017-12-17-resting-is-part-of-the-job/","/posts/2017-12-16-two-good-things/","/posts/2017-12-15-5-bullet-friday-dec-15th-2017/","/posts/2017-11-30-adventures-in-burnout-one-physicians-story/","/posts/2017-11-29-blank-slate/","/posts/2017-11-26-travel-light/","/posts/2017-11-25-improving-my-mood/","/posts/2017-11-24-319-2/","/posts/2017-11-24-answers-questions/","/posts/2017-11-22-advice-to-myself/","/posts/2017-11-21-defining-the-problem/","/posts/2017-11-19-special/","/posts/2017-11-18-298-2/","/posts/2017-11-18-wanting-more/","/posts/2017-11-16-you-just-have-to-keep-moving-forward/","/posts/2017-11-15-firefly/","/posts/2017-11-15-keeping-momentum/","/posts/2017-11-12-sense-of-self/","/posts/2017-11-11-consumption-output/","/posts/2017-11-10-creative-output/","/posts/2017-11-09-i-have-a-tattoo-now/","/posts/2017-11-09-i-made-something-in-audio-form/","/posts/2017-11-08-podcasts/","/posts/2017-11-07-random-quotes/","/posts/2017-11-05-248-2/","/posts/2017-11-03-taxonomy-of-bugs/","/posts/2017-04-15-success/","/posts/2017-04-13-fear-based-feelings/","/posts/2017-03-26-desire/","/posts/2017-03-22-experiments/","/posts/2017-03-19-groundlessness/","/posts/2015-08-15-on-final-things/","/posts/2015-07-10-perspective/","/posts/2014-06-22-hello-floripa/","/posts/2009-11-03-installing-raindrop-on-mac-os-x/","/posts/2009-10-10-mini-review-erlang-programming/","/posts/2009-10-09-dealing-with-distractions/","/posts/2009-08-10-installing-erlang-yaws-and-erlyweb-on-mac-os-x/","/posts/2009-04-13-im-a-mac-again/","/posts/2009-03-09-usando-emacs/","/posts/2008-11-26-why-you-should-switch-to-git/","/posts/2008-10-16-creating-rss-feeds-with-rssifier/","/posts/2008-10-07-quick-tip-testing-django-send_mail/","/posts/2008-09-03-browsers-gone-wild/","/posts/2008-08-30-usando-o-git-svn/","/posts/2008-08-18-gsoc-summary/","/posts/2008-08-15-gsoc-report-week-12/","/posts/2008-08-09-gsoc-report-week-11/","/posts/2008-08-02-gsoc-report-week-10/","/posts/2008-07-26-gsoc-report-week-9/","/posts/2008-07-18-gsoc-report-week-8/","/posts/2008-06-28-gsoc-report-week-5/","/posts/2008-06-22-gsoc-report-week-4/","/posts/2008-06-16-gsoc-report-week-3/","/posts/2008-05-11-gsoc-application-accepted/","/posts/2007-09-14-pyconbrasil-3/","/posts/2007-08-31-pyconbrasil-3-introducao-ao-grok/"]</script>
 </header>
-<main
-      class="prose prose-neutral dark:prose-invert relative mx-auto min-h-[calc(100vh-9rem)] max-w-(--w) px-8 pt-14 pb-16"
-    >
+<dialog closedby="any" aria-labelledby="advice">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <div class="cut editor"></div>
+  <h2 id="advice">Luke’s advice column</h2>
+  <div class="small">From “Advice to myself” · 2017</div>
+    <blockquote hidden>The past doesn’t matter and the future is not here yet. Focus on the present moment.</blockquote>
+    <blockquote hidden>Lower your expectations and be grateful for what is.</blockquote>
+    <blockquote hidden>You can’t make yourself happy; you can only let yourself be happy.</blockquote>
+    <blockquote hidden>Disregard physical posessions. Freedom and health are the most valuable things you can “have”.</blockquote>
+    <blockquote hidden>New information, new games, new books, new gadgets… you already have more than enough to be informed and entertained for years.</blockquote>
+    <blockquote hidden>Eat meat and vegetables. Drink water. Walk. You don’t need much effort to be healthy.</blockquote>
+    <blockquote hidden>Ask yourself: “Have I simplified enough?”</blockquote>
+    <blockquote hidden>Ask yourself: “Does this bring me joy?”</blockquote>
+    <blockquote hidden>Everything is impermanent. Everyone will die. Nothing matters. Have fun!</blockquote>
+  <button class="read" id="next">Another clipping ↻</button>
+  <a href="/posts/2017-11-22-advice-to-myself/">Read the original →</a>
+</dialog>
 
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Silly things</h2>
-  <section><p>In the past few months I took some time to evaluate:</p>
-<ul>
-<li>What I do or consume on a regular basis (books, music, games, tv shows, Twitter, etc)</li>
-<li>What really brings me joy</li>
-</ul>
-<p>One thing that has been sitting in the back of my head for a long time (not fully examined) is that the content I consume has the power to change my mood and even my interests for a certain period of time - which is one of the reasons why I make a point of reading my quotes and self-advice regularly.</p>
-<p>When I started to compare what I do/consume on a regular basis and what brings me joy, I realized that there was a huge discrepancy. One clear example is that violent/dark content (games, movies, tv shows) - which is something I tend to consume a lot - makes me feel sad, anxious, and upset, at least slightly (which in some circumstances is all that it takes to create a bad day); playing some Doom or listening to some heavy metal bands (again, something I enjoyed doing every day) would make me more tense, anxious, and overwhelmed - even if I felt like doing it! Watching some particular episodes of Game of Thrones would make me feel physically sick, even if I was very curious about it.</p>
-<p>After experimenting with that, I decided to try the opposite and only consumir <em>chill</em>, silly content&hellip; and it works! I started joking around, smiling more, humming to weird songs, and I found out really effective ways to improve my mood and make almost any day a &ldquo;good day&rdquo;.</p>
-<p>Some things I&rsquo;ve removed:</p>
-<ul>
-<li>I don&rsquo;t watch dark/violent/dramatic movies or TV shows. No more The Walking Dead or The Game of Thrones. 13 Reasons Why? Never.</li>
-<li>I don&rsquo;t play games that make me feel anxious, tense, or overly excited. No more Doom (or most other FPS games), no more fast-paced violent games.</li>
-<li>I don&rsquo;t read fiction books that makes me feel bad. American Psycho for instance&hellip; holy shit, <em>what the flying fuck</em> was the author thinking?</li>
-</ul>
-<p>What did I do instead? I started looking back and trying again things that made me feel happy and relaxed in the past&hellip; like watching anime, playing Animal Crossing, and listening to goofy happy songs. Some examples per category:</p>
-<ul>
-<li>Games: Animal Crossing, Stardew Valley, Terraria, and Phoenix Wright Trilogy. All silly, (largely) non-violent, and cute. ✨</li>
-<li>Movies and TV shows: I scoured reddit and YouTube for &ldquo;chill anime&rdquo; recommendations and found some great ones! I recently finished &ldquo;Gekkan Shouko Nozaki-kun&rdquo; and &ldquo;Mushishi&rdquo;, and I plan to watch the original Dragon Ball again (before DBZ). I also started Little Witch Academia but I have some mixed feelings about it, not sure I&rsquo;ll continue.</li>
-<li>For music, I&rsquo;m super into game soundtracks now. I&rsquo;ve been listening non-stop to the OSTs from Stardew Valley, VA-11 Hall-A, and The Crypt of the Necrodancer.</li>
-<li>As for books, I&rsquo;ve removed from my Kindle every book that I &ldquo;should&rdquo; read for self-improvement and bought a bunch from my favorite genre: cozy mystery! I&rsquo;ve been reading a lot of Agatha Christie and Arthur Conan Doyle and I love it. I&rsquo;m also going through a bunch of comic books and mangas including Calvin &amp; Hobbes and Dr Slump, which are definitely some of my all-time favorites.</li>
-</ul>
-<p>As with most of the improvements I achieved recently, this is related to mindfulness and is far from perfect: I still catch myself feeling angry for no reason after doing a long sketch of work while listening to Children of Bodom. As someone said, unconsciously we don&rsquo;t want what&rsquo;s best for us, we want what&rsquo;s <em>familiar</em>, so I need a conscious effort until silly/chill replaces my current &ldquo;default setting&rdquo;.</p>
-<p><em>PS: I wrote this on a bus ride without a good way to review or add links. #YOLO.</em></p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Mar 25, 2018</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2018-03-25-silly-things/"
-    >Silly things</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Control</h2>
-  <section><p><img src="/images/david-travis-547046-unsplash.jpg" alt="">(Photo by David Travis on Unsplash.)</p>
-<blockquote>
-<p>&ldquo;More money really DOESN&rsquo;T make you happy; the skill it takes to be happy with more money is the same skill it takes to be happy without it.&rdquo;</p>
-</blockquote>
-<p>(I know this is from Amy Hoy but I can&rsquo;t find the tweet anymore)</p>
-<p>This quote has been in my mind a lot recently. This is not just money-related; you can easily replace &ldquo;money&rdquo; with other types of objects or circumstances and you get the same overall principle: that being happy/at peace/focused/in control is a <strong>skill</strong> and it&rsquo;s largely independent from external circumstances.</p>
-<p>-&ndash;</p>
-<p>I burnt out really bad at my job last year, and one of the reasons was that I spent a lot of energy and time trying to be &ldquo;on top of things&rdquo; and trying to help with <em>every</em> situation - with incidents, tasks, advice, proofreading postmortems, you name it - even when the work itself was not completely related to my own work. I love helping people out, but to do that <strong>and</strong> focus on my own tasks I had to routinely work 10-12 hour days, and the stress + long hours + other family health issues ended up burning me out.</p>
-<p>With that quote in mind, when I got back I decided to shift this around completely. This involves learning:</p>
-<ul>
-<li>that &ldquo;I can help if I get involved&rdquo; is different than &ldquo;I should get involved&rdquo;.</li>
-<li>to set hard limits around my working time, doing 8 hours per day.</li>
-<li>that I shouldn&rsquo;t rush to fix things when I see something broken. <em>It&rsquo;s OK</em>, most things don&rsquo;t matter that much.</li>
-<li>that not delegating is largely arrogance-driven, in my case (<em>&ldquo;if I don&rsquo;t get involved, X will happen / will not happen and that&rsquo;s bad!&rdquo;</em>)</li>
-<li>that&rsquo;s OK to say &ldquo;no&rdquo; more often.</li>
-</ul>
-<p>These lessons are still sinking in, but the skill I&rsquo;m building - how to better control my energy, time, and attention - is extremely valuable and relevant to any scenario. It&rsquo;s about improving myself and my reaction to events instead of trying to just change my circumstances.</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Mar 20, 2018</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2018-03-20-control/"
-    >Control</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Summer == sleep deprivation</h2>
-  <section><p>It&rsquo;s hot and humid here in 🇧🇷 - hot and humid enough for me to have trouble sleeping during the day, and get a jolt of energy when it&rsquo;s colder (night and really early mornings).</p>
-<p>There&rsquo;s always a good side though: I&rsquo;ve seen more sunrises in the past two weeks than I did in the entire year before that!</p>
-<p><img src="/images/jake-givens-576.jpg" alt="">(Photo by Jake Givens on Unsplash.)</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Dec 29, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-12-29-summer-sleep-deprivation/"
-    >Summer == sleep deprivation</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Improving my journaling habit</h2>
-  <section><p><img src="/images/andrew-neel-308138.jpg" alt="">(Photo by Andrew Neel on Unsplash.)</p>
-<p>Journaling - writing to clear my thoughts, feel grateful about the good things,  understand better the things I fear, and just to collect important memories - is one of my most helpful habits.</p>
-<p>Others have written extensively about the benefits of journaling:</p>
-<ul>
-<li>Why Keeping a Daily Journal Could Change Your Life</li>
-<li>Become a Better Person by Keeping a Journal</li>
-<li>How Tim Ferriss Specifically Uses His Journal To Achieve Huge Goals</li>
-</ul>
-<p>I have journal entries in different places and formats dating back to 2009, and I&rsquo;m always amazed at how it improves my thinking and makes me feel better. However, I always face two problems:</p>
-<ol>
-<li>I keep forgetting to write on my journal, even though I <strong>always</strong> feel better after doing so.</li>
-<li>I often have a hard time knowing where to start writing.</li>
-</ol>
-<p>In order to solve these problems (<em>and also have some fun with coding!</em>) I developed a Telegram 🤖 chatbot called Dear Diary that <strong>a)</strong> reminds me daily and <strong>b)</strong> has helpful writing prompts to make it easier for me to start writing.</p>
-<p><img src="/images/dear-diary.gif" alt=""></p>
-<p>It has been helping me (and a couple of other early users) to keep the habit going, and it&rsquo;s really fun to use! If you&rsquo;re interested, click here to learn more and chat with the bot!</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Dec 22, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-12-22-improving-my-journaling-habit/"
-    >Improving my journaling habit</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Breaking up with Skyrim</h2>
-  <section><p><img src="/images/ugur-akdemir-238673.jpg" alt="">(Photo by Ugur Akdemir on Unsplash.)</p>
-<p>I started playing Skyrim on the PlayStation 3, many years ago. I absolutely loved it. It was the first really immersive electronic RPG I&rsquo;ve ever played, far beyond anything else: I could create many different characters, explore the world, and even roleplay in ways I could only do with pen &amp; paper RPGs before.</p>
-<p>My PS3 was full of unplayed games, by the way - it was used mostly for Skyrim and Netflix. After I sold my PS3 I bought Skyrim on Steam, and played a little bit there. After Steam, I bought it again on PS4 and played countless hours again. A few weeks ago I bought Skyrim for the <strong>fourth time</strong>, now on the Switch, and was immediately hooked.</p>
-<p>I&rsquo;m on a break now, and I have 2 rules for myself for the time being:</p>
-<ol>
-<li>I want to be with family as much as possible, and help with the situations we&rsquo;re in right now.</li>
-<li>I want to enjoy the time by trying as many different things as I can.</li>
-</ol>
-<p>Soon after starting my break I realized that I was still playing 1-4 hours of Skyrim per day&hellip; but why?</p>
-<ul>
-<li>It&rsquo;s convenient. It&rsquo;s there, mobile, on the Switch.</li>
-<li>It&rsquo;s safe. There are no unknowns, no excitement, no risk.</li>
-<li>It has a reward loop: you take a quest, you do it, you get the rewards&hellip; and more quests. It&rsquo;s an easy - and fake - way to feel productive, useful.</li>
-</ul>
-<p>Most importantly, it was actively preventing me from trying new things: new activities, new games, anything that could potentially get me anxious or nervous would immediately be replaced with a &ldquo;quick&rdquo; session of Skyrim.</p>
-<p>When I caught myself doing this, I realized this could not go on and deleted it.</p>
-<p><img src="/images/Blank_2390f304aa68cb2c73f7f45ed3f0528d.jpg" alt=""></p>
-<p>I felt an immediate sense of relief, and decided to move on. Since then, I:</p>
-<ul>
-<li>Deleted all the Kindle books except a new one that I wanted to read (The Sovereign Individual, which I already mentioned on the blog)</li>
-<li>Deleted all my Spotify playlists</li>
-<li>Deleted all my 3DS games except one (a new one, still unplayed)</li>
-<li>Deleted all my Switch games except one (a new one, still unplayed)</li>
-<li>Deleted all my bookmarks</li>
-</ul>
-<p>I did this to remove the convenient, the safe, so I can create space for the new, the exciting. Let&rsquo;s see how that goes!</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Dec 19, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-12-19-breaking-up-with-skyrim/"
-    >Breaking up with Skyrim</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">I love long bus rides</h2>
-  <section><p><img src="/images/chuttersnap-324669.jpg" alt="">(Photo by chuttersnap on Unsplash.)</p>
-<p>Recently I&rsquo;ve been traveling quite a bit to visit family members; mostly these are short distances, meaning 3-6 hours by bus (each way). I used to travel a lot by bus when I was a kid - up to 16-hour trips to visit my father in São Paulo - but spent most of my adult life traveling by plane.</p>
-<p>I really missed this. I love it!</p>
-<p>These long bus rides are a good combination of available time + physical space, lack of good internet connectivity, and lack of expectations that just invites me to think. I do <strong>a lot</strong> of thinking and journaling on these bus rides, and I always end up with great ideas.</p>
-<p>In a recent bus ride (from Florianópolis to Curitiba) I wrote almost 10 pages on my journal, planned fun stuff to do for the following two weeks, and made a ton of progress on a Telegram bot I&rsquo;m working on.</p>
-<p>It&rsquo;s interesting, but I have a really hard time creating the same sort of &ldquo;thinking environment&rdquo; when I&rsquo;m not traveling. Something to research about. 🤔</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Dec 18, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-12-18-i-love-long-bus-rides/"
-    >I love long bus rides</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Resting is part of the job</h2>
-  <section><p><img src="/images/toa-heftiba-399392.jpg" alt="">(Photo by Toa Heftiba on Unsplash.)</p>
-<p>I&rsquo;m a team lead and production engineer at Auth0; as such, a large part of my working hours are spent on reactive work, mostly dealing with incidents or unblocking someone from my team. Since we have people from several different timezones on the team and incidents can happen at any time, I have a tendency to work many more hours than what&rsquo;s advisable. It&rsquo;s not super rare for me to start at 8am and go until 9pm, eating lunch in front of the computer.</p>
-<p>This came up in a few 1:1s I had with my boss, who gave me a really useful piece advice, which was something along these lines:</p>
-<p><em>&ldquo;Embrace it. If there are no incidents going on and the team doesn&rsquo;t need your help right now, rest. Go watch a movie, or do some light work you particularly enjoy, but whatever you do, rest and recharge. Problems will happen, and when they do the team will need you to be sharp and decisive. Treat recharging as part of your job.&rdquo;</em></p>
-<p>As a new team lead, this is extremely important to keep in mind. I still have a hard time implementing it, but it&rsquo;s getting easier and better the more I learn to prioritize and focus on doing less, better.</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Dec 17, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-12-17-resting-is-part-of-the-job/"
-    >Resting is part of the job</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">&#34;Two good things&#34;</h2>
-  <section><p>I&rsquo;ve been going through some rough patches in my life recently, so I&rsquo;ve been trying out many different things to improve my mood and change how I tackle my days.</p>
-<p>A recent favorite has been the &ldquo;two good things&rdquo; exercise. It&rsquo;s very simple: every night my girlfriend and I talk about two good things that happened during the day, and why they were good things. As is the case of many worthwhile practices, this is hard to remember but yields very good results overall.</p>
-<p>It&rsquo;s very easy to focus on what&rsquo;s bad or needs to improve (at least for me) so this helps me stay aware of the positive things that happen on a daily basis, no matter how small they might look like at first.</p>
-<p>PS: I took this from a book or blog somewhere, but I don&rsquo;t remember and can&rsquo;t find where. 😶</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Dec 16, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-12-16-two-good-things/"
-    >&#34;Two good things&#34;</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">5-Bullet Friday - Dec 15th, 2017</h2>
-  <section><p>More than a little bit inspired by Tim Ferriss&rsquo; 5-Bullet Friday newsletter, I&rsquo;ll post here five interesting things I&rsquo;ve found (or revisited) in the past week.</p>
-<ul>
-<li>Nomad List 3.0 is a great resource to find a good place to travel to and work or play. Following the development and launch was really interesting and a huge inspiration.</li>
-<li>This list of Battery Life Hacks has been helping me go through the day with my overloaded iPhone 6.</li>
-<li>Franz is a recent favorite in the Mac app category; I&rsquo;ve been using it to open WhatsApp, Facebook Messenger, Slack, and a bunch of other messaging apps into a single place. I only use the Telegram native app separately (which is always open, which is not the case for Franz).</li>
-<li>The Sovereign Individual is a mind-blowing, almost prophetic book published before the year 2000 that talks about remote work, cryptocurrencies, digital nomads, social networks, mobile internet, and much more. Its thesis has been described here as well.</li>
-<li>Thought Unfinished is one of my favorite Twitter accounts, with many interesting insights and&hellip; well, unfinished thoughts.</li>
-</ul>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Dec 15, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-12-15-5-bullet-friday-dec-15th-2017/"
-    >5-Bullet Friday - Dec 15th, 2017</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Adventures in Burnout: One Physician’s Story</h2>
-  <section><p>Great blog post by The Happy Philosopher:</p>
-<blockquote>
-<p>I’ve noticed that certain people seem especially susceptible, those that are perfectionist, those who like to be in control and take ownership, and those that are most responsive to criticism or praise. (&hellip;) Over the course of my own professional life, with the usual trappings of a successful career arc in medicine, the claws of burnout took hold. I was a go-to guy, “The Man”, and I owned the role, but that did not mean that I was never wrong, never made a mistake, or never had a regrettable interaction with a patient or colleague. These were fortunately rare, but the personal damage nonetheless accumulated over time, an ever increasing load of unwanted emotional baggage.</p>
-</blockquote>
-<p>Read it in full here.</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Nov 30, 2017</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2017-11-30-adventures-in-burnout-one-physicians-story/"
-    >Adventures in Burnout: One Physician’s Story</a
-  >
-</section><nav class="mt-14 flex"><a class="btn not-prose" href="/page/2/"
-    >←Prev Page</a
-  ><a class="btn not-prose ml-auto" href="/page/4/"
-    >Next Page→</a
-  ></nav></main><footer
-  class="mx-auto flex h-[4.5rem] max-w-(--w) items-center px-8 text-xs tracking-wider uppercase opacity-60"
->
-  <a class="link mx-6" href="https://gohugo.io/" rel="noopener" target="_blank"
-    >powered by hugo️️</a
-  >️
-</footer>
+  <main id="main">
+    <section class="archive">
+      <div class="archive-top">
+        <h1>Archive</h1><a href="/posts/">All posts →</a>
+      </div>
+      <ul class="entries">
+        <li><a href="/posts/2018-03-25-silly-things/">
+          <span>Silly things</span>
+          <time datetime="2018-03-25">Mar 25, 2018</time>
+        </a></li>
+        <li><a href="/posts/2018-03-20-control/">
+          <span>Control</span>
+          <time datetime="2018-03-20">Mar 20, 2018</time>
+        </a></li>
+        <li><a href="/posts/2017-12-29-summer-sleep-deprivation/">
+          <span>Summer == sleep deprivation</span>
+          <time datetime="2017-12-29">Dec 29, 2017</time>
+        </a></li>
+        <li><a href="/posts/2017-12-22-improving-my-journaling-habit/">
+          <span>Improving my journaling habit</span>
+          <time datetime="2017-12-22">Dec 22, 2017</time>
+        </a></li>
+        <li><a href="/posts/2017-12-19-breaking-up-with-skyrim/">
+          <span>Breaking up with Skyrim</span>
+          <time datetime="2017-12-19">Dec 19, 2017</time>
+        </a></li>
+        <li><a href="/posts/2017-12-18-i-love-long-bus-rides/">
+          <span>I love long bus rides</span>
+          <time datetime="2017-12-18">Dec 18, 2017</time>
+        </a></li>
+        <li><a href="/posts/2017-12-17-resting-is-part-of-the-job/">
+          <span>Resting is part of the job</span>
+          <time datetime="2017-12-17">Dec 17, 2017</time>
+        </a></li>
+        <li><a href="/posts/2017-12-16-two-good-things/">
+          <span>&#34;Two good things&#34;</span>
+          <time datetime="2017-12-16">Dec 16, 2017</time>
+        </a></li>
+        <li><a href="/posts/2017-12-15-5-bullet-friday-dec-15th-2017/">
+          <span>5-Bullet Friday - Dec 15th, 2017</span>
+          <time datetime="2017-12-15">Dec 15, 2017</time>
+        </a></li>
+        <li><a href="/posts/2017-11-30-adventures-in-burnout-one-physicians-story/">
+          <span>Adventures in Burnout: One Physician’s Story</span>
+          <time datetime="2017-11-30">Nov 30, 2017</time>
+        </a></li>
+      </ul>
+        <nav class="pager" aria-label="Pagination"><a href="/page/2/">← Newer posts</a><a class="older" href="/page/4/">Older posts →</a>
+        </nav>
+    </section>
+</main>
+  <footer class="bottom">
+    <a href="/">© 2026 Dirceu Pereira Tiegs</a>
+    <nav aria-label="Elsewhere">
+      <a rel="me" href="https://github.com/dirceu">GitHub</a>
+      <a rel="me" href="https://twitter.com/dirceu">Twitter</a>
+      <a rel="me" href="https://linkedin.com/in/dirceu">LinkedIn</a>
+      <a rel="alternate" href="/index.xml">RSS</a>
+    </nav>
+  </footer>
 </body>
 </html>
