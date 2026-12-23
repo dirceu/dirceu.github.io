@@ -1,0 +1,26 @@
+{{ define "main" }}
+{{- $n := 0 }}{{ if eq .Section "posts" }}{{ range partial "exhibits.html" . }}{{ if eq .page $ }}{{ $n = .n }}{{ end }}{{ end }}{{ end }}
+<main id="main" class="file">
+  <p class="tab">{{ if $n }}Exhibit {{ $n }}{{ else if eq .RelPermalink "/about/" }}Exhibit zero{{ else }}Whereabouts of the defendant{{ end }}</p>
+  <article class="paper">
+    <h1>{{ partial "title.html" . | htmlUnescape }}</h1>
+    {{- if $n }}<p class="meta">Entered into evidence on <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></p>{{ end }}
+    <div class="prose">{{ .Content }}</div>
+    {{- if or $n (eq .RelPermalink "/about/") }}
+    <div id="rule" class="rule">
+      <h2>Does this prove the defendant wrong?</h2>
+      <div class="btns"><button class="btn" data-v="yes">Yes, it does</button> <button class="btn alt" data-v="no">No, he’s right</button></div>
+      <p id="ruling" aria-live="polite"></p>
+    </div>
+    {{- end }}
+  </article>
+  {{- if $n }}
+  <nav class="next" aria-label="More evidence">
+    {{- with .PrevInSection }}<a href="{{ .RelPermalink }}" rel="prev"><small>Earlier exhibit</small> {{ partial "title.html" . | htmlUnescape }}</a>{{ end }}
+    {{- with .NextInSection }}<a href="{{ .RelPermalink }}" rel="next"><small>Later exhibit</small> {{ partial "title.html" . | htmlUnescape }}</a>{{ end }}
+  </nav>
+  {{- end }}
+  <p class="back"><a class="btn alt" href="/">Return to the courtroom</a></p>
+</main>
+<script src="/court/ruling.js" defer></script>
+{{ end }}

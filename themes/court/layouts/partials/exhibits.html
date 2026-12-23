@@ -1,0 +1,5 @@
+{{- /* Every post, numbered in the order it was written. Returns [{n, page}] newest first. */ -}}
+{{- $out := slice -}}
+{{- $all := (where .Site.RegularPages "Section" "posts").ByDate -}}
+{{- range $i, $p := $all -}}{{- $out = $out | append (dict "n" (add $i 1) "page" $p) -}}{{- end -}}
+{{- return (collections.Reverse $out) -}}

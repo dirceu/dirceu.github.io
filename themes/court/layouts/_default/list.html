@@ -1,0 +1,11 @@
+{{ define "main" }}
+<main id="main">
+  <section id="evidence" class="solo">
+    <h1>{{ if eq .Section "posts" }}Evidence locker{{ else }}{{ .Title }}{{ end }}</h1>
+    {{- if eq .Section "posts" }}{{ partial "tags.html" (partial "exhibits.html" .) }}
+    {{- else if .Pages }}<ul class="tags">{{ range .Pages }}<li><a class="tag" href="{{ .RelPermalink }}"><b>{{ .Title }}</b></a></li>{{ end }}</ul>
+    {{- else }}<p>The drawer is empty. The drawer has always been empty. Please stop opening the drawer.</p>{{ end }}
+    <p><a class="btn" href="/">Return to the courtroom</a></p>
+  </section>
+</main>
+{{ end }}

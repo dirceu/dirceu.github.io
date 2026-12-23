@@ -1,0 +1,58 @@
+<svg id="stage" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMin slice" role="img" aria-label="A courtroom. The judge is a French bulldog in a wig.">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="11" cy="11" r="5.5" fill="#b92d20"/></pattern>
+    <pattern id="dots2" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="11" cy="11" r="5" fill="#0f6f73"/></pattern>
+    <pattern id="dots3" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="11" cy="11" r="5" fill="#e79a1d"/></pattern>
+    <filter id="crayon" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="11"/></filter>
+    <symbol id="duck" viewBox="0 0 150 150" overflow="visible">
+      <g stroke="#1d1a2b" stroke-width="7" stroke-linejoin="round"><path fill="#ffc933" d="M18 92c-8 40 22 54 62 54s66-22 62-56c-2-16-14-20-22-12-10 10-24 8-30 0 20-10 26-30 20-48C102 10 60 6 46 32c-8 16-4 30 4 40-14 2-28 6-32 20z"/><path fill="#ff7a2f" d="M44 42c-18-6-34 0-38 10 8 10 24 14 42 10z"/></g>
+      <circle cx="66" cy="38" r="7" fill="#1d1a2b"/><path fill="none" stroke="#1d1a2b" stroke-width="6" stroke-linecap="round" d="M78 104c14 14 34 10 40-4"/>
+    </symbol>
+  </defs>
+
+  <g class="scene" data-scene="judge">
+    <path fill="#e2402c" d="M0 0h1200v800H0z"/><path fill="url(#dots)" d="M0 0h1200v800H0z"/>
+    <g class="arch"><path fill="#ffc933" stroke="#1d1a2b" stroke-width="9" d="M196 800V270C196 80 380-60 600-60s404 140 404 330v530z"/><path fill="url(#dots3)" d="M196 800V270C196 80 380-60 600-60s404 140 404 330v530z"/></g>
+    <g fill="#1d1a2b"><path d="M90 0h22v800H90zM1088 0h22v800h-22z"/></g>
+    {{ partial "judge.html" . }}
+    <path fill="#8a3b22" stroke="#1d1a2b" stroke-width="9" d="M-10 690h1220v130H-10z"/><path fill="#b4552f" d="M0 695h1200v24H0z"/>
+    <g class="gavel-wrap"><g class="gavel"><path fill="#b4552f" stroke="#1d1a2b" stroke-width="9" stroke-linejoin="round" d="M866 640l130-96 14 20-130 96z"/><path fill="#d98046" stroke="#1d1a2b" stroke-width="9" stroke-linejoin="round" d="M812 610l54-38 52 74-54 38z"/><ellipse cx="1000" cy="556" rx="42" ry="34" fill="#6b6176" stroke="#1d1a2b" stroke-width="9"/><path stroke="#1d1a2b" stroke-width="7" stroke-linecap="round" d="M978 566l-10 14M994 572l-8 16"/></g></g>
+  </g>
+
+  <g class="scene" data-scene="stand">
+    <path fill="#17898c" d="M0 0h1200v800H0z"/><path fill="url(#dots2)" d="M0 0h1200v800H0z"/>
+    <path fill="#1d1a2b" d="M130 0h20v800h-20zM1050 0h20v800h-20z"/>
+    <g class="defendant">
+      <path fill="#1d1a2b" opacity=".35" d="M388 96l452-18 26 640-452 18z"/>
+      <path fill="#fff6a8" stroke="#1d1a2b" stroke-width="7" d="M370 78l452-18 22 640-450 12z"/>
+      <g stroke="#9ec9e8" stroke-width="3">{{ range seq 0 13 }}<path d="M{{ add 373 . }} {{ add 142 (mul . 42) }}l452-16"/>{{ end }}</g><path stroke="#f39a9a" stroke-width="4" d="M432 76l24 634"/>
+      <path fill="#ffb3c7" opacity=".85" d="M330 74l92-36 12 34-92 36zM770 32l96 28-10 34-96-28z"/>
+      <g filter="url(#crayon)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path stroke="#f2b48a" stroke-width="58" opacity=".75" d="M560 262c30-46 90-44 106 4s-24 88-66 80-60-46-40-84z"/>
+        <path stroke="#2b2620" stroke-width="13" d="M612 176c-74 0-108 58-104 118 4 64 48 104 108 100s100-50 98-112-42-108-102-106z"/>
+        <path stroke="#4b2d1c" stroke-width="16" d="M506 252l14-84 18 52 14-82 22 68 22-84 20 80 26-76 14 78 30-58 4 78 30-28 6 62"/>
+        <path stroke="#4b2d1c" stroke-width="12" d="M524 344l16 54 18-34 18 58 20-40 20 48 20-50 18 44 18-60 20 24 6-54"/>
+        <path stroke="#2f5fd0" stroke-width="20" d="M616 420l4 190M560 440l-12 160 134-4-10-162zM566 480l108 6M560 520l116 4M556 562l122 0"/>
+        <g class="arms"><path stroke="#2b2620" stroke-width="13" d="M560 450c-40 10-70-20-86-70M676 446c40 6 70-30 84-84M474 380l-22-10M474 380l-4-28M474 380l18-18M760 362l-14-22M760 362l8-28M760 362l24-12"/></g>
+        <path stroke="#2b2620" stroke-width="13" d="M584 606l-8 88-26 4M650 604l12 86 28 2"/>
+        <g class="f-smug" stroke="#2b2620" stroke-width="11"><path d="M560 274c8-14 26-14 34 0M636 272c8-14 26-14 34 0M572 326c20 28 66 26 86-8"/></g>
+        <g class="f-sweat" stroke="#2b2620" stroke-width="11"><path d="M574 274v8M650 272v8M574 334c14-14 24 12 40-2s26 10 40-4"/><path stroke="#4aa3e0" stroke-width="13" d="M736 206c-14 24-10 34 4 34s16-12-4-34M764 262c-10 18-8 26 4 26s12-10-4-26M478 214c-12 20-8 28 4 28s12-10-4-28"/></g>
+        <g class="f-shock" stroke="#2b2620" stroke-width="11"><path d="M576 256a19 19 0 1 0 1 0M652 254a19 19 0 1 0 1 0M612 316c-24 0-26 44 0 46s28-46 0-46"/></g>
+      </g>
+      <g fill="#d8372a" font-family="Courier Prime,monospace" font-weight="700" font-size="27"><text transform="translate(462 122) rotate(-2)">DEFENDANT (approx.)</text></g>
+    </g>
+    <path fill="#8a3b22" stroke="#1d1a2b" stroke-width="9" d="M286 640h640v180H286z"/><path fill="#b4552f" stroke="#1d1a2b" stroke-width="9" d="M256 612h700v44H256z"/><path fill="none" stroke="#5f2514" stroke-width="7" d="M330 690h240v140H330zM642 690h240v140H642z"/>
+  </g>
+
+  <g class="scene" data-scene="jury">
+    <path fill="#ffb3c7" d="M0 0h1200v800H0z"/>
+    <g fill="#ff8dab">{{ range seq 0 9 }}<path d="M{{ mul . 130 }} 0h64v800h-64z"/>{{ end }}</g>
+    <path fill="#1d1a2b" d="M0 130h1200v14H0z"/>
+    {{ range $i := seq 0 5 }}<use class="duck" href="#duck" x="{{ add 80 (mul $i 180) }}" y="176" width="150" height="150"/>{{ end }}
+    <path fill="#b4552f" stroke="#1d1a2b" stroke-width="9" d="M-10 312h1220v70H-10z"/>
+    {{ range $i := seq 0 5 }}<use class="duck" href="#duck" x="{{ add 10 (mul $i 200) }}" y="392" width="178" height="178"/>{{ end }}
+    <path fill="none" stroke="#1d1a2b" stroke-width="7" d="M483 438a20 20 0 1 0 1 0M494 476c6 30 0 60 14 84"/>
+    <path fill="#1d1a2b" d="M676 470c-18-12-40-4-44 10 14 6 34 6 44-2 10 8 30 8 44 2-4-14-26-22-44-10zM478 190h64v-46h-64zM462 188h96v14h-96z" />
+    <path fill="#8a3b22" stroke="#1d1a2b" stroke-width="9" d="M-10 552h1220v260H-10z"/><path fill="#b4552f" d="M0 557h1200v26H0z"/>
+  </g>
+</svg>
