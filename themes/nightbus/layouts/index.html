@@ -1,0 +1,61 @@
+{{ define "main" }}
+{{- $posts := (where .Site.RegularPages "Section" "posts").ByDate }}
+{{- $route := .Site.Data.route }}
+<canvas id="view" aria-hidden="true"></canvas>
+<main id="main">
+  <section class="stop first" data-scene="hills" data-seat="capybara" data-led="@dirceu">
+    <h1>The long<br>way home</h1>
+    <p>This is Dirceu's blog, and it is also a bus. It left in {{ (index $posts 0).Date.Year }}, it has stopped {{ len $posts }} times, and the internet on board is terrible.</p>
+    <p class="btns"><a class="btn" href="#y{{ (index $posts 0).Date.Year }}">Sit by the window</a> <a class="btn alt" href="#y{{ (index (last 1 $posts) 0).Date.Year }}">Skip to the latest</a></p>
+  </section>
+  {{- $last := false }}
+  {{- range $posts.GroupByDate "2006" "asc" }}
+  {{- $info := index $route .Key | default $route.default }}
+  {{- $firstDate := (index .Pages.ByDate 0).Date }}
+  {{- with $last }}
+    {{- $days := int (div ($firstDate.Sub .).Hours 24) }}
+    {{- if gt $days 400 }}
+    {{- $gap := index $route.gaps (string $firstDate.Year) | default (dict "scene" "tunnel" "note" "A long quiet stretch of road.") }}
+  <section class="stop gap" data-scene="{{ $gap.scene }}" data-seat="{{ $gap.seat | default "" }}" data-led="No stops">
+    <p class="days"><b>{{ lang.FormatNumber 0 $days }}</b> days without a stop</p>
+    <p>{{ $gap.note }}</p>
+  </section>
+    {{- end }}
+  {{- end }}
+  <section class="stop" id="y{{ .Key }}" data-scene="{{ $info.scene }}" data-seat="{{ $info.seat }}" data-led="Stop {{ .Key }}">
+    <div class="sign{{ if gt (len .Pages) 9 }} wide{{ end }}">
+      <h2>{{ .Key }}</h2>
+      <p>{{ $info.note }}</p>
+      <ul>
+        {{- range .Pages.ByDate }}
+        <li><a href="{{ .RelPermalink }}">{{ partial "title.html" . | htmlUnescape }}</a></li>
+        {{- end }}
+      </ul>
+    </div>
+  </section>
+  {{- $last = (index (last 1 .Pages.ByDate) 0).Date }}
+  {{- end }}
+  <section class="stop end" id="now" data-scene="toronto" data-seat="bulldog" data-led="now">
+    <div class="sign">
+      <h2>now</h2>
+      {{ with .Site.GetPage "/now" }}{{ .Content }}{{ end }}
+      <p class="btns"><a class="btn" href="/about/">Who's driving?</a> <a class="btn alt" href="#main">Go round again</a></p>
+      {{ partial "links.html" . }}
+    </div>
+  </section>
+</main>
+<div id="wall" aria-hidden="true"><i class="cord"></i></div>
+<div id="cabin">
+  <button id="seat" aria-label="Talk to the passenger next to you"></button>
+  <p id="bubble" role="status" hidden></p>
+  <div id="panel">
+    <button id="cord" class="knob">Pull the cord</button>
+    <button id="radio" class="knob" aria-pressed="false">Rain and radio</button>
+  </div>
+</div>
+<div id="ding" aria-live="assertive"></div>
+<script id="data" type="application/json">{{ $u := slice }}{{ range $posts }}{{ $u = $u | append .RelPermalink }}{{ end }}{{ $u | jsonify | safeJS }}</script>
+<script src="/bus/passengers.js" defer></script>
+<script src="/bus/scenery.js" defer></script>
+<script src="/bus/bus.js" defer></script>
+{{ end }}

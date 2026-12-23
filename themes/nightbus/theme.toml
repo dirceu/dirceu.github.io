@@ -1,0 +1,3 @@
+name = "The Night Bus"
+description = "A personal blog you read from the window seat."
+min_version = "0.120.0"
