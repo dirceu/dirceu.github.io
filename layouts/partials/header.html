@@ -1,0 +1,15 @@
+<header class="top">
+  <div class="top-inner wrap">
+    <a class="logo" href="/"><img width="40" height="40" src="/pop/icon.svg" alt="">dirceu.info</a>
+    <nav aria-label="Main">
+      <a href="/posts/" {{ if eq .Section "posts" }}aria-current="page"{{ end }}>Archive</a>
+      {{- range site.Menus.main }}
+        <a href="{{ .URL }}" {{ if eq .URL $.RelPermalink }}aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+      <a class="rss" href="/index.xml">RSS</a>
+    </nav>
+    <button id="theme" hidden aria-label="Night mode" title="Night mode">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.9 13A9 9 0 0 1 11 3.1 9 9 0 1 0 20.9 13Z"/></svg>
+    </button>
+  </div>
+</header>

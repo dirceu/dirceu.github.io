@@ -1,0 +1,74 @@
+{{- /* Each flavour is paired with one of the original articles. */ -}}
+{{- $flavours := slice "2025-05-02-learning-with-llms" "2025-04-24-my-ai-setup" "2024-12-30-2024-recommendations" "2018-10-28-the-floor-is-lava" "2017-12-19-breaking-up-with-skyrim" "2017-12-18-i-love-long-bus-rides" -}}
+<section class="machine" aria-label="Featured posts">
+  <div class="wrap">
+    <div class="marquee">
+      <span class="stripes" aria-hidden="true"></span>
+      <div>
+        <h1>Canned Thoughts</h1>
+        <p>By {{ site.Params.name }}</p>
+      </div>
+      <span class="stripes" aria-hidden="true"></span>
+    </div>
+    <div class="case">
+      <div class="rack" id="rack">
+        {{- range $index, $slug := $flavours }}
+          {{- with site.GetPage (print "/posts/" $slug) }}
+          <a class="slot flavour-{{ $index }}" href="{{ .RelPermalink }}" data-date="{{ .Date.Format "Jan 2, 2006" }}" aria-label="{{ .Title }}, {{ .Date.Format "Jan 2, 2006" }}, {{ .ReadingTime }} min read">
+            <span class="can" aria-hidden="true">
+              <span class="label">
+                <span class="vintage">{{ .Date.Format "Jan 2006" }}</span>
+                <span class="flavour">
+                  {{- if eq $index 2 -}}
+                    <span class="year">{{ index (split .Title " ") 0 }}</span> {{ replaceRE "^[^ ]+ " "" .Title }}
+                  {{- else -}}{{ .Title }}{{- end -}}
+                </span>
+                <span class="mascot"></span>
+                <span class="volume">{{ .ReadingTime }} min read</span>
+              </span>
+            </span>
+            <span class="key" aria-hidden="true">A{{ add $index 1 }}</span>
+          </a>
+          {{- end }}
+        {{- end }}
+      </div>
+    </div>
+    <div class="controls">
+      <span class="vent" aria-hidden="true"></span>
+      <div class="reader">
+        <button id="prev" hidden aria-label="Previous cans" aria-controls="rack">←</button>
+        <span id="display">Select a post</span>
+        <button id="next" hidden aria-label="Next cans" aria-controls="rack">→</button>
+      </div>
+      <button hidden id="random" class="surprise">
+        <svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M3 6h3q3 0 6 6t6 6h3m-4-4 4 4-4 4M3 18h3q2 0 4-3M14 9q2-3 4-3h3m-4-4 4 4-4 4"/>
+        </svg>Surprise me
+      </button>
+      <button hidden id="sound" aria-pressed="false" aria-label="Sound effects" title="Sound effects">
+        <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+          <path d="M11 4 5 9H2v6h3l6 5Z" fill="currentColor"/>
+          <path class="off" d="m16 10 5 5m0-5-5 5"/><path class="on" d="M15 8q4 4 0 8m3-11q7 7 0 14"/>
+        </svg>
+      </button>
+      <span class="vent" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+{{- $urls := slice }}
+{{- range . }}{{ $urls = $urls | append .RelPermalink }}{{ end }}
+<script type="application/json" id="destinations">{{ $urls }}</script>
+<section class="latest">
+  <div class="archive-top">
+    <h2>Latest posts</h2>
+    <a href="/posts/">All {{ len . }} posts →</a>
+  </div>
+  <ul class="entries">
+    {{- range first 10 . }}
+      <li><a href="{{ .RelPermalink }}">
+        <span>{{ partial "title.html" . }}</span>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+      </a></li>
+    {{- end }}
+  </ul>
+</section>
