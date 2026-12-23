@@ -1,0 +1,1471 @@
+/* ==========================================================================
+   @dirceu — Tokyo Bookstore Zine & Toronto Streetcar Almanac
+   Kinari paper + sumi ink + vermilion hanko red + matcha sage + aizome indigo
+   ========================================================================== */
+
+:root {
+  --paper: #f6f0e4;
+  --paper-deep: #ece3d1;
+  --paper-card: #fcf9f2;
+  --ink: #1e1c18;
+  --ink-soft: #5c554b;
+  --vermilion: #c63b2b;
+  --vermilion-soft: #f7e3df;
+  --indigo: #234268;
+  --matcha: #45684d;
+  --ochre: #c88b26;
+  --rule: #d8ccb7;
+  --rule-strong: #2a2621;
+
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Newsreader", Georgia, Cambria, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --max-w: 1080px;
+  --shadow-paper: 0 10px 28px rgba(30, 28, 24, 0.08);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.zine-body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(rgba(116, 98, 72, 0.09) 1px, transparent 0),
+    linear-gradient(180deg, #f8f3e8 0%, #f3ebdc 100%);
+  background-size: 20px 20px, 100% 100%;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 18px;
+  line-height: 1.7;
+  -webkit-font-smoothing: antialiased;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.35s ease, color 0.35s ease;
+}
+
+/* Rainy Long Bus Ride Atmospheric Mode */
+body.bus-mode {
+  --paper: #e6dfd0;
+  --paper-deep: #d9cfbc;
+  --paper-card: #f0eadc;
+  --ink: #1b2229;
+  --ink-soft: #4c5660;
+  --rule: #bfb5a2;
+  background-image:
+    repeating-linear-gradient(
+      108deg,
+      rgba(35, 66, 104, 0.045) 0px,
+      rgba(35, 66, 104, 0.045) 1px,
+      transparent 1px,
+      transparent 18px
+    ),
+    linear-gradient(180deg, #e5dfd2 0%, #dcd4c3 100%);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: var(--indigo);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--vermilion);
+}
+
+/* --- Masthead Header --- */
+.zine-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(246, 240, 228, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1.5px solid var(--rule-strong);
+}
+
+body.bus-mode .zine-header {
+  background: rgba(230, 223, 208, 0.94);
+}
+
+.zine-header-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 0.72rem 1.4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.masthead-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+
+.hanko-seal {
+  width: 34px;
+  height: 34px;
+  border: 2px solid var(--vermilion);
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  color: var(--vermilion);
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transform: rotate(-4deg);
+  transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.masthead-brand:hover .hanko-seal {
+  transform: rotate(0deg);
+  background: var(--vermilion);
+  color: #fff;
+}
+
+.masthead-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.15;
+}
+
+.masthead-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-style: italic;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+}
+
+.masthead-sub {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--ink-soft);
+  letter-spacing: 0.03em;
+}
+
+.zine-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.zine-nav-link {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--ink);
+  padding: 0.2rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.zine-nav-link:hover,
+.zine-nav-link.is-active {
+  color: var(--vermilion);
+  border-bottom-color: var(--vermilion);
+}
+
+.zine-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.zine-pill-btn {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: var(--paper-card);
+  color: var(--ink);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 999px;
+  padding: 0.36rem 0.78rem;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.zine-pill-btn:hover {
+  background: var(--ink);
+  color: var(--paper-card);
+}
+
+.zine-pill-btn[aria-pressed="true"] {
+  background: var(--indigo);
+  border-color: var(--indigo);
+  color: #fff;
+}
+
+.zine-pill-ink {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.92rem;
+  background: var(--vermilion);
+  border-color: var(--vermilion);
+  color: #fff;
+}
+
+.zine-pill-ink:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+/* --- Main --- */
+.zine-main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--max-w);
+  margin: 0 auto;
+  padding: 1.35rem 1.4rem 4rem;
+}
+
+/* --- TTC / Tokyo Streetcar Destination Roll-Sign --- */
+.rollsign-bar {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  background: #1b1a17;
+  color: #f7f1e3;
+  border: 2px solid #1b1a17;
+  border-radius: 6px;
+  padding: 0.7rem 1rem;
+  margin-bottom: 1.65rem;
+  box-shadow: 0 6px 20px rgba(27, 26, 23, 0.14);
+}
+
+.rollsign-route {
+  background: var(--vermilion);
+  color: #fff;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  padding: 0.38rem 0.65rem;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.rollsign-display {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.rollsign-dest {
+  font-family: var(--font-mono);
+  font-size: 0.94rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: #fae7b6;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.rollsign-note {
+  font-size: 0.85rem;
+  font-style: italic;
+  color: rgba(247, 241, 227, 0.78);
+  line-height: 1.35;
+}
+
+.rollsign-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  white-space: nowrap;
+}
+
+.rollsign-read {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: #f7f1e3;
+  text-decoration: underline;
+}
+
+.rollsign-read:hover {
+  color: #fae7b6;
+}
+
+.rollsign-flip-btn {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 600;
+  background: #fae7b6;
+  color: #1b1a17;
+  border: none;
+  border-radius: 4px;
+  padding: 0.42rem 0.72rem;
+  cursor: pointer;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+.rollsign-flip-btn:hover {
+  background: #fff;
+  transform: translateY(-1px);
+}
+
+/* --- Hero Editorial Spread --- */
+.zine-hero {
+  display: grid;
+  grid-template-columns: 1.05fr 1.15fr;
+  gap: 2rem;
+  align-items: center;
+  margin-bottom: 3rem;
+  padding-bottom: 2.25rem;
+  border-bottom: 1.5px solid var(--rule);
+}
+
+.issue-kicker {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--vermilion);
+}
+
+.zine-headline {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  font-weight: 600;
+  line-height: 1.14;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+
+.zine-headline em {
+  font-style: italic;
+  color: var(--indigo);
+}
+
+.zine-lead {
+  margin: 0 0 1.45rem;
+  font-size: 1.04rem;
+  line-height: 1.68;
+  color: var(--ink-soft);
+}
+
+/* Stamp Passport */
+.stamp-passport {
+  background: var(--paper-card);
+  border: 1.5px solid var(--rule);
+  border-radius: 6px;
+  padding: 0.85rem 1rem;
+  box-shadow: var(--shadow-paper);
+}
+
+.passport-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.65rem;
+}
+
+.passport-label {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--ink-soft);
+}
+
+.passport-count {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--vermilion);
+}
+
+.stamp-row {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0.45rem;
+}
+
+.stamp-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.36rem 0.2rem;
+  border: 1.5px dashed var(--rule);
+  border-radius: 4px;
+  font-size: 0.92rem;
+  line-height: 1.1;
+  color: rgba(92, 85, 75, 0.38);
+  user-select: none;
+  transition: all 0.25s ease;
+}
+
+.stamp-chip small {
+  margin-top: 0.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.03em;
+}
+
+.stamp-chip.is-stamped {
+  border-style: solid;
+  border-color: var(--vermilion);
+  background: var(--vermilion-soft);
+  color: var(--vermilion);
+  transform: rotate(-2deg);
+}
+
+.stamp-chip.is-stamped:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+/* Hero Art Plate */
+.zine-hero-plate {
+  margin: 0;
+  background: var(--paper-card);
+  padding: 0.7rem;
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 6px;
+  box-shadow: var(--shadow-paper);
+}
+
+.hero-plate-img {
+  display: block;
+  width: 100%;
+  border-radius: 3px;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.plate-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.65rem 0.25rem 0.1rem;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+.plate-stamp-btn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--vermilion);
+  background: var(--vermilion-soft);
+  border: 1px solid var(--vermilion);
+  border-radius: 3px;
+  padding: 0.22rem 0.55rem;
+  cursor: pointer;
+}
+
+.plate-stamp-btn:hover {
+  background: var(--vermilion);
+  color: #fff;
+}
+
+/* --- Section Headings --- */
+.zine-section-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.section-num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--vermilion);
+  margin-bottom: 0.25rem;
+}
+
+.zine-section-head h2,
+.bus-copy h2,
+.omikuji-card h2,
+.almanac-top h2,
+.almanac-top h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.5vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+.section-aside {
+  margin: 0;
+  max-width: 420px;
+  font-size: 0.95rem;
+  color: var(--ink-soft);
+}
+
+/* --- Tactile Japanese Bookstore Shelf --- */
+.bookshelf-section {
+  margin-bottom: 3.25rem;
+}
+
+.shelf-stage {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 1.6rem;
+  align-items: stretch;
+}
+
+.book-spines {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.55rem;
+  padding: 1.2rem 1rem 0;
+  background: linear-gradient(180deg, #efe7d8 0%, #e5dac5 100%);
+  border: 1.5px solid var(--rule);
+  border-bottom: 10px solid #7d5b3e;
+  border-radius: 6px;
+  min-height: 255px;
+  overflow-x: auto;
+}
+
+.book-spine {
+  flex: 1 0 54px;
+  height: 205px;
+  border: none;
+  border-radius: 3px 3px 0 0;
+  padding: 0.7rem 0.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  cursor: pointer;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  color: #fbf7ef;
+  box-shadow: inset -3px 0 0 rgba(0, 0, 0, 0.18), 2px 0 6px rgba(0, 0, 0, 0.14);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.book-spine:nth-child(2) { height: 222px; }
+.book-spine:nth-child(3) { height: 188px; }
+.book-spine:nth-child(5) { height: 214px; }
+.book-spine:nth-child(6) { height: 228px; }
+.book-spine:nth-child(7) { height: 194px; }
+.book-spine:nth-child(8) {
+  height: 180px;
+  transform: rotate(-4deg);
+  margin-left: 0.35rem;
+}
+
+.book-spine:hover {
+  transform: translateY(-10px);
+}
+
+.book-spine.is-pulled {
+  transform: translateY(-18px) !important;
+  box-shadow: inset -3px 0 0 rgba(0, 0, 0, 0.22), 0 12px 20px rgba(30, 28, 24, 0.26);
+  outline: 2px solid var(--vermilion);
+  outline-offset: 2px;
+}
+
+.spine-author {
+  font-family: var(--font-mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  opacity: 0.85;
+}
+
+.spine-title {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.spine-vermilion { background: #b73b2c; }
+.spine-indigo { background: #234268; }
+.spine-stone { background: #dfd7c7; color: #2b2620; }
+.spine-sumi { background: #22211e; }
+.spine-matcha { background: #46684f; }
+.spine-forest { background: #2d4c3b; }
+.spine-ochre { background: #bc8224; color: #1c1914; }
+.spine-secret {
+  background: #5b2230;
+  border: 1px dashed rgba(255, 232, 224, 0.5);
+}
+
+/* Library Checkout Card */
+.checkout-card {
+  background: var(--paper-card);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 6px;
+  padding: 1.35rem 1.45rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-paper);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(198, 59, 43, 0.07) 31px,
+    rgba(198, 59, 43, 0.07) 32px
+  );
+}
+
+.checkout-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.7rem;
+}
+
+.ticket-tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--vermilion);
+  border: 1px solid var(--vermilion);
+  background: var(--vermilion-soft);
+  padding: 0.18rem 0.5rem;
+  border-radius: 3px;
+}
+
+.checkout-slip-no {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}
+
+.checkout-card h3 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.checkout-card p {
+  margin: 0 0 1.2rem;
+  font-size: 1rem;
+  line-height: 1.65;
+  color: var(--ink-soft);
+}
+
+.zine-link-arrow {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--indigo);
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--indigo);
+  padding-bottom: 1px;
+}
+
+.zine-link-arrow:hover {
+  color: var(--vermilion);
+  border-bottom-color: var(--vermilion);
+}
+
+/* --- Interlude: Bus Ride + Omikuji --- */
+.interlude-grid {
+  display: grid;
+  grid-template-columns: 1.25fr 0.95fr;
+  gap: 1.6rem;
+  margin-bottom: 3.25rem;
+}
+
+.bus-card {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 1.35rem;
+  align-items: center;
+  background: var(--paper-card);
+  border: 1.5px solid var(--rule);
+  border-radius: 6px;
+  padding: 1.2rem;
+  box-shadow: var(--shadow-paper);
+}
+
+.bus-art-wrap img {
+  display: block;
+  width: 100%;
+  border-radius: 4px;
+  border: 1px solid var(--rule);
+}
+
+.bus-copy p {
+  margin: 0.6rem 0 1rem;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--ink-soft);
+}
+
+.bus-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Omikuji Drawer */
+.omikuji-card {
+  background: var(--paper-card);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 6px;
+  padding: 1.35rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: var(--shadow-paper);
+}
+
+.omikuji-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.omikuji-no {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}
+
+.omikuji-slip {
+  margin: 0.9rem 0 1.1rem;
+  padding: 1rem 1.1rem;
+  background: var(--paper);
+  border: 1.5px solid var(--vermilion);
+  border-radius: 4px;
+}
+
+.omikuji-quote {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 1.06rem;
+  line-height: 1.48;
+  color: var(--ink);
+}
+
+.omikuji-footnote {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+}
+
+.omikuji-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.zine-action-btn {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: var(--vermilion);
+  color: #fff;
+  border: 1.5px solid var(--vermilion);
+  border-radius: 4px;
+  padding: 0.48rem 0.9rem;
+  cursor: pointer;
+}
+
+.zine-action-btn:hover {
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.zine-ghost-btn {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: transparent;
+  color: var(--indigo);
+  border: 1.5px solid var(--indigo);
+  border-radius: 4px;
+  padding: 0.48rem 0.85rem;
+  cursor: pointer;
+}
+
+.zine-ghost-btn:hover {
+  background: var(--indigo);
+  color: #fff;
+}
+
+/* --- Almanac Archive --- */
+.almanac-section {
+  background: var(--paper-card);
+  border: 1.5px solid var(--rule);
+  border-radius: 6px;
+  padding: 1.65rem 1.8rem;
+  box-shadow: var(--shadow-paper);
+}
+
+.almanac-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.1rem;
+}
+
+.almanac-search {
+  font-family: var(--font-mono);
+  font-size: 0.84rem;
+  padding: 0.5rem 0.85rem;
+  width: 280px;
+  max-width: 100%;
+  background: var(--paper);
+  border: 1.5px solid var(--rule);
+  border-radius: 4px;
+  color: var(--ink);
+}
+
+.almanac-search:focus {
+  outline: none;
+  border-color: var(--vermilion);
+  background: #fff;
+}
+
+.year-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  padding-bottom: 1rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1.5px solid var(--paper-deep);
+}
+
+.year-pill {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
+  background: var(--paper);
+  color: var(--ink-soft);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 0.3rem 0.75rem;
+  cursor: pointer;
+}
+
+.year-pill:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.year-pill.is-active {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper-card);
+}
+
+.almanac-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.almanac-row + .almanac-row {
+  border-top: 1px solid var(--paper-deep);
+}
+
+.almanac-link {
+  display: grid;
+  grid-template-columns: 124px 1fr auto;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 0.72rem 0.4rem;
+  text-decoration: none;
+  color: var(--ink);
+  transition: background-color 0.12s ease, padding-left 0.15s ease;
+}
+
+.almanac-link:hover {
+  background: var(--paper);
+  padding-left: 0.75rem;
+  color: var(--vermilion);
+}
+
+.almanac-date {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--ink-soft);
+}
+
+.almanac-title {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.almanac-mins {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-soft);
+}
+
+.almanac-empty {
+  font-style: italic;
+  color: var(--ink-soft);
+  margin: 1rem 0 0;
+}
+
+/* --- Chapbook Single Article --- */
+.chapbook-article {
+  max-width: 730px;
+  margin: 0 auto;
+  background: var(--paper-card);
+  border: 1.5px solid var(--rule);
+  border-radius: 6px;
+  padding: 2.2rem 2.5rem 2.75rem;
+  box-shadow: var(--shadow-paper);
+}
+
+.chapbook-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.65rem;
+}
+
+.chapbook-back {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--indigo);
+}
+
+.chapbook-header {
+  margin-bottom: 1.9rem;
+  padding-bottom: 1.35rem;
+  border-bottom: 1.5px solid var(--paper-deep);
+}
+
+.chapbook-header h1 {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3.4vw, 2.4rem);
+  font-weight: 600;
+  line-height: 1.16;
+  letter-spacing: -0.025em;
+}
+
+.chapbook-meta {
+  display: flex;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--ink-soft);
+}
+
+.chapbook-prose {
+  font-size: 1.08rem;
+  line-height: 1.82;
+}
+
+.chapbook-prose h2,
+.chapbook-prose h3,
+.chapbook-prose h4 {
+  font-family: var(--font-display);
+  margin-top: 2rem;
+  margin-bottom: 0.65rem;
+  line-height: 1.25;
+}
+
+.chapbook-prose p {
+  margin: 0 0 1.25rem;
+}
+
+.chapbook-prose blockquote {
+  margin: 1.6rem 0;
+  padding: 0.75rem 1.3rem;
+  border-left: 3px solid var(--vermilion);
+  background: var(--paper);
+  font-style: italic;
+}
+
+.chapbook-prose img {
+  display: block;
+  margin: 1.6rem auto;
+  border-radius: 4px;
+  border: 1px solid var(--rule);
+}
+
+.chapbook-prose code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--paper);
+  padding: 0.14rem 0.35rem;
+  border-radius: 3px;
+}
+
+.chapbook-prose pre {
+  background: #1f1e1b;
+  color: #f6f0e4;
+  padding: 1rem 1.2rem;
+  border-radius: 6px;
+  overflow-x: auto;
+  font-size: 0.86rem;
+}
+
+.chapbook-prose pre code {
+  background: transparent;
+  padding: 0;
+  color: inherit;
+}
+
+.chapbook-pager {
+  margin-top: 2.6rem;
+  padding-top: 1.5rem;
+  border-top: 1.5px solid var(--paper-deep);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.chapbook-pager-link {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  text-decoration: none;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--paper);
+}
+
+.chapbook-pager-link:hover {
+  border-color: var(--vermilion);
+}
+
+.pager-right .chapbook-pager-link {
+  text-align: right;
+}
+
+.pager-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--vermilion);
+}
+
+.pager-label {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  color: var(--ink);
+}
+
+/* --- Footer --- */
+.zine-footer {
+  border-top: 1.5px solid var(--rule-strong);
+  background: var(--paper-card);
+  padding: 1.6rem 1.4rem;
+}
+
+.zine-footer-inner {
+  max-width: var(--max-w);
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
+.colophon-left {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+}
+
+.hanko-mini {
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--vermilion);
+  border-radius: 4px;
+  display: grid;
+  place-items: center;
+  color: var(--vermilion);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.colophon-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.colophon-sub {
+  margin: 0.15rem 0 0;
+  font-size: 0.86rem;
+  color: var(--ink-soft);
+}
+
+.text-stamp-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font: inherit;
+  color: var(--vermilion);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.colophon-links {
+  display: flex;
+  gap: 1.2rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+}
+
+/* --- Modals & Now Screen --- */
+.zine-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  padding: 1.25rem;
+}
+
+.zine-modal[hidden] {
+  display: none;
+}
+
+.zine-modal-backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(29, 27, 24, 0.72);
+  backdrop-filter: blur(4px);
+}
+
+.zine-modal-sheet {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 560px;
+  background: var(--paper-card);
+  border: 2px solid var(--rule-strong);
+  border-radius: 6px;
+  padding: 1.4rem 1.6rem;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.3);
+}
+
+.modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+}
+
+.modal-close {
+  background: transparent;
+  border: 1px solid var(--rule-strong);
+  border-radius: 4px;
+  padding: 0.2rem 0.5rem;
+  cursor: pointer;
+}
+
+.zine-modal-sheet h2 {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.25;
+}
+
+.exhibit-fig {
+  margin: 0 0 0.9rem;
+  padding: 0.45rem;
+  background: #fff;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+}
+
+.exhibit-fig img {
+  display: block;
+  width: 100%;
+}
+
+.modal-caption {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ink-soft);
+}
+
+.now-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  background: #f6f0e4;
+  display: grid;
+  place-items: center;
+  padding: 2rem;
+  text-align: center;
+}
+
+.now-screen[hidden] {
+  display: none;
+}
+
+.now-display {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(4.2rem, 12vw, 7.5rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.now-question {
+  margin: 0 0 1.8rem;
+  font-size: 1.22rem;
+  color: var(--ink-soft);
+}
+
+/* --- Responsive --- */
+@media (max-width: 920px) {
+  .zine-hero,
+  .shelf-stage,
+  .interlude-grid {
+    grid-template-columns: 1fr;
+  }
+  .rollsign-bar {
+    grid-template-columns: 1fr;
+    gap: 0.6rem;
+  }
+  .rollsign-dest {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 640px) {
+  .zine-header-inner {
+    padding: 0.65rem 1rem;
+  }
+  .zine-nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    padding-top: 0.35rem;
+    border-top: 1px solid var(--rule);
+  }
+  .stamp-row {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .bus-card {
+    grid-template-columns: 1fr;
+  }
+  .almanac-section {
+    padding: 1.2rem 1rem;
+  }
+  .almanac-link {
+    grid-template-columns: 1fr;
+    gap: 0.2rem;
+  }
+  .almanac-mins {
+    display: none;
+  }
+  .chapbook-article {
+    padding: 1.4rem 1.15rem 1.9rem;
+  }
+  .chapbook-pager {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* --- Real Blog Hero Additions & Markdown Tables --- */
+.zine-hero {
+  align-items: start;
+  grid-template-columns: 1.15fr 0.95fr;
+  margin-bottom: 2.5rem;
+}
+
+.headline-link {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.headline-link:hover {
+  color: var(--vermilion);
+}
+
+.lead-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 1.45rem;
+}
+
+.recent-dispatch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding-top: 1.1rem;
+  border-top: 1.5px dashed var(--rule);
+}
+
+.recent-dispatch-item {
+  display: block;
+  padding: 0.72rem 0.9rem;
+  background: var(--paper-card);
+  border: 1.5px solid var(--rule);
+  border-radius: 5px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.14s ease, transform 0.12s ease;
+}
+
+.recent-dispatch-item:hover {
+  border-color: var(--vermilion);
+  transform: translateX(3px);
+  color: var(--ink);
+}
+
+.recent-dispatch-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.2rem;
+}
+
+.recent-dispatch-top strong {
+  font-family: var(--font-display);
+  font-size: 1.04rem;
+  color: var(--ink);
+}
+
+.recent-dispatch-item:hover .recent-dispatch-top strong {
+  color: var(--vermilion);
+}
+
+.recent-dispatch-top time {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+  white-space: nowrap;
+}
+
+.recent-dispatch-item p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: var(--ink-soft);
+}
+
+.zine-hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.zine-now-card {
+  background: var(--paper-card);
+  border: 1.5px solid var(--rule-strong);
+  border-radius: 6px;
+  padding: 0.95rem 1.05rem;
+  box-shadow: var(--shadow-paper);
+}
+
+.zine-now-body {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--ink);
+  margin-bottom: 0.85rem;
+}
+
+.zine-now-body ul {
+  list-style: none;
+  margin: 0 0 0.55rem;
+  padding: 0;
+}
+
+.zine-now-body li + li {
+  margin-top: 0.32rem;
+}
+
+.zine-now-body p {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-soft);
+}
+
+.chapbook-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.92rem;
+  border: 1.5px solid var(--rule-strong);
+  background: #fff;
+}
+
+.chapbook-prose th {
+  background: var(--ink);
+  color: var(--paper-card);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-align: left;
+  padding: 0.65rem 0.8rem;
+}
+
+.chapbook-prose td {
+  padding: 0.6rem 0.8rem;
+  border-top: 1px solid var(--rule);
+  vertical-align: top;
+}
+
+.chapbook-prose tr:nth-child(even) td {
+  background: var(--paper-card);
+}
+
+@media (max-width: 920px) {
+  .zine-hero {
+    grid-template-columns: 1fr;
+  }
+}

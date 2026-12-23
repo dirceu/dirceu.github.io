@@ -1,0 +1,583 @@
+[
+  {
+    "title": "Learning with AI",
+    "url": "/posts/2025-05-02-learning-with-llms/",
+    "date": "2025-05-02",
+    "year": "2025",
+    "readingTime": 9
+  },
+  {
+    "title": "My AI setup",
+    "url": "/posts/2025-04-24-my-ai-setup/",
+    "date": "2025-04-24",
+    "year": "2025",
+    "readingTime": 7
+  },
+  {
+    "title": "2024 recommendations",
+    "url": "/posts/2024-12-30-2024-recommendations/",
+    "date": "2024-12-30",
+    "year": "2024",
+    "readingTime": 4
+  },
+  {
+    "title": "Make harmful habits harder to do",
+    "url": "/posts/2018-11-05-make-harmful-habits-harder-to-do/",
+    "date": "2018-11-05",
+    "year": "2018",
+    "readingTime": 2
+  },
+  {
+    "title": "The floor is lava!",
+    "url": "/posts/2018-10-28-the-floor-is-lava/",
+    "date": "2018-10-28",
+    "year": "2018",
+    "readingTime": 1
+  },
+  {
+    "title": "Help me help you",
+    "url": "/posts/2018-10-26-help-me-help-you/",
+    "date": "2018-10-26",
+    "year": "2018",
+    "readingTime": 2
+  },
+  {
+    "title": "Unblock yourself",
+    "url": "/posts/2018-10-24-unblock-yourself/",
+    "date": "2018-10-24",
+    "year": "2018",
+    "readingTime": 2
+  },
+  {
+    "title": "Planning is more important than having plans",
+    "url": "/posts/2018-10-22-planning-is-more-important-than-having-plans/",
+    "date": "2018-10-22",
+    "year": "2018",
+    "readingTime": 1
+  },
+  {
+    "title": "Am I having fun?",
+    "url": "/posts/2018-10-20-am-i-having-fun/",
+    "date": "2018-10-20",
+    "year": "2018",
+    "readingTime": 2
+  },
+  {
+    "title": "Missed a day? Don’t overreact.",
+    "url": "/posts/2018-10-18-missed-a-day-dont-overreact/",
+    "date": "2018-10-18",
+    "year": "2018",
+    "readingTime": 2
+  },
+  {
+    "title": "What if I’m wrong?",
+    "url": "/posts/2018-10-16-what-if-im-wrong/",
+    "date": "2018-10-16",
+    "year": "2018",
+    "readingTime": 2
+  },
+  {
+    "title": "What's the next step?",
+    "url": "/posts/2018-10-14-whats-the-next-step/",
+    "date": "2018-10-14",
+    "year": "2018",
+    "readingTime": 1
+  },
+  {
+    "title": "Blocking websites",
+    "url": "/posts/2018-08-27-blocking-websites/",
+    "date": "2018-08-27",
+    "year": "2018",
+    "readingTime": 3
+  },
+  {
+    "title": "Minimalism and games",
+    "url": "/posts/2018-08-27-minimalism-and-games/",
+    "date": "2018-08-27",
+    "year": "2018",
+    "readingTime": 3
+  },
+  {
+    "title": "Auth0 architecture",
+    "url": "/posts/2018-08-25-auth0-architecture/",
+    "date": "2018-08-25",
+    "year": "2018",
+    "readingTime": 1
+  },
+  {
+    "title": "Minimalism and to-do lists",
+    "url": "/posts/2018-08-25-minimalism-and-to-do-lists/",
+    "date": "2018-08-25",
+    "year": "2018",
+    "readingTime": 3
+  },
+  {
+    "title": "Mobile minimalism",
+    "url": "/posts/2018-08-24-mobile-minimalism/",
+    "date": "2018-08-24",
+    "year": "2018",
+    "readingTime": 2
+  },
+  {
+    "title": "Reading for mood vs reading to learn",
+    "url": "/posts/2018-08-23-reading-for-mood-vs-reading-to-learn/",
+    "date": "2018-08-23",
+    "year": "2018",
+    "readingTime": 3
+  },
+  {
+    "title": "Reading devices",
+    "url": "/posts/2018-08-22-reading-devices/",
+    "date": "2018-08-22",
+    "year": "2018",
+    "readingTime": 3
+  },
+  {
+    "title": "Number of finished books is a vanity metric",
+    "url": "/posts/2018-08-21-number-of-finished-books-is-a-vanity-metric/",
+    "date": "2018-08-21",
+    "year": "2018",
+    "readingTime": 2
+  },
+  {
+    "title": "Silly things",
+    "url": "/posts/2018-03-25-silly-things/",
+    "date": "2018-03-25",
+    "year": "2018",
+    "readingTime": 3
+  },
+  {
+    "title": "Control",
+    "url": "/posts/2018-03-20-control/",
+    "date": "2018-03-20",
+    "year": "2018",
+    "readingTime": 2
+  },
+  {
+    "title": "Summer == sleep deprivation",
+    "url": "/posts/2017-12-29-summer-sleep-deprivation/",
+    "date": "2017-12-29",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": "Improving my journaling habit",
+    "url": "/posts/2017-12-22-improving-my-journaling-habit/",
+    "date": "2017-12-22",
+    "year": "2017",
+    "readingTime": 2
+  },
+  {
+    "title": "Breaking up with Skyrim",
+    "url": "/posts/2017-12-19-breaking-up-with-skyrim/",
+    "date": "2017-12-19",
+    "year": "2017",
+    "readingTime": 2
+  },
+  {
+    "title": "I love long bus rides",
+    "url": "/posts/2017-12-18-i-love-long-bus-rides/",
+    "date": "2017-12-18",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": "Resting is part of the job",
+    "url": "/posts/2017-12-17-resting-is-part-of-the-job/",
+    "date": "2017-12-17",
+    "year": "2017",
+    "readingTime": 2
+  },
+  {
+    "title": "\"Two good things\"",
+    "url": "/posts/2017-12-16-two-good-things/",
+    "date": "2017-12-16",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": "5-Bullet Friday - Dec 15th, 2017",
+    "url": "/posts/2017-12-15-5-bullet-friday-dec-15th-2017/",
+    "date": "2017-12-15",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": "Adventures in Burnout: One Physician’s Story",
+    "url": "/posts/2017-11-30-adventures-in-burnout-one-physicians-story/",
+    "date": "2017-11-30",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": " Every day is a blank slate for what I need to do. If something I …",
+    "url": "/posts/2017-11-29-blank-slate/",
+    "date": "2017-11-29",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": " “The higher you want to climb, the lighter you have to travel.” …",
+    "url": "/posts/2017-11-26-travel-light/",
+    "date": "2017-11-26",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": "Improving my mood",
+    "url": "/posts/2017-11-25-improving-my-mood/",
+    "date": "2017-11-25",
+    "year": "2017",
+    "readingTime": 2
+  },
+  {
+    "title": " “If you’re living in a world of supposed-to’s, then you’re living …",
+    "url": "/posts/2017-11-24-319-2/",
+    "date": "2017-11-24",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": " “Good-tier people go after answers, great-tier people go after …",
+    "url": "/posts/2017-11-24-answers-questions/",
+    "date": "2017-11-24",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": "Advice to myself",
+    "url": "/posts/2017-11-22-advice-to-myself/",
+    "date": "2017-11-22",
+    "year": "2017",
+    "readingTime": 2
+  },
+  {
+    "title": " “If I had an hour to save the world, I would spend 59 minutes …",
+    "url": "/posts/2017-11-21-defining-the-problem/",
+    "date": "2017-11-21",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": "\n",
+    "url": "/posts/2017-11-19-special/",
+    "date": "2017-11-19",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": " “John Maynard Keynes predicted that in the future we’d only work 15 …",
+    "url": "/posts/2017-11-18-298-2/",
+    "date": "2017-11-18",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": "\n",
+    "url": "/posts/2017-11-18-wanting-more/",
+    "date": "2017-11-18",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": " “‘Oh, I don’t know if I’m doing it right. These other guys seem to …",
+    "url": "/posts/2017-11-16-you-just-have-to-keep-moving-forward/",
+    "date": "2017-11-16",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": " “Your life is a firefly that blinks once in a night. You’re here …",
+    "url": "/posts/2017-11-15-firefly/",
+    "date": "2017-11-15",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": "Keeping momentum",
+    "url": "/posts/2017-11-15-keeping-momentum/",
+    "date": "2017-11-15",
+    "year": "2017",
+    "readingTime": 2
+  },
+  {
+    "title": " “You want your sense of self muted so you can be in the present at …",
+    "url": "/posts/2017-11-12-sense-of-self/",
+    "date": "2017-11-12",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": " “When you limit consumption, you start to hear the sound of your …",
+    "url": "/posts/2017-11-11-consumption-output/",
+    "date": "2017-11-11",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": "Creative output",
+    "url": "/posts/2017-11-10-creative-output/",
+    "date": "2017-11-10",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": "I have a tattoo now!",
+    "url": "/posts/2017-11-09-i-have-a-tattoo-now/",
+    "date": "2017-11-09",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": "I made... something... in audio form",
+    "url": "/posts/2017-11-09-i-made-something-in-audio-form/",
+    "date": "2017-11-09",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": "Podcasts I follow",
+    "url": "/posts/2017-11-08-podcasts/",
+    "date": "2017-11-08",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": "Random quotes",
+    "url": "/posts/2017-11-07-random-quotes/",
+    "date": "2017-11-07",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": " “Idleness causes fatigue.”\n@DamianOcean\n",
+    "url": "/posts/2017-11-05-248-2/",
+    "date": "2017-11-05",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": " ",
+    "url": "/posts/2017-11-03-taxonomy-of-bugs/",
+    "date": "2017-11-03",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": " “There is only one success: to be able to spend your life in your …",
+    "url": "/posts/2017-04-15-success/",
+    "date": "2017-04-15",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": " “The more aware I can be of fear-based feelings when they arise and …",
+    "url": "/posts/2017-04-13-fear-based-feelings/",
+    "date": "2017-04-13",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": " “Desire is in fact a form of suffering, it makes you feel disturbed …",
+    "url": "/posts/2017-03-26-desire/",
+    "date": "2017-03-26",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": " “When everything’s an experiment, you shed the fear that comes with …",
+    "url": "/posts/2017-03-22-experiments/",
+    "date": "2017-03-22",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": " “The bad news is you’re falling through the air, nothing to hang on …",
+    "url": "/posts/2017-03-19-groundlessness/",
+    "date": "2017-03-19",
+    "year": "2017",
+    "readingTime": 1
+  },
+  {
+    "title": "On Final Things",
+    "url": "/posts/2015-08-15-on-final-things/",
+    "date": "2015-08-15",
+    "year": "2015",
+    "readingTime": 1
+  },
+  {
+    "title": "Perspective",
+    "url": "/posts/2015-07-10-perspective/",
+    "date": "2015-07-10",
+    "year": "2015",
+    "readingTime": 3
+  },
+  {
+    "title": "Hello Florianópolis",
+    "url": "/posts/2014-06-22-hello-floripa/",
+    "date": "2014-06-22",
+    "year": "2014",
+    "readingTime": 3
+  },
+  {
+    "title": "Installing Raindrop on Mac OS X",
+    "url": "/posts/2009-11-03-installing-raindrop-on-mac-os-x/",
+    "date": "2009-11-03",
+    "year": "2009",
+    "readingTime": 1
+  },
+  {
+    "title": "Mini-Review - Erlang Programming",
+    "url": "/posts/2009-10-10-mini-review-erlang-programming/",
+    "date": "2009-10-10",
+    "year": "2009",
+    "readingTime": 2
+  },
+  {
+    "title": "Dealing with distractions",
+    "url": "/posts/2009-10-09-dealing-with-distractions/",
+    "date": "2009-10-09",
+    "year": "2009",
+    "readingTime": 3
+  },
+  {
+    "title": "Installing Erlang, Yaws and Erlyweb on Mac OS X",
+    "url": "/posts/2009-08-10-installing-erlang-yaws-and-erlyweb-on-mac-os-x/",
+    "date": "2009-08-10",
+    "year": "2009",
+    "readingTime": 1
+  },
+  {
+    "title": "I'm a Mac (again)",
+    "url": "/posts/2009-04-13-im-a-mac-again/",
+    "date": "2009-04-13",
+    "year": "2009",
+    "readingTime": 3
+  },
+  {
+    "title": "Usando Emacs",
+    "url": "/posts/2009-03-09-usando-emacs/",
+    "date": "2009-03-09",
+    "year": "2009",
+    "readingTime": 2
+  },
+  {
+    "title": "Why you should switch to Git",
+    "url": "/posts/2008-11-26-why-you-should-switch-to-git/",
+    "date": "2008-11-26",
+    "year": "2008",
+    "readingTime": 2
+  },
+  {
+    "title": "Creating RSS feeds with rssifier",
+    "url": "/posts/2008-10-16-creating-rss-feeds-with-rssifier/",
+    "date": "2008-10-16",
+    "year": "2008",
+    "readingTime": 1
+  },
+  {
+    "title": "Quick Tip - Testing Django send_mail",
+    "url": "/posts/2008-10-07-quick-tip-testing-django-send_mail/",
+    "date": "2008-10-07",
+    "year": "2008",
+    "readingTime": 1
+  },
+  {
+    "title": "Browsers gone wild!",
+    "url": "/posts/2008-09-03-browsers-gone-wild/",
+    "date": "2008-09-03",
+    "year": "2008",
+    "readingTime": 3
+  },
+  {
+    "title": "Usando o git-svn",
+    "url": "/posts/2008-08-30-usando-o-git-svn/",
+    "date": "2008-08-30",
+    "year": "2008",
+    "readingTime": 1
+  },
+  {
+    "title": "GSoC Summary",
+    "url": "/posts/2008-08-18-gsoc-summary/",
+    "date": "2008-08-18",
+    "year": "2008",
+    "readingTime": 3
+  },
+  {
+    "title": "GSoC Report - Week 12",
+    "url": "/posts/2008-08-15-gsoc-report-week-12/",
+    "date": "2008-08-15",
+    "year": "2008",
+    "readingTime": 1
+  },
+  {
+    "title": "GSoC report - week 11",
+    "url": "/posts/2008-08-09-gsoc-report-week-11/",
+    "date": "2008-08-09",
+    "year": "2008",
+    "readingTime": 1
+  },
+  {
+    "title": "GSoC report - week 10",
+    "url": "/posts/2008-08-02-gsoc-report-week-10/",
+    "date": "2008-08-02",
+    "year": "2008",
+    "readingTime": 1
+  },
+  {
+    "title": "GSoC report - week 9",
+    "url": "/posts/2008-07-26-gsoc-report-week-9/",
+    "date": "2008-07-26",
+    "year": "2008",
+    "readingTime": 1
+  },
+  {
+    "title": "GSoC report - week 8",
+    "url": "/posts/2008-07-18-gsoc-report-week-8/",
+    "date": "2008-07-18",
+    "year": "2008",
+    "readingTime": 1
+  },
+  {
+    "title": "GSoC report - week 5",
+    "url": "/posts/2008-06-28-gsoc-report-week-5/",
+    "date": "2008-06-28",
+    "year": "2008",
+    "readingTime": 2
+  },
+  {
+    "title": "GSoC report - week 4",
+    "url": "/posts/2008-06-22-gsoc-report-week-4/",
+    "date": "2008-06-22",
+    "year": "2008",
+    "readingTime": 1
+  },
+  {
+    "title": "GSoC report - week 3",
+    "url": "/posts/2008-06-16-gsoc-report-week-3/",
+    "date": "2008-06-16",
+    "year": "2008",
+    "readingTime": 1
+  },
+  {
+    "title": "GSoC Application Accepted!",
+    "url": "/posts/2008-05-11-gsoc-application-accepted/",
+    "date": "2008-05-11",
+    "year": "2008",
+    "readingTime": 1
+  },
+  {
+    "title": "PyConBrasil 3",
+    "url": "/posts/2007-09-14-pyconbrasil-3/",
+    "date": "2007-09-14",
+    "year": "2007",
+    "readingTime": 4
+  },
+  {
+    "title": "PyConBrasil 3 - Introdu\u0026ccedil;\u0026atilde;o ao Grok",
+    "url": "/posts/2007-08-31-pyconbrasil-3-introducao-ao-grok/",
+    "date": "2007-08-31",
+    "year": "2007",
+    "readingTime": 1
+  }
+]

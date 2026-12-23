@@ -1,0 +1,229 @@
+{{ define "main" }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ $nowPage := site.GetPage "/now" }}
+{{ $leadPost := index $posts 0 }}
+{{ $nextPosts := first 3 (after 1 $posts) }}
+
+<!-- Streetcar Destination Roll-Sign (Wired to Real Blog Posts) -->
+<section class="rollsign-bar" aria-label="Featured post roll-sign">
+  <div class="rollsign-route" id="rollsign-route">2025 · 05</div>
+  <div class="rollsign-display">
+    <span class="rollsign-dest" id="rollsign-dest">LEARNING WITH AI</span>
+    <span class="rollsign-note" id="rollsign-note">“If ‘learning’ feels effortless, you’re probably not really learning.”</span>
+  </div>
+  <div class="rollsign-actions">
+    <a href="/posts/2025-05-02-learning-with-llms/" class="rollsign-read" id="rollsign-link">Read post →</a>
+    <button type="button" class="rollsign-flip-btn" id="btn-rollsign-next" title="Flip to next post stop">Next stop ↻</button>
+  </div>
+</section>
+
+<!-- Editorial Hero Spread: Real Latest Blog Posts + Art Plate & Live /now/ -->
+<section class="zine-hero" aria-label="Latest writing and current status">
+  <div class="zine-hero-copy">
+    {{ with $leadPost }}
+      <p class="issue-kicker">LATEST ESSAY · {{ .Date.Format "January 2, 2006" | upper }} · {{ if gt .ReadingTime 0 }}{{ .ReadingTime }}{{ else }}1{{ end }} MIN READ</p>
+      <h1 class="zine-headline">
+        <a href="{{ .RelPermalink }}" class="headline-link">{{ .Title }}</a>
+      </h1>
+      <p class="zine-lead">{{ .Plain | htmlUnescape | truncate 260 }}</p>
+      <div class="lead-actions">
+        <a href="{{ .RelPermalink }}" class="zine-action-btn" style="text-decoration:none;">Read “{{ .Title }}” →</a>
+        <a href="#almanac" class="zine-ghost-btn" style="text-decoration:none;">All {{ len $posts }} posts ↓</a>
+      </div>
+    {{ end }}
+
+    <!-- Next 3 Real Recent Posts Right Below Above the Fold -->
+    <div class="recent-dispatch-list">
+      <span class="passport-label">RECENTLY PUBLISHED</span>
+      {{ range $nextPosts }}
+        {{ $t := .Title }}
+        {{ if not $t }}{{ $t = .Plain | htmlUnescape | truncate 68 }}{{ end }}
+        <a href="{{ .RelPermalink }}" class="recent-dispatch-item">
+          <div class="recent-dispatch-top">
+            <strong>{{ $t }}</strong>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+          </div>
+          <p>{{ .Plain | htmlUnescape | truncate 135 }}</p>
+        </a>
+      {{ end }}
+    </div>
+  </div>
+
+  <div class="zine-hero-right">
+    <figure class="zine-hero-plate">
+      <img
+        src="/images/zine/tokyo-streetcar.jpg"
+        alt="Risograph illustration of a red Toronto streetcar gliding past a cozy Tokyo bookstore and retro game shop with Luke the French bulldog in the doorway"
+        class="hero-plate-img"
+      />
+      <figcaption class="plate-caption">
+        <span><em>dirceu.info</em> — Notes on AI, reading, games &amp; simplicity.</span>
+        <button type="button" class="plate-stamp-btn" id="hero-romero-btn">Who? (I am right) ↗</button>
+      </figcaption>
+    </figure>
+
+    <!-- Live /now/ Box Rendered Directly From content/now.md -->
+    {{ with $nowPage }}
+    <aside class="zine-now-card" aria-label="What I'm doing now">
+      <div class="passport-head">
+        <span class="passport-label">WHAT I’M DOING NOW · <a href="/now/">/now/</a></span>
+        <span class="passport-count" id="stamp-count">1 / 6 stamps</span>
+      </div>
+      <div class="zine-now-body">
+        {{ .Content }}
+      </div>
+      <div class="stamp-row" id="stamp-row">
+        <span class="stamp-chip is-stamped" data-stamp="arrived">到着<small>HERE</small></span>
+        <span class="stamp-chip" data-stamp="streetcar">電車<small>STOPS</small></span>
+        <span class="stamp-chip" data-stamp="shelf">読書<small>BOOKS</small></span>
+        <span class="stamp-chip" data-stamp="omikuji">大吉<small>QUOTE</small></span>
+        <span class="stamp-chip" data-stamp="romero">正解<small>RIGHT</small></span>
+        <span class="stamp-chip" data-stamp="now">今<small>NOW.</small></span>
+      </div>
+    </aside>
+    {{ end }}
+  </div>
+</section>
+
+<!-- Tactile Bookstore Shelf (Real Books From Dirceu's Blog Posts!) -->
+<section class="bookshelf-section" aria-labelledby="shelf-heading">
+  <div class="zine-section-head">
+    <div>
+      <span class="section-num">01 · FROM THE BLOG’S READING LISTS</span>
+      <h2 id="shelf-heading">Pull a Spine from My Posts</h2>
+    </div>
+    <p class="section-aside">Real books recommended in <a href="/posts/2018-08-23-reading-for-mood-vs-reading-to-learn/">Reading for mood</a> and <a href="/posts/2024-12-30-2024-recommendations/">2024 recommendations</a>:</p>
+  </div>
+
+  <div class="shelf-stage">
+    <div class="book-spines" role="tablist" aria-label="Books from Dirceu's blog">
+      <button type="button" class="book-spine spine-vermilion is-pulled" role="tab" aria-selected="true" data-book="on-writing">
+        <span class="spine-author">S. KING</span>
+        <span class="spine-title">On Writing</span>
+      </button>
+      <button type="button" class="book-spine spine-indigo" role="tab" aria-selected="false" data-book="masters-of-doom">
+        <span class="spine-author">KUSHNER</span>
+        <span class="spine-title">Masters of Doom</span>
+      </button>
+      <button type="button" class="book-spine spine-stone" role="tab" aria-selected="false" data-book="goodbye-things">
+        <span class="spine-author">SASAKI</span>
+        <span class="spine-title">Goodbye, Things</span>
+      </button>
+      <button type="button" class="book-spine spine-sumi" role="tab" aria-selected="false" data-book="striking-thoughts">
+        <span class="spine-author">BRUCE LEE</span>
+        <span class="spine-title">Striking Thoughts</span>
+      </button>
+      <button type="button" class="book-spine spine-matcha" role="tab" aria-selected="false" data-book="coffee-cold">
+        <span class="spine-author">KAWAGUCHI</span>
+        <span class="spine-title">Before the Coffee Gets Cold</span>
+      </button>
+      <button type="button" class="book-spine spine-forest" role="tab" aria-selected="false" data-book="library">
+        <span class="spine-author">M. AOYAMA</span>
+        <span class="spine-title">In the Library</span>
+      </button>
+      <button type="button" class="book-spine spine-ochre" role="tab" aria-selected="false" data-book="integrity">
+        <span class="spine-author">M. BECK</span>
+        <span class="spine-title">Way of Integrity</span>
+      </button>
+      <button type="button" class="book-spine spine-secret" role="tab" aria-selected="false" data-book="murakami">
+        <span class="spine-author">MURAKAMI</span>
+        <span class="spine-title">Killing Commendatore</span>
+      </button>
+    </div>
+
+    <div class="checkout-card" id="checkout-card" role="tabpanel">
+      <div class="checkout-top">
+        <span class="ticket-tag" id="book-mood-tag">MOOD: TO FEEL LIKE WRITING</span>
+        <span class="checkout-slip-no">BLOG ARCHIVE</span>
+      </div>
+      <h3 id="book-card-title">Stephen King — <em>On Writing</em></h3>
+      <p id="book-card-note">“Usually, I don’t need much: just 5–15 minutes reading or just skimming a book (with highlighted content) is enough to change my mood and disposition.”</p>
+      <div class="checkout-footer">
+        <a href="/posts/2018-08-23-reading-for-mood-vs-reading-to-learn/" id="book-card-link" class="zine-link-arrow">Read “Reading for mood vs reading to learn” →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Two-Column Interlude: Real "Long Bus Rides" Post + Real Blog Quote Omikuji -->
+<section class="interlude-grid" aria-label="Long bus rides and quotes from the archive">
+  <article class="bus-card">
+    <div class="bus-art-wrap">
+      <img src="/images/zine/bus-ride.jpg" alt="Risograph illustration of a rainy bus window with an open notebook, fountain pen, coxinha, and coffee cup" loading="lazy" />
+    </div>
+    <div class="bus-copy">
+      <span class="section-num">02 · ARCHIVE FAVORITE · DEC 18, 2017</span>
+      <h2>I love long bus rides</h2>
+      <p>
+        “In a recent bus ride (from Florianópolis to Curitiba) I wrote almost 10 pages on my journal, planned fun stuff to do for the following two weeks, and made a ton of progress on a Telegram bot I’m working on.”
+      </p>
+      <div class="bus-links">
+        <a href="/posts/2017-12-18-i-love-long-bus-rides/" class="zine-link-arrow">Read “I love long bus rides” →</a>
+        <a href="/posts/2017-12-19-breaking-up-with-skyrim/" class="zine-link-arrow">Read “Breaking up with Skyrim” →</a>
+      </div>
+    </div>
+  </article>
+
+  <aside class="omikuji-card" aria-label="Random quote from Dirceu's blog">
+    <div class="omikuji-head">
+      <span class="section-num">03 · ARCHIVE OMIKUJI</span>
+      <span class="omikuji-no" id="omikuji-no">2017 · 11 · 22</span>
+    </div>
+    <h2>Lines from Past Posts</h2>
+    <div class="omikuji-slip" id="omikuji-slip">
+      <p class="omikuji-quote" id="omikuji-quote">
+        “Everything is impermanent. Everyone will die. Nothing matters. Have fun!”
+      </p>
+      <p class="omikuji-footnote" id="omikuji-footnote">From <a href="/posts/2017-11-22-advice-to-myself/">Advice to myself</a></p>
+    </div>
+    <div class="omikuji-actions">
+      <button type="button" class="zine-action-btn" id="btn-draw-slip">🎋 Pull another quote</button>
+      <button type="button" class="zine-ghost-btn" id="btn-random-essay">Random post ↗</button>
+    </div>
+  </aside>
+</section>
+
+<!-- Complete Almanac Archive (All 83 Real Posts, Zero Blank Titles) -->
+<section class="almanac-section" id="almanac" aria-labelledby="almanac-heading">
+  <div class="almanac-top">
+    <div>
+      <span class="section-num">04 · COMPLETE INDEX</span>
+      <h2 id="almanac-heading">All Posts ({{ len $posts }})</h2>
+    </div>
+    <div class="almanac-search-wrap">
+      <label class="sr-only" for="almanac-search">Search posts</label>
+      <input type="search" id="almanac-search" class="almanac-search" placeholder="Search {{ len $posts }} posts (AI, Skyrim, bus)..." autocomplete="off" />
+    </div>
+  </div>
+
+  <div class="year-pills" role="group" aria-label="Filter archive by era">
+    <button type="button" class="year-pill is-active" data-era="all">All ({{ len $posts }})</button>
+    <button type="button" class="year-pill" data-era="recent">2024–2025</button>
+    <button type="button" class="year-pill" data-era="2018">2018</button>
+    <button type="button" class="year-pill" data-era="2017">2017</button>
+    <button type="button" class="year-pill" data-era="earlier">2007–2015</button>
+  </div>
+
+  <ol class="almanac-list" id="almanac-list">
+    {{ range $posts }}
+      {{ $y := .Date.Format "2006" }}
+      {{ $era := "earlier" }}
+      {{ if or (eq $y "2024") (eq $y "2025") (eq $y "2026") }}{{ $era = "recent" }}
+      {{ else if eq $y "2018" }}{{ $era = "2018" }}
+      {{ else if eq $y "2017" }}{{ $era = "2017" }}
+      {{ end }}
+      {{ $displayTitle := .Title }}
+      {{ if not $displayTitle }}{{ $displayTitle = .Plain | htmlUnescape | truncate 72 }}{{ end }}
+      {{ if not $displayTitle }}{{ $displayTitle = .File.ContentBaseName }}{{ end }}
+      <li class="almanac-row" data-era="{{ $era }}" data-title="{{ lower $displayTitle }}">
+        <a href="{{ .RelPermalink }}" class="almanac-link">
+          <time class="almanac-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 · 01 · 02" }}</time>
+          <span class="almanac-title">{{ $displayTitle }}</span>
+          <span class="almanac-mins">{{ if gt .ReadingTime 0 }}{{ .ReadingTime }}{{ else }}1{{ end }} min</span>
+        </a>
+      </li>
+    {{ end }}
+  </ol>
+  <p class="almanac-empty" id="almanac-empty" hidden>Nothing on that shelf yet. Try another keyword.</p>
+</section>
+{{ end }}

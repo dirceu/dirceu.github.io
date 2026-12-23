@@ -1,0 +1,48 @@
+{{ define "main" }}
+<article class="chapbook-article">
+  <div class="chapbook-nav">
+    <a href="/" class="chapbook-back">← Back to the Almanac</a>
+    {{ if eq .Section "posts" }}
+      <span class="ticket-tag">NOTEBOOK DISPATCH</span>
+    {{ end }}
+  </div>
+
+  <header class="chapbook-header">
+    <h1>{{ .Title }}</h1>
+    <div class="chapbook-meta">
+      {{ if not .Date.IsZero }}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      {{ end }}
+      {{ if eq .Section "posts" }}
+        <span>·</span>
+        <span>{{ .ReadingTime }} min read</span>
+      {{ end }}
+    </div>
+  </header>
+
+  <div class="chapbook-prose{{ if eq .Section "posts" }} has-dropcap{{ end }}">
+    {{ .Content }}
+  </div>
+
+  {{ if eq .Section "posts" }}
+  <nav class="chapbook-pager" aria-label="Adjacent essays">
+    <div>
+      {{ with .PrevInSection }}
+        <a href="{{ .RelPermalink }}" class="chapbook-pager-link">
+          <span class="pager-kicker">← EARLIER</span>
+          <span class="pager-label">{{ .Title }}</span>
+        </a>
+      {{ end }}
+    </div>
+    <div class="pager-right">
+      {{ with .NextInSection }}
+        <a href="{{ .RelPermalink }}" class="chapbook-pager-link">
+          <span class="pager-kicker">NEWER →</span>
+          <span class="pager-label">{{ .Title }}</span>
+        </a>
+      {{ end }}
+    </div>
+  </nav>
+  {{ end }}
+</article>
+{{ end }}
