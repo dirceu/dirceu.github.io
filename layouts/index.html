@@ -1,0 +1,213 @@
+{{ define "main" }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ $nowPage := site.GetPage "/now" }}
+{{ $leadPost := index $posts 0 }}
+{{ $recentTwo := first 2 (after 1 $posts) }}
+
+<!-- Hero Workbench Stage: Real Latest Blog Posts + Desk Diorama & Live /now/ -->
+<section class="desk-hero" aria-label="Latest writing and desk overview">
+  <div class="desk-hero-copy">
+    {{ with $leadPost }}
+      <div class="eyebrow-row">
+        <span class="hardware-tag">LATEST PAPER · {{ .Date.Format "Jan 2, 2006" | upper }}</span>
+        <span class="hardware-tag hardware-tag-sage">{{ if gt .ReadingTime 0 }}{{ .ReadingTime }}{{ else }}1{{ end }} MIN READ</span>
+      </div>
+      <h1 class="desk-headline">
+        <a href="{{ .RelPermalink }}" class="desk-headline-link">{{ .Title }}</a>
+      </h1>
+      <p class="desk-lead">{{ .Plain | htmlUnescape | truncate 250 }}</p>
+      <div class="desk-cta-row">
+        <a href="{{ .RelPermalink }}" class="hw-btn hw-btn-primary" style="text-decoration:none;">Read “{{ .Title }}” →</a>
+        <button type="button" class="hw-btn" id="hero-palette-btn">⌘K Search {{ len $posts }} papers</button>
+        <button type="button" class="hw-btn" id="hero-romero-btn">✓ Proof I’m Right</button>
+      </div>
+    {{ end }}
+
+    <!-- Next Two Real Recent Posts Immediately Visible Above the Fold -->
+    <div class="desk-recent-stack">
+      {{ range $recentTwo }}
+        {{ $t := .Title }}
+        {{ if not $t }}{{ $t = .Plain | htmlUnescape | truncate 68 }}{{ end }}
+        <a href="{{ .RelPermalink }}" class="desk-recent-card">
+          <div class="desk-recent-top">
+            <strong>{{ $t }}</strong>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+          </div>
+          <p>{{ .Plain | htmlUnescape | truncate 140 }}</p>
+        </a>
+      {{ end }}
+    </div>
+  </div>
+
+  <div class="desk-hero-right desk-trinket">
+    <figure class="desk-diorama-bezel">
+      <div class="bezel-top">
+        <span class="bezel-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span class="bezel-label">DIRCEU.INFO — WORKBENCH</span>
+        <span class="bezel-status">TORONTO</span>
+      </div>
+      <img
+        src="/images/hermes/desk-diorama.jpg"
+        alt="Isometric sunlit walnut minimalist desk beside a rainy window with laptop, G-Shock watch, Kindle, matcha cup, brass caduceus, and Luke sleeping underneath"
+        class="diorama-img"
+      />
+    </figure>
+
+    <!-- Live /now/ Module Directly From content/now.md -->
+    {{ with $nowPage }}
+    <aside class="desk-now-panel" aria-label="What I'm doing now">
+      <div class="bezel-top">
+        <span class="bezel-label">LIVE STATUS · <a href="/now/">/now/</a></span>
+        <button type="button" class="mini-inline-btn" id="hero-cast-btn">✦ Cast III</button>
+      </div>
+      <div class="desk-now-body">
+        {{ .Content }}
+      </div>
+    </aside>
+    {{ end }}
+  </div>
+</section>
+
+<!-- Rule of III: Archive Synchronicity Drawer (100% Real Blog Content) -->
+<section class="rule-three-section desk-trinket" id="rule-of-three" aria-labelledby="three-heading">
+  <div class="bench-section-head">
+    <div>
+      <span class="hardware-tag">RULE OF III · FROM THE ARCHIVE</span>
+      <h2 id="three-heading">Three Draws from dirceu.info</h2>
+    </div>
+    <button type="button" class="hw-btn hw-btn-brass" id="btn-cast-three">↻ Draw 3 More</button>
+  </div>
+
+  <div class="three-slots">
+    <article class="slot-card">
+      <div class="slot-head">
+        <span class="slot-num">I · FEATURED ESSAY</span>
+        <span class="slot-glyph" aria-hidden="true">📌</span>
+      </div>
+      <h3 id="slot-energy-title">My AI setup</h3>
+      <p id="slot-energy-body">“TL;DR: to get 90% of the value here, use ChatGPT Plus + SuperWhisper (and if you code, Cursor Pro).”</p>
+      <a href="/posts/2025-04-24-my-ai-setup/" id="slot-energy-link" class="slot-link">Read essay →</a>
+    </article>
+
+    <article class="slot-card">
+      <div class="slot-head">
+        <span class="slot-num">II · ADVICE TO MYSELF</span>
+        <span class="slot-glyph" aria-hidden="true">🗝️</span>
+      </div>
+      <h3 id="slot-shortcut-title">From Nov 22, 2017</h3>
+      <p id="slot-shortcut-body">“You can’t make yourself happy; you can only let yourself be happy.”</p>
+      <a href="/posts/2017-11-22-advice-to-myself/" id="slot-shortcut-link" class="slot-link">Read post →</a>
+    </article>
+
+    <article class="slot-card slot-card-accent">
+      <div class="slot-head">
+        <span class="slot-num">III · RANDOM ARCHIVE DRAW</span>
+        <span class="slot-glyph" aria-hidden="true">📄</span>
+      </div>
+      <h3 id="slot-post-title">Reading for mood vs reading to learn</h3>
+      <p id="slot-post-meta" class="slot-meta">2018-08-23 · 2 min read · Drawn from 83 posts</p>
+      <a href="/posts/2018-08-23-reading-for-mood-vs-reading-to-learn/" id="slot-post-link" class="slot-link">Open paper →</a>
+    </article>
+  </div>
+</section>
+
+<!-- Desk-Edge Trinkets (All Anchored Directly in Real Blog Posts) -->
+<section class="trinkets-section desk-trinket" aria-label="Interactive highlights from past posts">
+  <div class="trinkets-grid">
+    <div class="trinket-card">
+      <div class="trinket-top">
+        <span class="hardware-tag">DEC 19, 2017</span>
+        <span class="trinket-num" id="skyrim-count">4×</span>
+      </div>
+      <h3>Breaking up with Skyrim</h3>
+      <p class="trinket-mono">PS3 ✓ · Steam ✓ · PS4 ✓ · Switch ✓</p>
+      <p class="trinket-note" id="skyrim-note">“A few weeks ago I bought Skyrim for the fourth time, now on the Switch, and was immediately hooked.”</p>
+      <div class="trinket-actions">
+        <button type="button" class="mini-hw-btn" id="btn-buy-skyrim">+ Buy Again?</button>
+        <a href="/posts/2017-12-19-breaking-up-with-skyrim/" class="mini-link">Post →</a>
+      </div>
+    </div>
+
+    <div class="trinket-card">
+      <div class="trinket-top">
+        <span class="hardware-tag">DEC 30, 2024</span>
+        <span class="trinket-num">🔒</span>
+      </div>
+      <h3>FFVII Rebirth Review</h3>
+      <pre class="mini-code"><code>const BEST = "Tifa";
+// if you disagree you are wrong</code></pre>
+      <p class="trinket-note">Complete one-sentence review from <a href="/posts/2024-12-30-2024-recommendations/">2024 recommendations</a>.</p>
+    </div>
+
+    <div class="trinket-card">
+      <div class="trinket-top">
+        <span class="hardware-tag">AUG 27, 2018</span>
+        <span class="trinket-num">⌚</span>
+      </div>
+      <h3>Blocking Websites</h3>
+      <p class="trinket-mono">REDIRECT MESSAGE: "now."</p>
+      <p class="trinket-note">“Every time I see it, I take a deep breath and think about what I want to be doing <em>now</em>.”</p>
+      <div class="trinket-actions">
+        <a href="/posts/2018-08-27-blocking-websites/" class="mini-link">Blocking websites →</a>
+      </div>
+    </div>
+
+    <div class="trinket-card trinket-card-click" id="trinket-romero">
+      <div class="trinket-top">
+        <span class="hardware-tag">/ABOUT/</span>
+        <span class="trinket-num">✓</span>
+      </div>
+      <h3>Verified by John Romero</h3>
+      <p class="trinket-mono">@romero → "@dirceu : you're right"</p>
+      <p class="trinket-note">“The only thing you should know about me is that I am right.”</p>
+      <div class="trinket-actions">
+        <button type="button" class="mini-hw-btn" id="btn-trinket-romero">Inspect Exhibit ↗</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Complete Paper Archive (All 83 Real Posts, Zero Blank Titles) -->
+<section class="papers-section" id="papers" aria-labelledby="papers-heading">
+  <div class="papers-head">
+    <div>
+      <span class="hardware-tag">ARCHIVE · 2007–2025</span>
+      <h2 id="papers-heading">All Posts ({{ len $posts }})</h2>
+    </div>
+    <div class="papers-controls">
+      <label class="sr-only" for="papers-filter">Filter posts</label>
+      <input type="search" id="papers-filter" class="papers-search" placeholder="Filter titles (or press / anywhere)..." autocomplete="off" />
+    </div>
+  </div>
+
+  <div class="papers-tabs" role="group" aria-label="Filter by era">
+    <button type="button" class="paper-tab is-active" data-era="all">All</button>
+    <button type="button" class="paper-tab" data-era="recent">2024–2025</button>
+    <button type="button" class="paper-tab" data-era="2018">2018</button>
+    <button type="button" class="paper-tab" data-era="2017">2017</button>
+    <button type="button" class="paper-tab" data-era="classic">2007–2015</button>
+  </div>
+
+  <ol class="papers-list" id="papers-list">
+    {{ range $posts }}
+      {{ $y := .Date.Format "2006" }}
+      {{ $era := "classic" }}
+      {{ if or (eq $y "2024") (eq $y "2025") (eq $y "2026") }}{{ $era = "recent" }}
+      {{ else if eq $y "2018" }}{{ $era = "2018" }}
+      {{ else if eq $y "2017" }}{{ $era = "2017" }}
+      {{ end }}
+      {{ $displayTitle := .Title }}
+      {{ if not $displayTitle }}{{ $displayTitle = .Plain | htmlUnescape | truncate 72 }}{{ end }}
+      {{ if not $displayTitle }}{{ $displayTitle = .File.ContentBaseName }}{{ end }}
+      <li class="paper-row" data-era="{{ $era }}" data-title="{{ lower $displayTitle }}">
+        <a href="{{ .RelPermalink }}" class="paper-link">
+          <time class="paper-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+          <span class="paper-title">{{ $displayTitle }}</span>
+          <span class="paper-time">{{ if gt .ReadingTime 0 }}{{ .ReadingTime }}{{ else }}1{{ end }} min</span>
+        </a>
+      </li>
+    {{ end }}
+  </ol>
+  <p class="papers-empty" id="papers-empty" hidden>No matching posts. Try ⌘K or clear the filter.</p>
+</section>
+{{ end }}

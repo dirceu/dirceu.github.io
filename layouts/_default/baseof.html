@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ if .IsHome }}{{ site.Title }} — Hermes’ Workbench &amp; Notes{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsHome }}{{ site.Params.description }}{{ else }}{{ .Summary | plainify | truncate 155 }}{{ end }}{{ end }}" />
+  <meta name="author" content="{{ site.Params.name }}" />
+  <meta name="theme-color" content="#ede7db" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="canonical" href="{{ .Permalink }}" />
+  <link rel="alternate" type="application/rss+xml" href="{{ "index.xml" | absURL }}" title="{{ site.Title }}" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/hermes.css" />
+</head>
+<body class="hermes-body">
+  <div class="read-progress" id="read-progress" aria-hidden="true"></div>
+
+  <header class="bench-header" role="banner">
+    <div class="bench-header-inner">
+      <div class="bench-brand-group">
+        <a href="/" class="bench-brand" id="bench-home">
+          <span class="brass-sigil" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 3v18"/>
+              <path d="M5 7c2.5-1.5 5-1.5 7 0 2-1.5 4.5-1.5 7 0"/>
+              <path d="M8 12c0-1.5 1.8-2.2 4-2.2s4 .7 4 2.2-1.8 2.2-4 2.2-4 .7-4 2.2 1.8 2.2 4 2.2 4-.7 4-2.2"/>
+            </svg>
+          </span>
+          <span class="bench-handle">@dirceu</span>
+        </a>
+
+        <!-- G-Shock Inspired Toronto LCD Watch Module -->
+        <button type="button" class="gshock-lcd" id="btn-gshock-now" title="Toronto time · Click to relax your face (now.)">
+          <span class="lcd-city">YYZ</span>
+          <span class="lcd-time" id="lcd-time">--:--</span>
+          <span class="lcd-pill">NOW</span>
+        </button>
+      </div>
+
+      <nav class="bench-nav" aria-label="Primary">
+        <a href="/#papers" class="bench-nav-link">Papers</a>
+        {{ range site.Menus.main }}
+          <a href="{{ .URL }}" class="bench-nav-link{{ if eq $.RelPermalink .URL }} is-active{{ end }}">{{ .Name }}</a>
+        {{ end }}
+        <a href="/index.xml" class="bench-nav-link">RSS</a>
+      </nav>
+
+      <div class="bench-tools">
+        <button type="button" class="keycap-btn" id="btn-open-palette" title="Open Hermes Shortcut Palette (⌘K or /)">
+          <span>Search</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <button type="button" class="switch-btn" id="btn-clear-desk" aria-pressed="false" title="Sweep all trinkets off the desk">
+          <span class="switch-dot" aria-hidden="true"></span>
+          <span id="clear-desk-label">DESK: COZY</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="bench-main" id="main-content">
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  <footer class="bench-footer" role="contentinfo">
+    <div class="bench-footer-inner">
+      <div class="footer-left">
+        <span class="footer-rule-three">III · Curiosity · Relaxation · Enjoyment</span>
+        <span class="footer-sub">
+          Dirceu Pereira Tiegs · Toronto, Canada ·
+          <button type="button" class="bench-link-btn" id="footer-romero-btn">Certified right by John Romero</button>
+        </span>
+      </div>
+      <div class="footer-right">
+        <a href="https://github.com/{{ site.Params.github }}" target="_blank" rel="me noopener">GitHub</a>
+        <a href="https://twitter.com/{{ site.Params.twitter }}" target="_blank" rel="me noopener">Twitter</a>
+        <a href="https://linkedin.com/in/{{ site.Params.linkedin }}" target="_blank" rel="me noopener">LinkedIn</a>
+        <a href="/index.xml">RSS</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Hermes ⌘K Command Palette -->
+  <div class="palette-modal" id="cmd-palette" role="dialog" aria-modal="true" aria-label="Hermes Shortcut Palette" hidden>
+    <div class="palette-backdrop" data-close-overlay="cmd-palette"></div>
+    <div class="palette-window">
+      <div class="palette-input-row">
+        <span class="palette-prompt" aria-hidden="true">⌘</span>
+        <input type="search" id="palette-input" class="palette-input" placeholder="Search 83 posts or type a shortcut (romero, skyrim, random, now)..." autocomplete="off" />
+        <button type="button" class="palette-esc" data-close-overlay="cmd-palette">ESC</button>
+      </div>
+      <div class="palette-results" id="palette-results" role="listbox"></div>
+      <div class="palette-foot">
+        <span>↑↓ navigate · ↵ open · Esc close</span>
+        <span>Hermes’ Shortcut</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- John Romero Proof Modal -->
+  <div class="palette-modal" id="romero-modal" role="dialog" aria-modal="true" aria-labelledby="romero-modal-heading" hidden>
+    <div class="palette-backdrop" data-close-overlay="romero-modal"></div>
+    <div class="romero-window">
+      <div class="window-bar">
+        <span class="window-title" id="romero-modal-heading">VERDICT.JPG — HE IS RIGHT</span>
+        <button type="button" class="window-close" data-close-overlay="romero-modal" aria-label="Close">✕</button>
+      </div>
+      <div class="romero-body">
+        <p>The only thing you truly need to know about Dirceu is that <em>he is right</em>. Primary exhibit:</p>
+        <img src="/images/romero.jpg" alt="John Romero replying @dirceu : you're right" loading="lazy" />
+      </div>
+    </div>
+  </div>
+
+  <!-- G-Shock "now." Face-Relaxation Pause -->
+  <div class="jhana-overlay" id="jhana-overlay" role="dialog" aria-modal="true" aria-label="Now relaxation pause" hidden>
+    <div class="jhana-card">
+      <span class="jhana-badge">G-SHOCK · WRIST REMINDER</span>
+      <p class="jhana-word">now.</p>
+      <p class="jhana-guide">Notice if your face is tense while thinking. Let your forehead and jaw soften.</p>
+      <p class="jhana-mantra">Curiosity · Relaxation · Enjoyment</p>
+      <button type="button" class="keycap-btn" id="btn-jhana-close">Return to desk <kbd>ESC</kbd></button>
+    </div>
+  </div>
+
+  <script src="/js/hermes.js" defer></script>
+</body>
+</html>
