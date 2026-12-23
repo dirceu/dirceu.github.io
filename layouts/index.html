@@ -1,0 +1,196 @@
+{{ define "main" }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+
+<!-- Interactive TTC / Tokyo Streetcar Destination Roll-Sign -->
+<section class="rollsign-bar" aria-label="Streetcar destination roll-sign">
+  <div class="rollsign-route" id="rollsign-route">504 KING</div>
+  <div class="rollsign-display">
+    <span class="rollsign-dest" id="rollsign-dest">EMPTY APT MCDONALD’S → TORONTO</span>
+    <span class="rollsign-note" id="rollsign-note">“Getting on a streetcar with Morgana just to see where we end up.”</span>
+  </div>
+  <div class="rollsign-actions">
+    <a href="/now/" class="rollsign-read" id="rollsign-link">Read stop →</a>
+    <button type="button" class="rollsign-flip-btn" id="btn-rollsign-next" title="Roll to next destination">Next stop ↻</button>
+  </div>
+</section>
+
+<!-- Editorial Hero Spread -->
+<section class="zine-hero" aria-label="Introduction">
+  <div class="zine-hero-copy">
+    <p class="issue-kicker">FIELD NOTES · ENGINEERING, MAGIC &amp; COZY WANDERING</p>
+    <h1 class="zine-headline">
+      An abundance of opportunities to contribute, with <em>very few obligations</em> to do so.
+    </h1>
+    <p class="zine-lead">
+      I’m Dirceu — Brazilian &amp; Canadian, living in Toronto with my wife Morgana and our twelve-year-old French bulldog Luke (sweeter with age, still hates other dogs). I build AI agents on Sidekick at Shopify, still fondly remember fixing webcomic RSS feeds in 2008, and believe deeply in the right kinds of shortcuts.
+    </p>
+
+    <!-- Collectible Hanko Stamp Passport -->
+    <div class="stamp-passport" aria-label="Interactive notebook stamps">
+      <div class="passport-head">
+        <span class="passport-label">NOTEBOOK STAMP CARD</span>
+        <span class="passport-count" id="stamp-count">1 / 6 stamped</span>
+      </div>
+      <div class="stamp-row" id="stamp-row">
+        <span class="stamp-chip is-stamped" data-stamp="arrived" title="Arrived in Toronto / Tokyo">到着<small>ARRIVED</small></span>
+        <span class="stamp-chip" data-stamp="streetcar" title="Flip the streetcar roll-sign">電車<small>STREETCAR</small></span>
+        <span class="stamp-chip" data-stamp="shelf" title="Pull a book off the mood shelf">読書<small>BOOKSHELF</small></span>
+        <span class="stamp-chip" data-stamp="omikuji" title="Draw a Tao fortune slip">大吉<small>WE’LL SEE</small></span>
+        <span class="stamp-chip" data-stamp="romero" title="Inspect Exhibit A: John Romero">正解<small>I’M RIGHT</small></span>
+        <span class="stamp-chip" data-stamp="now" title="Take a now. breath">今<small>NOW.</small></span>
+      </div>
+    </div>
+  </div>
+
+  <figure class="zine-hero-plate">
+    <img
+      src="/images/zine/tokyo-streetcar.jpg"
+      alt="Risograph illustration of a red Toronto streetcar gliding past a cozy Tokyo bookstore and retro game shop with Luke the French bulldog in the doorway and winged sandals hanging beside lanterns"
+      class="hero-plate-img"
+    />
+    <figcaption class="plate-caption">
+      <span>Plate I — <em>A stimulating place to be left alone</em> (with Luke at the door).</span>
+      <button type="button" class="plate-stamp-btn" id="hero-romero-btn">Stamped: I am right ↗</button>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- Tactile Bookstore Shelf: Rereading for Mood -->
+<section class="bookshelf-section" aria-labelledby="shelf-heading">
+  <div class="zine-section-head">
+    <div>
+      <span class="section-num">01 · BOOKSTORE AISLE</span>
+      <h2 id="shelf-heading">Pull a Spine to Steer Your Mood</h2>
+    </div>
+    <p class="section-aside">I spend almost as much time rereading for mood as reading to learn. Click any book on the shelf:</p>
+  </div>
+
+  <div class="shelf-stage">
+    <div class="book-spines" role="tablist" aria-label="Dirceu's mood bookshelf">
+      <button type="button" class="book-spine spine-vermilion is-pulled" role="tab" aria-selected="true" data-book="on-writing">
+        <span class="spine-author">S. KING</span>
+        <span class="spine-title">On Writing</span>
+      </button>
+      <button type="button" class="book-spine spine-indigo" role="tab" aria-selected="false" data-book="masters-of-doom">
+        <span class="spine-author">KUSHNER</span>
+        <span class="spine-title">Masters of Doom</span>
+      </button>
+      <button type="button" class="book-spine spine-stone" role="tab" aria-selected="false" data-book="goodbye-things">
+        <span class="spine-author">SASAKI</span>
+        <span class="spine-title">Goodbye, Things</span>
+      </button>
+      <button type="button" class="book-spine spine-sumi" role="tab" aria-selected="false" data-book="striking-thoughts">
+        <span class="spine-author">BRUCE LEE</span>
+        <span class="spine-title">Striking Thoughts</span>
+      </button>
+      <button type="button" class="book-spine spine-matcha" role="tab" aria-selected="false" data-book="coffee-cold">
+        <span class="spine-author">KAWAGUCHI</span>
+        <span class="spine-title">Before the Coffee Gets Cold</span>
+      </button>
+      <button type="button" class="book-spine spine-forest" role="tab" aria-selected="false" data-book="hobbit">
+        <span class="spine-author">TOLKIEN</span>
+        <span class="spine-title">The Hobbit (Illus.)</span>
+      </button>
+      <button type="button" class="book-spine spine-ochre" role="tab" aria-selected="false" data-book="chaos">
+        <span class="spine-author">PHIL HINE</span>
+        <span class="spine-title">Condensed Chaos</span>
+      </button>
+      <button type="button" class="book-spine spine-secret" role="tab" aria-selected="false" data-book="vampires">
+        <span class="spine-author">REDACTED</span>
+        <span class="spine-title">Vampire Stuff</span>
+      </button>
+    </div>
+
+    <div class="checkout-card" id="checkout-card" role="tabpanel">
+      <div class="checkout-top">
+        <span class="ticket-tag" id="book-mood-tag">MOOD: MAKES ME WANT TO WRITE</span>
+        <span class="checkout-slip-no">INDIGO · AISLE 03</span>
+      </div>
+      <h3 id="book-card-title">Stephen King — <em>On Writing</em></h3>
+      <p id="book-card-note">Five to fifteen minutes of rereading and suddenly I’m pacing the apartment, talking through an idea out loud, and opening a blank page to surprise myself with what I think.</p>
+      <div class="checkout-footer">
+        <a href="/posts/2018-08-23-reading-for-mood-vs-reading-to-learn/" id="book-card-link" class="zine-link-arrow">Read “Reading for mood vs reading to learn” →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Two-Column Editorial Interlude: Long Bus Ride + Omikuji Tao Slip -->
+<section class="interlude-grid" aria-label="Bus rides and Tao fortunes">
+  <article class="bus-card">
+    <div class="bus-art-wrap">
+      <img src="/images/zine/bus-ride.jpg" alt="Risograph spot illustration of a rainy bus window with an open journal, fountain pen, coxinha pastry, and paper coffee cup" loading="lazy" />
+    </div>
+    <div class="bus-copy">
+      <span class="section-num">02 · IDEAL CONDITIONS</span>
+      <h2>Long Bus Rides &amp; Small Pleasures</h2>
+      <p>
+        Florianópolis to Curitiba, poor internet, a coxinha and a Nescafé machine cappuccino, rain on the glass, lo-fi playing, and nobody expecting anything of you. Ten journal pages and a working Telegram bot later: pure Felix Felicis.
+      </p>
+      <div class="bus-links">
+        <a href="/posts/2017-12-18-i-love-long-bus-rides/" class="zine-link-arrow">Read “I love long bus rides” →</a>
+        <a href="/posts/2018-03-25-silly-things/" class="zine-link-arrow">Read “Silly things” →</a>
+      </div>
+    </div>
+  </article>
+
+  <aside class="omikuji-card" aria-label="Random Tao and self-advice fortune slip">
+    <div class="omikuji-head">
+      <span class="section-num">03 · OMIKUJI DRAWER</span>
+      <span class="omikuji-no" id="omikuji-no">SLIP № 03</span>
+    </div>
+    <h2>Open the Notebook at Random</h2>
+    <div class="omikuji-slip" id="omikuji-slip">
+      <p class="omikuji-quote" id="omikuji-quote">
+        “The farmer’s horse ran away. The neighbours kept revising their opinion of his luck. The farmer kept saying: <em>We’ll see.</em>”
+      </p>
+      <p class="omikuji-footnote" id="omikuji-footnote">Hold ideas lightly. Notice coincidences. Maybe buy fresh socks.</p>
+    </div>
+    <div class="omikuji-actions">
+      <button type="button" class="zine-action-btn" id="btn-draw-slip">🎋 Pull another slip</button>
+      <button type="button" class="zine-ghost-btn" id="btn-random-essay">Surprise essay ↗</button>
+    </div>
+  </aside>
+</section>
+
+<!-- Full Almanac Archive -->
+<section class="almanac-section" id="almanac" aria-labelledby="almanac-heading">
+  <div class="almanac-top">
+    <div>
+      <span class="section-num">04 · COMPLETE INDEX</span>
+      <h2 id="almanac-heading">The Notebook Archive ({{ len $posts }} Essays)</h2>
+    </div>
+    <div class="almanac-search-wrap">
+      <label class="sr-only" for="almanac-search">Search essays</label>
+      <input type="search" id="almanac-search" class="almanac-search" placeholder="Search titles (e.g. Skyrim, AI, bus)..." autocomplete="off" />
+    </div>
+  </div>
+
+  <div class="year-pills" role="group" aria-label="Filter archive by era">
+    <button type="button" class="year-pill is-active" data-era="all">All ({{ len $posts }})</button>
+    <button type="button" class="year-pill" data-era="recent">2024–2025</button>
+    <button type="button" class="year-pill" data-era="2018">2018</button>
+    <button type="button" class="year-pill" data-era="2017">2017</button>
+    <button type="button" class="year-pill" data-era="earlier">2007–2015</button>
+  </div>
+
+  <ol class="almanac-list" id="almanac-list">
+    {{ range $posts }}
+      {{ $y := .Date.Format "2006" }}
+      {{ $era := "earlier" }}
+      {{ if or (eq $y "2024") (eq $y "2025") (eq $y "2026") }}{{ $era = "recent" }}
+      {{ else if eq $y "2018" }}{{ $era = "2018" }}
+      {{ else if eq $y "2017" }}{{ $era = "2017" }}
+      {{ end }}
+      <li class="almanac-row" data-era="{{ $era }}" data-title="{{ lower .Title }}">
+        <a href="{{ .RelPermalink }}" class="almanac-link">
+          <time class="almanac-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 · 01 · 02" }}</time>
+          <span class="almanac-title">{{ .Title }}</span>
+          <span class="almanac-mins">{{ .ReadingTime }} min</span>
+        </a>
+      </li>
+    {{ end }}
+  </ol>
+  <p class="almanac-empty" id="almanac-empty" hidden>Nothing on that shelf yet. Try another keyword — or pull a random slip above.</p>
+</section>
+{{ end }}

@@ -1,0 +1,24 @@
+{{ define "main" }}
+<section class="almanac-section">
+  <div class="chapbook-nav">
+    <a href="/" class="chapbook-back">← Back to the Almanac</a>
+  </div>
+  <div class="almanac-top">
+    <div>
+      <span class="section-num">ARCHIVE</span>
+      <h1>{{ .Title }}</h1>
+    </div>
+  </div>
+  <ol class="almanac-list">
+    {{ range .Pages }}
+      <li class="almanac-row">
+        <a href="{{ .RelPermalink }}" class="almanac-link">
+          <time class="almanac-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006 · 01 · 02" }}</time>
+          <span class="almanac-title">{{ .Title }}</span>
+          <span class="almanac-mins">{{ .ReadingTime }} min</span>
+        </a>
+      </li>
+    {{ end }}
+  </ol>
+</section>
+{{ end }}
