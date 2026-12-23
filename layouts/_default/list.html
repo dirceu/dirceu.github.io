@@ -1,0 +1,24 @@
+{{ define "main" }}
+<section class="papers-section">
+  <div class="sheet-top">
+    <a href="/" class="sheet-back">← Back to Workbench</a>
+  </div>
+  <div class="papers-head">
+    <div>
+      <span class="hardware-tag">ARCHIVE</span>
+      <h1>{{ .Title }}</h1>
+    </div>
+  </div>
+  <ol class="papers-list">
+    {{ range .Pages }}
+      <li class="paper-row">
+        <a href="{{ .RelPermalink }}" class="paper-link">
+          <time class="paper-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+          <span class="paper-title">{{ .Title }}</span>
+          <span class="paper-time">{{ .ReadingTime }} min</span>
+        </a>
+      </li>
+    {{ end }}
+  </ol>
+</section>
+{{ end }}

@@ -1,0 +1,179 @@
+{{ define "main" }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+
+<!-- Hero Workbench Stage -->
+<section class="desk-hero" aria-label="Hermes Workbench Introduction">
+  <div class="desk-hero-copy">
+    <div class="eyebrow-row">
+      <span class="hardware-tag">WORKBENCH · REV 2026.03</span>
+      <span class="hardware-tag hardware-tag-sage">FELIX FELICIS</span>
+    </div>
+    <h1 class="desk-headline">
+      Looking for the thing that makes the next hundred things easier.
+    </h1>
+    <p class="desk-lead">
+      I’m Dirceu Pereira Tiegs — engineering manager working on AI agents (Sidekick at Shopify), living in Toronto with Morgana and our twelve-year-old French bulldog Luke. Drawn to invisible craft, keyboard shortcuts, cozy JRPGs, and Hermes — a trickster who’s been behaving himself for quite long enough.
+    </p>
+    <div class="desk-cta-row">
+      <button type="button" class="hw-btn hw-btn-primary" id="hero-cast-btn">✦ Cast the Rule of 3</button>
+      <button type="button" class="hw-btn" id="hero-palette-btn">⌘K Search {{ len $posts }} papers</button>
+      <button type="button" class="hw-btn" id="hero-romero-btn">✓ Proof I’m Right</button>
+    </div>
+  </div>
+
+  <figure class="desk-diorama-bezel desk-trinket">
+    <div class="bezel-top">
+      <span class="bezel-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span class="bezel-label">IDEAL_DESK.OBJ — TORONTO WINDOW</span>
+      <span class="bezel-status">CLEAR SURFACE</span>
+    </div>
+    <img
+      src="/images/hermes/desk-diorama.jpg"
+      alt="Isometric sunlit walnut minimalist desk beside a rainy window with a silver laptop, black G-Shock watch, basic Kindle, matcha cup, brass winged-sandal caduceus paperweight, and Luke the French bulldog sleeping on a cushion underneath"
+      class="diorama-img"
+    />
+    <figcaption class="bezel-foot">
+      <span>Almost nothing on it: light laptop · basic Kindle · G-Shock · brass Hermes · matcha · Luke (charging)</span>
+    </figcaption>
+  </figure>
+</section>
+
+<!-- The Rule of 3: Chaos Magick & Synchronicity Machine -->
+<section class="rule-three-section desk-trinket" id="rule-of-three" aria-labelledby="three-heading">
+  <div class="bench-section-head">
+    <div>
+      <span class="hardware-tag">RULE OF III · HELD LIGHTLY</span>
+      <h2 id="three-heading">Hermes’ Synchronicity Drawer</h2>
+    </div>
+    <button type="button" class="hw-btn hw-btn-brass" id="btn-cast-three">↻ Cast 3 New Cards</button>
+  </div>
+
+  <div class="three-slots">
+    <article class="slot-card">
+      <div class="slot-head">
+        <span class="slot-num">I · ATMOSPHERE</span>
+        <span class="slot-glyph" aria-hidden="true">⚡</span>
+      </div>
+      <h3 id="slot-energy-title">Felix Felicis</h3>
+      <p id="slot-energy-body">An abundance of opportunities to contribute, with very few obligations to do so. Energy to spare and zero second-guessing.</p>
+    </article>
+
+    <article class="slot-card">
+      <div class="slot-head">
+        <span class="slot-num">II · PRACTICAL SHORTCUT</span>
+        <span class="slot-glyph" aria-hidden="true">🗝️</span>
+      </div>
+      <h3 id="slot-shortcut-title">Magick Eyes → Fresh Socks</h3>
+      <p id="slot-shortcut-body">Tried looking at the world through “magick eyes.” First revelation: you can just buy fresh socks. Second: bigger machines cut flaky tests by 25–30%.</p>
+    </article>
+
+    <article class="slot-card slot-card-accent">
+      <div class="slot-head">
+        <span class="slot-num">III · COINCIDENCE READING</span>
+        <span class="slot-glyph" aria-hidden="true">📄</span>
+      </div>
+      <h3 id="slot-post-title">Reading for mood vs reading to learn</h3>
+      <p id="slot-post-meta" class="slot-meta">2018-08-23 · Drawn from the archive</p>
+      <a href="/posts/2018-08-23-reading-for-mood-vs-reading-to-learn/" id="slot-post-link" class="slot-link">Open paper →</a>
+    </article>
+  </div>
+</section>
+
+<!-- Tactile Desk Trinkets Shelf (swept away when DESK: CLEAR is toggled) -->
+<section class="trinkets-section desk-trinket" aria-label="Objects on the edge of the desk">
+  <div class="trinkets-grid">
+    <!-- Skyrim Counter -->
+    <div class="trinket-card">
+      <div class="trinket-top">
+        <span class="hardware-tag">COMPLICATED RELATIONSHIP</span>
+        <span class="trinket-num" id="skyrim-count">4×</span>
+      </div>
+      <h3>Skyrim Copies Owned</h3>
+      <p class="trinket-mono">PS3 ✓ · Steam ✓ · PS4 ✓ · Switch ✓</p>
+      <p class="trinket-note" id="skyrim-note">Wrote an essay breaking up with it in 2017. Still in my top 3 games in 2025.</p>
+      <div class="trinket-actions">
+        <button type="button" class="mini-hw-btn" id="btn-buy-skyrim">+ Buy Again?</button>
+        <a href="/posts/2017-12-19-breaking-up-with-skyrim/" class="mini-link">Essay →</a>
+      </div>
+    </div>
+
+    <!-- Tifa Immutable Constant -->
+    <div class="trinket-card">
+      <div class="trinket-top">
+        <span class="hardware-tag">OBJECT.FREEZE()</span>
+        <span class="trinket-num">🔒</span>
+      </div>
+      <h3>Non-Negotiable Axiom</h3>
+      <pre class="mini-code"><code>const BEST = "Tifa";
+// if you disagree you are wrong</code></pre>
+      <p class="trinket-note">One-sentence review of <em>Final Fantasy VII Rebirth</em>. Also endorsed: FF Pixel Remaster 4× EXP.</p>
+    </div>
+
+    <!-- Luke Telemetry -->
+    <div class="trinket-card">
+      <div class="trinket-top">
+        <span class="hardware-tag">UNDER THE DESK</span>
+        <span class="trinket-num">🐾</span>
+      </div>
+      <h3>Luke (French Bulldog)</h3>
+      <p class="trinket-mono">AGE: 12 · SWEETNESS: MAX · OTHER DOGS: ✗</p>
+      <p class="trinket-note">“I love that we have a chance to be such a big part of his life.”</p>
+    </div>
+
+    <!-- John Romero Framed Proof -->
+    <div class="trinket-card trinket-card-click" id="trinket-romero">
+      <div class="trinket-top">
+        <span class="hardware-tag">PRIMARY SOURCE</span>
+        <span class="trinket-num">✓</span>
+      </div>
+      <h3>Verified by John Romero</h3>
+      <p class="trinket-mono">@romero → "@dirceu : you're right"</p>
+      <p class="trinket-note">The only credential you really need. Click to inspect the original tweet.</p>
+      <div class="trinket-actions">
+        <button type="button" class="mini-hw-btn" id="btn-trinket-romero">Inspect Exhibit ↗</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Clean Paper Archive (Always Visible, Even in Clear Desk Mode) -->
+<section class="papers-section" id="papers" aria-labelledby="papers-heading">
+  <div class="papers-head">
+    <div>
+      <span class="hardware-tag">ARCHIVE · 2007–2025</span>
+      <h2 id="papers-heading">Papers on the Desk ({{ len $posts }})</h2>
+    </div>
+    <div class="papers-controls">
+      <label class="sr-only" for="papers-filter">Filter papers</label>
+      <input type="search" id="papers-filter" class="papers-search" placeholder="Filter titles (or press / anywhere)..." autocomplete="off" />
+    </div>
+  </div>
+
+  <div class="papers-tabs" role="group" aria-label="Filter by era">
+    <button type="button" class="paper-tab is-active" data-era="all">All</button>
+    <button type="button" class="paper-tab" data-era="recent">2024–2025</button>
+    <button type="button" class="paper-tab" data-era="2018">2018</button>
+    <button type="button" class="paper-tab" data-era="2017">2017</button>
+    <button type="button" class="paper-tab" data-era="classic">2007–2015</button>
+  </div>
+
+  <ol class="papers-list" id="papers-list">
+    {{ range $posts }}
+      {{ $y := .Date.Format "2006" }}
+      {{ $era := "classic" }}
+      {{ if or (eq $y "2024") (eq $y "2025") (eq $y "2026") }}{{ $era = "recent" }}
+      {{ else if eq $y "2018" }}{{ $era = "2018" }}
+      {{ else if eq $y "2017" }}{{ $era = "2017" }}
+      {{ end }}
+      <li class="paper-row" data-era="{{ $era }}" data-title="{{ lower .Title }}">
+        <a href="{{ .RelPermalink }}" class="paper-link">
+          <time class="paper-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+          <span class="paper-title">{{ .Title }}</span>
+          <span class="paper-time">{{ .ReadingTime }} min</span>
+        </a>
+      </li>
+    {{ end }}
+  </ol>
+  <p class="papers-empty" id="papers-empty" hidden>No matching papers on the desk. Try ⌘K or clear the filter.</p>
+</section>
+{{ end }}

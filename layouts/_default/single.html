@@ -1,0 +1,48 @@
+{{ define "main" }}
+<article class="sheet-article">
+  <div class="sheet-top">
+    <a href="/" class="sheet-back">← Back to Workbench</a>
+    {{ if eq .Section "posts" }}
+      <span class="hardware-tag">PAPER · {{ .ReadingTime }} MIN READ</span>
+    {{ end }}
+  </div>
+
+  <header class="sheet-header">
+    <h1>{{ .Title }}</h1>
+    <div class="sheet-meta">
+      {{ if not .Date.IsZero }}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time>
+      {{ end }}
+      {{ if eq .Section "posts" }}
+        <span>·</span>
+        <span>Press <kbd>/</kbd> to search archive</span>
+      {{ end }}
+    </div>
+  </header>
+
+  <div class="sheet-prose">
+    {{ .Content }}
+  </div>
+
+  {{ if eq .Section "posts" }}
+  <nav class="sheet-pager" aria-label="Adjacent papers">
+    <div>
+      {{ with .PrevInSection }}
+        <a href="{{ .RelPermalink }}" class="sheet-pager-link" id="nav-prev-post">
+          <span class="sheet-pager-dir">← EARLIER</span>
+          <span class="sheet-pager-title">{{ .Title }}</span>
+        </a>
+      {{ end }}
+    </div>
+    <div class="sheet-pager-next">
+      {{ with .NextInSection }}
+        <a href="{{ .RelPermalink }}" class="sheet-pager-link" id="nav-next-post">
+          <span class="sheet-pager-dir">NEWER →</span>
+          <span class="sheet-pager-title">{{ .Title }}</span>
+        </a>
+      {{ end }}
+    </div>
+  </nav>
+  {{ end }}
+</article>
+{{ end }}
