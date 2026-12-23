@@ -1,14 +1,17 @@
 {{- $posts := where site.RegularPages "Section" "posts" -}}
 [
 {{- range $i, $p := $posts -}}
+  {{- $t := $p.Title -}}
+  {{- if not $t -}}{{- $t = ($p.Plain | htmlUnescape | truncate 68) -}}{{- end -}}
+  {{- if not $t -}}{{- $t = $p.File.ContentBaseName -}}{{- end -}}
   {{- if $i }},{{ end }}
   {
-    "title": {{ $p.Title | jsonify }},
+    "title": {{ $t | jsonify }},
     "url": {{ $p.RelPermalink | jsonify }},
     "date": {{ $p.Date.Format "2006-01-02" | jsonify }},
     "year": {{ $p.Date.Format "2006" | jsonify }},
-    "readingTime": {{ $p.ReadingTime }},
-    "summary": {{ $p.Plain | truncate 160 | jsonify }}
+    "readingTime": {{ if gt $p.ReadingTime 0 }}{{ $p.ReadingTime }}{{ else }}1{{ end }},
+    "summary": {{ $p.Plain | htmlUnescape | truncate 160 | jsonify }}
   }
 {{- end }}
 ]

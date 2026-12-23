@@ -61,227 +61,245 @@
     
 
 
-<section class="overworld-hero" aria-label="Overworld introduction">
-  <div class="hero-stage">
-    <div class="overworld-frame">
-      <img
-        src="/images/jrpg/overworld-banner.jpg"
-        alt="16-bit pixel art overworld connecting a red Toronto streetcar stop, a cozy Japanese retro bookstore, winged sandals, and Luke the French bulldog on a sunlit stone path"
-        class="overworld-art"
-      />
-      <div class="overworld-caption-bar">
-        <span class="caption-loc">📍 TORONTO ⇄ TOKYO ⇄ FLORIPA</span>
-        <span class="caption-note">OVERWORLD MAP · MUSIC OPENS UP WHEN YOU LEAVE TOWN</span>
-      </div>
-    </div>
 
-    <div class="rpg-command-grid">
-      
-      <aside class="dq-box command-box" aria-label="Command menu">
-        <div class="dq-box-head">
-          <span class="pixel-tag">COMMAND</span>
-          <span class="key-hint">↑↓ + ↵</span>
-        </div>
-        <ul class="command-list" id="command-list" role="menu">
-          <li role="none">
-            <a href="#chronicle" class="cmd-item is-selected" role="menuitem" data-cmd="read">
-              <span class="cmd-cursor" aria-hidden="true">▶</span>
-              <span>READ CHRONICLE</span>
-              <span class="cmd-meta">83</span>
-            </a>
-          </li>
-          <li role="none">
-            <a href="/about/" class="cmd-item" role="menuitem" data-cmd="who">
-              <span class="cmd-cursor" aria-hidden="true">▶</span>
-              <span>WHO? (INSPECT)</span>
-              <span class="cmd-meta">RIGHT</span>
-            </a>
-          </li>
-          <li role="none">
-            <a href="/now/" class="cmd-item" role="menuitem" data-cmd="now">
-              <span class="cmd-cursor" aria-hidden="true">▶</span>
-              <span>DOING NOW</span>
-              <span class="cmd-meta">2026</span>
-            </a>
-          </li>
-          <li role="none">
-            <button type="button" class="cmd-item" role="menuitem" id="cmd-random-quest" data-cmd="random">
-              <span class="cmd-cursor" aria-hidden="true">▶</span>
-              <span>RANDOM QUEST</span>
-              <span class="cmd-meta">🎲</span>
-            </button>
-          </li>
-          <li role="none">
-            <button type="button" class="cmd-item" role="menuitem" id="cmd-farmer-oracle" data-cmd="tao">
-              <span class="cmd-cursor" aria-hidden="true">▶</span>
-              <span>ASK THE FARMER</span>
-              <span class="cmd-meta">TAO</span>
-            </button>
-          </li>
-        </ul>
-      </aside>
 
-      
-      <div class="dq-box party-dialogue-box">
-        <div class="party-row">
-          <img
-            src="/images/jrpg/luke-badge.jpg"
-            alt="16-bit pixel art portrait of Luke the 12-year-old French bulldog"
-            class="luke-portrait"
-            width="76"
-            height="76"
-          />
-          <div class="party-stats">
-            <div class="party-member">
-              <span class="member-name">DIRCEU</span>
-              <span class="member-class">EM · AI AGENTS @ SHOPIFY</span>
-            </div>
-            <div class="stat-bars">
-              <div class="stat-chip">
-                <span class="stat-label">STATUS</span>
-                <span class="stat-val stat-gold">FELIX FELICIS</span>
-              </div>
-              <div class="stat-chip">
-                <span class="stat-label">LUKE (12YO)</span>
-                <span class="stat-val stat-green">SWEETNESS MAX</span>
-              </div>
-              <div class="stat-chip">
-                <span class="stat-label">OTHER DOGS</span>
-                <span class="stat-val stat-red">-999</span>
-              </div>
-            </div>
-          </div>
-        </div>
 
-        <div class="dialogue-copy" id="dialogue-box">
-          <h1 class="hero-headline">Still seeing what a computer can do on its own while I’m off reading something funny.</h1>
-          <p id="dialogue-text">
-            Started in 2008 with a Ruby cronjob so my favourite webcomics would have working RSS feeds.
-            Eighteen years later I’m building AI agents in Toronto with Morgana and Luke — aiming for
-            <em>an abundance of opportunities to contribute, with very few obligations to do so.</em>
-          </p>
-        </div>
-
-        <div class="dialogue-actions">
-          <button type="button" class="dq-action-btn" id="btn-romero-seal">🏆 JOHN ROMERO VERDICT</button>
-          <button type="button" class="dq-action-btn dq-action-secondary" id="btn-oracle-roll">📜 “WE’LL SEE.” ORACLE</button>
-        </div>
-      </div>
+<section class="overworld-banner-wrap" aria-label="Dirceu's Overworld">
+  <div class="overworld-frame">
+    <img
+      src="/images/jrpg/overworld-banner.jpg"
+      alt="16-bit pixel art overworld connecting a red Toronto streetcar stop, a cozy Japanese retro bookstore, winged sandals, and Luke the French bulldog"
+      class="overworld-art"
+    />
+    <div class="overworld-caption-bar">
+      <span class="caption-loc">@dirceu · DIRCEU PEREIRA TIEGS</span>
+      <span class="caption-note" id="banner-quote">“Everything is impermanent. Everyone will die. Nothing matters. Have fun!” — Advice to myself</span>
     </div>
   </div>
 </section>
 
 
-<section class="shortcut-bar-section" aria-label="Pixel Remaster Shortcuts">
-  <div class="shortcut-bar">
-    <div class="shortcut-intro">
-      <span class="pixel-tag pixel-tag-navy">SHORTCUTS</span>
-      <span class="shortcut-sub">“I love easy. I love the right kinds of shortcuts.”</span>
+<div class="overworld-layout">
+  
+  <aside class="overworld-sidebar" aria-label="Navigation and status">
+    <div class="dq-box command-box">
+      <div class="dq-box-head">
+        <span class="pixel-tag">COMMAND</span>
+        <span class="key-hint">↑↓ + ↵</span>
+      </div>
+      <ul class="command-list" id="command-list" role="menu">
+        <li role="none">
+          <a href="#latest-posts" class="cmd-item is-selected" role="menuitem">
+            <span class="cmd-cursor" aria-hidden="true">▶</span>
+            <span>LATEST POSTS</span>
+            <span class="cmd-meta">83</span>
+          </a>
+        </li>
+        <li role="none">
+          <a href="/about/" class="cmd-item" role="menuitem">
+            <span class="cmd-cursor" aria-hidden="true">▶</span>
+            <span>WHO?</span>
+            <span class="cmd-meta">RIGHT</span>
+          </a>
+        </li>
+        <li role="none">
+          <a href="/now/" class="cmd-item" role="menuitem">
+            <span class="cmd-cursor" aria-hidden="true">▶</span>
+            <span>NOW</span>
+            <span class="cmd-meta">2026</span>
+          </a>
+        </li>
+        <li role="none">
+          <button type="button" class="cmd-item" role="menuitem" id="cmd-random-quest">
+            <span class="cmd-cursor" aria-hidden="true">▶</span>
+            <span>RANDOM POST</span>
+            <span class="cmd-meta">🎲</span>
+          </button>
+        </li>
+        <li role="none">
+          <button type="button" class="cmd-item" role="menuitem" id="cmd-farmer-oracle">
+            <span class="cmd-cursor" aria-hidden="true">▶</span>
+            <span>RANDOM QUOTE</span>
+            <span class="cmd-meta">📜</span>
+          </button>
+        </li>
+      </ul>
     </div>
-    <div class="shortcut-toggles">
-      <button type="button" class="boost-btn" id="toggle-4x-exp" aria-pressed="false">
-        <span class="boost-icon" aria-hidden="true">⚡</span>
-        <span>4× EXP</span>
-      </button>
-      <button type="button" class="boost-btn" id="toggle-no-encounters" aria-pressed="false">
-        <span class="boost-icon" aria-hidden="true">🛡️</span>
-        <span>NO RANDOM ENCOUNTERS</span>
-      </button>
-      <button type="button" class="boost-btn" id="toggle-magick-eyes" aria-pressed="false">
-        <span class="boost-icon" aria-hidden="true">✨</span>
-        <span>MAGICK EYES</span>
-      </button>
+
+    
+    <div class="dq-box now-status-box">
+      <div class="party-row">
+        <img
+          src="/images/jrpg/luke-badge.jpg"
+          alt="16-bit pixel art portrait of Luke the French bulldog"
+          class="luke-portrait"
+          width="58"
+          height="58"
+        />
+        <div>
+          <span class="pixel-tag">NOW STATUS</span>
+          <div class="member-sub">From <a href="/now/">/now/</a></div>
+        </div>
+      </div>
+      
+        <div class="now-live-content">
+          <ul>
+<li>🇨🇦 Living in Toronto, Canada</li>
+<li>💼 Working on Sidekick at Shopify (yes, I&rsquo;m back!)</li>
+<li>🦞 Spending too much time with coding agents and with <a href="https://github.com/nousresearch/hermes-agent">Hermes</a></li>
+</ul>
+<p>Last updated on Mar 22nd, 2026. Inspired by <a href="https://nownownow.com">nownownow</a>.</p>
+
+        </div>
+      
+      <div class="sidebar-actions">
+        <button type="button" class="dq-action-btn" id="btn-romero-seal">🏆 PROOF I’M RIGHT</button>
+      </div>
     </div>
-  </div>
+
+    
+    <div class="shortcut-panel">
+      <div class="shortcut-panel-head">
+        <span class="pixel-tag pixel-tag-navy">TIME SAVERS</span>
+        <span class="shortcut-ref">FF Pixel Remaster mode</span>
+      </div>
+      <div class="shortcut-stack">
+        <button type="button" class="boost-btn" id="toggle-4x-exp" aria-pressed="false">⚡ 4× Reader EXP</button>
+        <button type="button" class="boost-btn" id="toggle-no-encounters" aria-pressed="false">🛡️ No Random Encounters</button>
+        <button type="button" class="boost-btn" id="toggle-magick-eyes" aria-pressed="false">✨ Marginalia Notes</button>
+      </div>
+    </div>
+  </aside>
 
   
-  <div class="magick-eyes-strip" id="magick-eyes-strip" hidden>
-    <div class="magick-note">
-      <span class="pixel-tag pixel-tag-gold">MAGICK EYES #1</span>
-      <p>First practical insight unlocked through magick eyes: <strong>you can just buy fresh socks.</strong></p>
+  <div class="overworld-feed" id="latest-posts">
+    <div class="feed-header">
+      <div>
+        <span class="pixel-tag pixel-tag-navy">RECENT DISPATCHES</span>
+        <h1>Latest from dirceu.info</h1>
+      </div>
+      <a href="#chronicle" class="all-posts-jump">All 83 posts ↓</a>
     </div>
-    <div class="magick-note">
-      <span class="pixel-tag pixel-tag-gold">IMMUTABLE TRUTH #2</span>
-      <p><strong>Tifa is the best</strong>, and if you disagree you are wrong. (Also: owned Skyrim on PS3, Steam, PS4 &amp; Switch.)</p>
+
+    
+    <div class="magick-eyes-strip" id="magick-eyes-strip" hidden>
+      <div class="magick-note">
+        <span class="pixel-tag pixel-tag-gold">FROM 2024 RECOMMENDATIONS</span>
+        <p>“<strong>Tifa is the best</strong>, and if you disagree you are wrong.” — <a href="/posts/2024-12-30-2024-recommendations/">2024 recommendations</a></p>
+      </div>
+      <div class="magick-note">
+        <span class="pixel-tag pixel-tag-gold">FROM BLOCKING WEBSITES</span>
+        <p>Every blocked distracting site redirects to a single word: <strong>“now.”</strong> — <a href="/posts/2018-08-27-blocking-websites/">Blocking websites</a></p>
+      </div>
+      <div class="magick-note">
+        <span class="pixel-tag pixel-tag-gold">FROM BREAKING UP WITH SKYRIM</span>
+        <p>Bought Skyrim on PS3, Steam, PS4, and Switch before deleting it to make room for new things. — <a href="/posts/2017-12-19-breaking-up-with-skyrim/">Breaking up with Skyrim</a></p>
+      </div>
     </div>
-    <div class="magick-note">
-      <span class="pixel-tag pixel-tag-gold">SECRET ARCHIVE #3</span>
-      <p>Officially edited-out taste: <strong>vampire stuff</strong>. Officially endorsed reading shortcut: skipping the opening chapters of <em>Sapiens</em> and never looking back.</p>
+
+    
+    <div class="real-posts-stack">
+      
+        
+        
+        <article class="post-card post-card-lead">
+          <div class="post-card-meta">
+            <time datetime="2025-05-02">May 2, 2025</time>
+            <span>·</span>
+            <span>9 min read</span>
+            <span class="latest-badge">LATEST</span>
+          </div>
+          <h2 class="post-card-title">
+            <a href="/posts/2025-05-02-learning-with-llms/">Learning with AI</a>
+          </h2>
+          <p class="post-card-excerpt">
+About a month ago I quit my job as an engineering manager at Shopify because I wanted to take some time to go deeper on LLMs. “Going deeper on LLMs” is hand-wavy on purpose: I wanted to explore a bunch of different …</p>
+          <a href="/posts/2025-05-02-learning-with-llms/" class="post-read-more">▶ Read full post</a>
+        </article>
+      
+        
+        
+        <article class="post-card">
+          <div class="post-card-meta">
+            <time datetime="2025-04-24">Apr 24, 2025</time>
+            <span>·</span>
+            <span>7 min read</span>
+            
+          </div>
+          <h2 class="post-card-title">
+            <a href="/posts/2025-04-24-my-ai-setup/">My AI setup</a>
+          </h2>
+          <p class="post-card-excerpt"> TL;DR: to get 90% of the value here, use ChatGPT Plus + SuperWhisper (and if you code, Cursor Pro)
+Friends keep asking “Which AI tools do you actually pay for? What should I use?”—so here’s a frozen‑in‑time look at my …</p>
+          <a href="/posts/2025-04-24-my-ai-setup/" class="post-read-more">▶ Read full post</a>
+        </article>
+      
+        
+        
+        <article class="post-card">
+          <div class="post-card-meta">
+            <time datetime="2024-12-30">Dec 30, 2024</time>
+            <span>·</span>
+            <span>4 min read</span>
+            
+          </div>
+          <h2 class="post-card-title">
+            <a href="/posts/2024-12-30-2024-recommendations/">2024 recommendations</a>
+          </h2>
+          <p class="post-card-excerpt">It’s been a while since I last published something online, so I figured I’d get back to it with a short post. Here’s the top articles, books, and games I experienced in 2024.
+2024 was a year of contrasts for me. I dove …</p>
+          <a href="/posts/2024-12-30-2024-recommendations/" class="post-read-more">▶ Read full post</a>
+        </article>
+      
+        
+        
+        <article class="post-card">
+          <div class="post-card-meta">
+            <time datetime="2018-11-05">Nov 5, 2018</time>
+            <span>·</span>
+            <span>2 min read</span>
+            
+          </div>
+          <h2 class="post-card-title">
+            <a href="/posts/2018-11-05-make-harmful-habits-harder-to-do/">Make harmful habits harder to do</a>
+          </h2>
+          <p class="post-card-excerpt">I tend to eat when I’m anxious, sad, or overwhelmed. My brain wants those substance hits (usually sugar-related) and, if it’s easy, I’ll eat all day long.
+If it’s easy; that’s the key.
+One of the best ways to break or …</p>
+          <a href="/posts/2018-11-05-make-harmful-habits-harder-to-do/" class="post-read-more">▶ Read full post</a>
+        </article>
+      
     </div>
   </div>
-</section>
+</div>
 
 
 <section class="mood-section quirky-widget" aria-labelledby="mood-heading">
   <div class="section-header">
     <div>
       <span class="pixel-tag pixel-tag-navy">SPELLBOOK</span>
-      <h2 id="mood-heading">Cast a Mood, Pick a Post</h2>
+      <h2 id="mood-heading">Reading for Mood vs. Reading to Learn</h2>
     </div>
-    <p class="section-desc">For years I’ve used rereading to steer my mood. Pick the feeling you’re after:</p>
+    <p class="section-desc">Real re-read picks from <a href="/posts/2018-08-23-reading-for-mood-vs-reading-to-learn/">my 2018 post</a>:</p>
   </div>
 
   <div class="spell-tabs" role="tablist" aria-label="Mood spells">
-    <button type="button" class="spell-tab is-active" role="tab" aria-selected="true" data-spell="write">✍️ Want to write</button>
-    <button type="button" class="spell-tab" role="tab" aria-selected="false" data-spell="build">💻 Want to build</button>
-    <button type="button" class="spell-tab" role="tab" aria-selected="false" data-spell="light">🪶 Buy fewer things</button>
-    <button type="button" class="spell-tab" role="tab" aria-selected="false" data-spell="calm">🌊 Settle down</button>
-    <button type="button" class="spell-tab" role="tab" aria-selected="false" data-spell="silly">🎮 Silly &amp; cozy</button>
+    <button type="button" class="spell-tab is-active" role="tab" aria-selected="true" data-spell="write">✍️ Feel like writing</button>
+    <button type="button" class="spell-tab" role="tab" aria-selected="false" data-spell="hack">💻 Feel like hacking</button>
+    <button type="button" class="spell-tab" role="tab" aria-selected="false" data-spell="desires">🪶 Reduce desires</button>
+    <button type="button" class="spell-tab" role="tab" aria-selected="false" data-spell="calm">🌊 Calm &amp; relaxed</button>
+    <button type="button" class="spell-tab" role="tab" aria-selected="false" data-spell="silly">🎮 Chill &amp; silly</button>
   </div>
 
   <div class="spell-result" id="spell-result" role="tabpanel">
-    
     <div class="spell-book-meta">
-      <span class="spell-tome">📖 Reread Catalyst: <strong>Stephen King’s <em>On Writing</em></strong></span>
-      <p class="spell-blurb">A few pages and suddenly your fingers itch to open a blank page, pace around the house, and find out what you actually think.</p>
+      <span class="spell-tome">📖 Re-read pick: <strong><em>On Writing</em> (Stephen King), <em>2k to 10k</em> (Rachel Aaron)</strong></span>
+      <p class="spell-blurb">“Usually, I don’t need much: just 5–15 minutes reading or skimming a book with highlighted content is enough to change my mood and disposition.”</p>
     </div>
     <div class="spell-posts">
+      <a href="/posts/2018-08-23-reading-for-mood-vs-reading-to-learn/" class="spell-post-link">▶ Reading for mood vs reading to learn</a>
       <a href="/posts/2017-12-22-improving-my-journaling-habit/" class="spell-post-link">▶ Improving my journaling habit</a>
-      <a href="/posts/2017-12-18-i-love-long-bus-rides/" class="spell-post-link">▶ I love long bus rides</a>
     </div>
-  </div>
-</section>
-
-
-<section class="featured-quests quirky-widget" aria-labelledby="featured-heading">
-  <div class="section-header">
-    <div>
-      <span class="pixel-tag pixel-tag-navy">KEY QUESTS</span>
-      <h2 id="featured-heading">Start Here (Save Points)</h2>
-    </div>
-    <p class="section-desc">Six posts that explain the whole map pretty well.</p>
-  </div>
-  <div class="quest-cards">
-    <a class="quest-card" href="/posts/2025-05-02-learning-with-llms/">
-      <span class="quest-year">2025</span>
-      <h3>Learning with AI</h3>
-      <p>Explaining a subject back to the machine until you hear the hole in your own explanation.</p>
-    </a>
-    <a class="quest-card" href="/posts/2024-12-30-2024-recommendations/">
-      <span class="quest-year">2024</span>
-      <h3>2024 recommendations</h3>
-      <p>Personal agency, wholesome Japanese fiction, and the definitive Tifa thesis.</p>
-    </a>
-    <a class="quest-card" href="/posts/2018-08-23-reading-for-mood-vs-reading-to-learn/">
-      <span class="quest-year">2018</span>
-      <h3>Reading for mood vs. reading to learn</h3>
-      <p>Paying attention to what a book leaves behind instead of treating reading like homework.</p>
-    </a>
-    <a class="quest-card" href="/posts/2018-03-25-silly-things/">
-      <span class="quest-year">2018</span>
-      <h3>Silly things</h3>
-      <p>Why trading escalating misery for Animal Crossing, Dr. Slump, and goofy joy works.</p>
-    </a>
-    <a class="quest-card" href="/posts/2017-12-19-breaking-up-with-skyrim/">
-      <span class="quest-year">2017</span>
-      <h3>Breaking up with Skyrim</h3>
-      <p>Bought it on four platforms. Still in my top 3. It’s complicated.</p>
-    </a>
-    <a class="quest-card" href="/posts/2008-10-16-creating-rss-feeds-with-rssifier/">
-      <span class="quest-year">2008</span>
-      <h3>Creating RSS feeds with rssifier</h3>
-      <p>The origin story: fixing missing webcomic images with Ruby and a cronjob.</p>
-    </a>
   </div>
 </section>
 
@@ -289,12 +307,12 @@
 <section class="chronicle-section" id="chronicle" aria-labelledby="chronicle-heading">
   <div class="chronicle-header">
     <div>
-      <span class="pixel-tag pixel-tag-navy">ADVENTURER’S LOG</span>
-      <h2 id="chronicle-heading">All Dispatches (83)</h2>
+      <span class="pixel-tag pixel-tag-navy">FULL ARCHIVE</span>
+      <h2 id="chronicle-heading">All Posts (83)</h2>
     </div>
     <div class="chronicle-controls">
       <label class="sr-only" for="quest-search">Filter posts by title</label>
-      <input type="search" id="quest-search" class="quest-search" placeholder="Search 83 quests..." autocomplete="off" />
+      <input type="search" id="quest-search" class="quest-search" placeholder="Filter 83 posts..." autocomplete="off" />
     </div>
   </div>
 
@@ -312,6 +330,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="recent" data-title="learning with ai">
         <a href="/posts/2025-05-02-learning-with-llms/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -321,6 +342,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -338,6 +362,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="recent" data-title="2024 recommendations">
         <a href="/posts/2024-12-30-2024-recommendations/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -347,6 +374,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -364,6 +394,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="2018" data-title="the floor is lava!">
         <a href="/posts/2018-10-28-the-floor-is-lava/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -373,6 +406,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -390,6 +426,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="2018" data-title="unblock yourself">
         <a href="/posts/2018-10-24-unblock-yourself/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -399,6 +438,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -416,6 +458,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="2018" data-title="am i having fun?">
         <a href="/posts/2018-10-20-am-i-having-fun/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -425,6 +470,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -442,6 +490,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="2018" data-title="what if i’m wrong?">
         <a href="/posts/2018-10-16-what-if-im-wrong/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -451,6 +502,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -468,6 +522,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="2018" data-title="blocking websites">
         <a href="/posts/2018-08-27-blocking-websites/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -477,6 +534,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -494,6 +554,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="2018" data-title="auth0 architecture">
         <a href="/posts/2018-08-25-auth0-architecture/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -503,6 +566,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -520,6 +586,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="2018" data-title="mobile minimalism">
         <a href="/posts/2018-08-24-mobile-minimalism/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -529,6 +598,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -546,6 +618,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="2018" data-title="reading devices">
         <a href="/posts/2018-08-22-reading-devices/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -555,6 +630,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -572,6 +650,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="2018" data-title="silly things">
         <a href="/posts/2018-03-25-silly-things/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -581,6 +662,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -598,6 +682,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="2017" data-title="summer == sleep deprivation">
         <a href="/posts/2017-12-29-summer-sleep-deprivation/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -607,6 +694,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -624,6 +714,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="2017" data-title="breaking up with skyrim">
         <a href="/posts/2017-12-19-breaking-up-with-skyrim/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -633,6 +726,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -650,6 +746,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="2017" data-title="resting is part of the job">
         <a href="/posts/2017-12-17-resting-is-part-of-the-job/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -659,6 +758,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -676,6 +778,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="2017" data-title="5-bullet friday - dec 15th, 2017">
         <a href="/posts/2017-12-15-5-bullet-friday-dec-15th-2017/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -685,6 +790,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -702,11 +810,14 @@
       
       
       
-      <li class="chronicle-item" data-era="2017" data-title="">
+      
+      
+      
+      <li class="chronicle-item" data-era="2017" data-title=" every day is a blank slate for what i need to do. if something i was …">
         <a href="/posts/2017-11-29-blank-slate/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
           <time class="chronicle-date" datetime="2017-11-29">2017-11-29</time>
-          <span class="chronicle-title"></span>
+          <span class="chronicle-title"> Every day is a blank slate for what I need to do. If something I was …</span>
           <span class="chronicle-turns">1 min</span>
         </a>
       </li>
@@ -715,15 +826,21 @@
       
       
       
-      <li class="chronicle-item" data-era="2017" data-title="">
+      
+      
+      
+      <li class="chronicle-item" data-era="2017" data-title=" “the higher you want to climb, the lighter you have to travel.” …">
         <a href="/posts/2017-11-26-travel-light/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
           <time class="chronicle-date" datetime="2017-11-26">2017-11-26</time>
-          <span class="chronicle-title"></span>
+          <span class="chronicle-title"> “The higher you want to climb, the lighter you have to travel.” …</span>
           <span class="chronicle-turns">1 min</span>
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -741,11 +858,14 @@
       
       
       
-      <li class="chronicle-item" data-era="2017" data-title="">
+      
+      
+      
+      <li class="chronicle-item" data-era="2017" data-title=" “if you’re living in a world of supposed-to’s, then you’re living in …">
         <a href="/posts/2017-11-24-319-2/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
           <time class="chronicle-date" datetime="2017-11-24">2017-11-24</time>
-          <span class="chronicle-title"></span>
+          <span class="chronicle-title"> “If you’re living in a world of supposed-to’s, then you’re living in …</span>
           <span class="chronicle-turns">1 min</span>
         </a>
       </li>
@@ -754,15 +874,21 @@
       
       
       
-      <li class="chronicle-item" data-era="2017" data-title="">
+      
+      
+      
+      <li class="chronicle-item" data-era="2017" data-title=" “good-tier people go after answers, great-tier people go after …">
         <a href="/posts/2017-11-24-answers-questions/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
           <time class="chronicle-date" datetime="2017-11-24">2017-11-24</time>
-          <span class="chronicle-title"></span>
+          <span class="chronicle-title"> “Good-tier people go after answers, great-tier people go after …</span>
           <span class="chronicle-turns">1 min</span>
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -780,11 +906,14 @@
       
       
       
-      <li class="chronicle-item" data-era="2017" data-title="">
+      
+      
+      
+      <li class="chronicle-item" data-era="2017" data-title=" “if i had an hour to save the world, i would spend 59 minutes defining …">
         <a href="/posts/2017-11-21-defining-the-problem/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
           <time class="chronicle-date" datetime="2017-11-21">2017-11-21</time>
-          <span class="chronicle-title"></span>
+          <span class="chronicle-title"> “If I had an hour to save the world, I would spend 59 minutes defining …</span>
           <span class="chronicle-turns">1 min</span>
         </a>
       </li>
@@ -793,12 +922,17 @@
       
       
       
-      <li class="chronicle-item" data-era="2017" data-title="">
+      
+      
+      
+      <li class="chronicle-item" data-era="2017" data-title="
+">
         <a href="/posts/2017-11-19-special/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
           <time class="chronicle-date" datetime="2017-11-19">2017-11-19</time>
-          <span class="chronicle-title"></span>
-          <span class="chronicle-turns">0 min</span>
+          <span class="chronicle-title">
+</span>
+          <span class="chronicle-turns">1 min</span>
         </a>
       </li>
     
@@ -806,11 +940,14 @@
       
       
       
-      <li class="chronicle-item" data-era="2017" data-title="">
+      
+      
+      
+      <li class="chronicle-item" data-era="2017" data-title=" “john maynard keynes predicted that in the future we’d only work 15 …">
         <a href="/posts/2017-11-18-298-2/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
           <time class="chronicle-date" datetime="2017-11-18">2017-11-18</time>
-          <span class="chronicle-title"></span>
+          <span class="chronicle-title"> “John Maynard Keynes predicted that in the future we’d only work 15 …</span>
           <span class="chronicle-turns">1 min</span>
         </a>
       </li>
@@ -819,12 +956,17 @@
       
       
       
-      <li class="chronicle-item" data-era="2017" data-title="">
+      
+      
+      
+      <li class="chronicle-item" data-era="2017" data-title="
+">
         <a href="/posts/2017-11-18-wanting-more/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
           <time class="chronicle-date" datetime="2017-11-18">2017-11-18</time>
-          <span class="chronicle-title"></span>
-          <span class="chronicle-turns">0 min</span>
+          <span class="chronicle-title">
+</span>
+          <span class="chronicle-turns">1 min</span>
         </a>
       </li>
     
@@ -832,11 +974,14 @@
       
       
       
-      <li class="chronicle-item" data-era="2017" data-title="">
+      
+      
+      
+      <li class="chronicle-item" data-era="2017" data-title=" “‘oh, i don’t know if i’m doing it right. these other guys seem to …">
         <a href="/posts/2017-11-16-you-just-have-to-keep-moving-forward/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
           <time class="chronicle-date" datetime="2017-11-16">2017-11-16</time>
-          <span class="chronicle-title"></span>
+          <span class="chronicle-title"> “‘Oh, I don’t know if I’m doing it right. These other guys seem to …</span>
           <span class="chronicle-turns">1 min</span>
         </a>
       </li>
@@ -845,15 +990,21 @@
       
       
       
-      <li class="chronicle-item" data-era="2017" data-title="">
+      
+      
+      
+      <li class="chronicle-item" data-era="2017" data-title=" “your life is a firefly that blinks once in a night. you’re here for …">
         <a href="/posts/2017-11-15-firefly/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
           <time class="chronicle-date" datetime="2017-11-15">2017-11-15</time>
-          <span class="chronicle-title"></span>
+          <span class="chronicle-title"> “Your life is a firefly that blinks once in a night. You’re here for …</span>
           <span class="chronicle-turns">1 min</span>
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -871,11 +1022,14 @@
       
       
       
-      <li class="chronicle-item" data-era="2017" data-title="">
+      
+      
+      
+      <li class="chronicle-item" data-era="2017" data-title=" “you want your sense of self muted so you can be in the present at all …">
         <a href="/posts/2017-11-12-sense-of-self/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
           <time class="chronicle-date" datetime="2017-11-12">2017-11-12</time>
-          <span class="chronicle-title"></span>
+          <span class="chronicle-title"> “You want your sense of self muted so you can be in the present at all …</span>
           <span class="chronicle-turns">1 min</span>
         </a>
       </li>
@@ -884,15 +1038,21 @@
       
       
       
-      <li class="chronicle-item" data-era="2017" data-title="">
+      
+      
+      
+      <li class="chronicle-item" data-era="2017" data-title=" “when you limit consumption, you start to hear the sound of your own …">
         <a href="/posts/2017-11-11-consumption-output/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
           <time class="chronicle-date" datetime="2017-11-11">2017-11-11</time>
-          <span class="chronicle-title"></span>
+          <span class="chronicle-title"> “When you limit consumption, you start to hear the sound of your own …</span>
           <span class="chronicle-turns">1 min</span>
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -910,6 +1070,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="2017" data-title="i have a tattoo now!">
         <a href="/posts/2017-11-09-i-have-a-tattoo-now/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -919,6 +1082,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -936,6 +1102,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="2017" data-title="podcasts i follow">
         <a href="/posts/2017-11-08-podcasts/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -945,6 +1114,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -962,11 +1134,18 @@
       
       
       
-      <li class="chronicle-item" data-era="2017" data-title="">
+      
+      
+      
+      <li class="chronicle-item" data-era="2017" data-title=" “idleness causes fatigue.”
+@damianocean
+">
         <a href="/posts/2017-11-05-248-2/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
           <time class="chronicle-date" datetime="2017-11-05">2017-11-05</time>
-          <span class="chronicle-title"></span>
+          <span class="chronicle-title"> “Idleness causes fatigue.”
+@DamianOcean
+</span>
           <span class="chronicle-turns">1 min</span>
         </a>
       </li>
@@ -975,12 +1154,15 @@
       
       
       
-      <li class="chronicle-item" data-era="2017" data-title="">
+      
+      
+      
+      <li class="chronicle-item" data-era="2017" data-title=" ">
         <a href="/posts/2017-11-03-taxonomy-of-bugs/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
           <time class="chronicle-date" datetime="2017-11-03">2017-11-03</time>
-          <span class="chronicle-title"></span>
-          <span class="chronicle-turns">0 min</span>
+          <span class="chronicle-title"> </span>
+          <span class="chronicle-turns">1 min</span>
         </a>
       </li>
     
@@ -988,11 +1170,14 @@
       
       
       
-      <li class="chronicle-item" data-era="2017" data-title="">
+      
+      
+      
+      <li class="chronicle-item" data-era="2017" data-title=" “there is only one success: to be able to spend your life in your own …">
         <a href="/posts/2017-04-15-success/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
           <time class="chronicle-date" datetime="2017-04-15">2017-04-15</time>
-          <span class="chronicle-title"></span>
+          <span class="chronicle-title"> “There is only one success: to be able to spend your life in your own …</span>
           <span class="chronicle-turns">1 min</span>
         </a>
       </li>
@@ -1001,11 +1186,14 @@
       
       
       
-      <li class="chronicle-item" data-era="2017" data-title="">
+      
+      
+      
+      <li class="chronicle-item" data-era="2017" data-title=" “the more aware i can be of fear-based feelings when they arise and the …">
         <a href="/posts/2017-04-13-fear-based-feelings/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
           <time class="chronicle-date" datetime="2017-04-13">2017-04-13</time>
-          <span class="chronicle-title"></span>
+          <span class="chronicle-title"> “The more aware I can be of fear-based feelings when they arise and the …</span>
           <span class="chronicle-turns">1 min</span>
         </a>
       </li>
@@ -1014,11 +1202,14 @@
       
       
       
-      <li class="chronicle-item" data-era="2017" data-title="">
+      
+      
+      
+      <li class="chronicle-item" data-era="2017" data-title=" “desire is in fact a form of suffering, it makes you feel disturbed …">
         <a href="/posts/2017-03-26-desire/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
           <time class="chronicle-date" datetime="2017-03-26">2017-03-26</time>
-          <span class="chronicle-title"></span>
+          <span class="chronicle-title"> “Desire is in fact a form of suffering, it makes you feel disturbed …</span>
           <span class="chronicle-turns">1 min</span>
         </a>
       </li>
@@ -1027,11 +1218,14 @@
       
       
       
-      <li class="chronicle-item" data-era="2017" data-title="">
+      
+      
+      
+      <li class="chronicle-item" data-era="2017" data-title=" “when everything’s an experiment, you shed the fear that comes with …">
         <a href="/posts/2017-03-22-experiments/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
           <time class="chronicle-date" datetime="2017-03-22">2017-03-22</time>
-          <span class="chronicle-title"></span>
+          <span class="chronicle-title"> “When everything’s an experiment, you shed the fear that comes with …</span>
           <span class="chronicle-turns">1 min</span>
         </a>
       </li>
@@ -1040,15 +1234,21 @@
       
       
       
-      <li class="chronicle-item" data-era="2017" data-title="">
+      
+      
+      
+      <li class="chronicle-item" data-era="2017" data-title=" “the bad news is you’re falling through the air, nothing to hang on to, …">
         <a href="/posts/2017-03-19-groundlessness/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
           <time class="chronicle-date" datetime="2017-03-19">2017-03-19</time>
-          <span class="chronicle-title"></span>
+          <span class="chronicle-title"> “The bad news is you’re falling through the air, nothing to hang on to, …</span>
           <span class="chronicle-turns">1 min</span>
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -1064,6 +1264,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="classic" data-title="perspective">
         <a href="/posts/2015-07-10-perspective/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -1073,6 +1276,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -1088,6 +1294,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="classic" data-title="installing raindrop on mac os x">
         <a href="/posts/2009-11-03-installing-raindrop-on-mac-os-x/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -1097,6 +1306,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -1112,6 +1324,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="classic" data-title="dealing with distractions">
         <a href="/posts/2009-10-09-dealing-with-distractions/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -1121,6 +1336,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -1136,6 +1354,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="classic" data-title="i&#39;m a mac (again)">
         <a href="/posts/2009-04-13-im-a-mac-again/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -1145,6 +1366,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -1160,6 +1384,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="classic" data-title="why you should switch to git">
         <a href="/posts/2008-11-26-why-you-should-switch-to-git/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -1169,6 +1396,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -1184,6 +1414,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="classic" data-title="quick tip - testing django send_mail">
         <a href="/posts/2008-10-07-quick-tip-testing-django-send_mail/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -1193,6 +1426,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -1208,6 +1444,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="classic" data-title="usando o git-svn">
         <a href="/posts/2008-08-30-usando-o-git-svn/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -1217,6 +1456,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -1232,6 +1474,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="classic" data-title="gsoc report - week 12">
         <a href="/posts/2008-08-15-gsoc-report-week-12/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -1241,6 +1486,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -1256,6 +1504,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="classic" data-title="gsoc report - week 10">
         <a href="/posts/2008-08-02-gsoc-report-week-10/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -1265,6 +1516,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -1280,6 +1534,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="classic" data-title="gsoc report - week 8">
         <a href="/posts/2008-07-18-gsoc-report-week-8/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -1289,6 +1546,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -1304,6 +1564,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="classic" data-title="gsoc report - week 4">
         <a href="/posts/2008-06-22-gsoc-report-week-4/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -1313,6 +1576,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -1328,6 +1594,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="classic" data-title="gsoc application accepted!">
         <a href="/posts/2008-05-11-gsoc-application-accepted/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -1337,6 +1606,9 @@
         </a>
       </li>
     
+      
+      
+      
       
       
       
@@ -1352,6 +1624,9 @@
       
       
       
+      
+      
+      
       <li class="chronicle-item" data-era="classic" data-title="pyconbrasil 3 - introdu&amp;ccedil;&amp;atilde;o ao grok">
         <a href="/posts/2007-08-31-pyconbrasil-3-introducao-ao-grok/" class="chronicle-link">
           <span class="chronicle-arrow" aria-hidden="true">▶</span>
@@ -1362,7 +1637,7 @@
       </li>
     
   </ol>
-  <p class="empty-search-msg" id="empty-search-msg" hidden>No quests match that spell. Try clearing the search box — or ask the farmer (“We’ll see.”).</p>
+  <p class="empty-search-msg" id="empty-search-msg" hidden>No posts match that filter. Try clearing the search box.</p>
 </section>
 
   </main>

@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  // --- Web Audio 8-bit Chiptune SFX (respectfully muted by default) ---
+  // --- Web Audio 8-bit Chiptune SFX (muted by default) ---
   let sfxEnabled = false;
   let audioCtx = null;
 
@@ -41,19 +41,7 @@
     expToast.textContent = msg;
     expToast.hidden = false;
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => {
-      expToast.hidden = true;
-    }, 2600);
-  }
-
-  function renderLevel(announce = false) {
-    const prevLv = Math.floor((readerExp - 1) / 30) + 1;
-    const lv = Math.min(99, Math.floor(readerExp / 30) + 1);
-    if (levelBadge) levelBadge.textContent = `LV.${lv}`;
-    if (announce && lv > prevLv) {
-      playLevelUp();
-      showToast(`★ LEVEL UP! You reached Reader LV.${lv} (Felix Felicis +1)`);
-    }
+    toastTimer = setTimeout(() => { expToast.hidden = true; }, 2600);
   }
 
   function gainExp(amount, reason) {
@@ -70,7 +58,7 @@
     }
   }
 
-  renderLevel(false);
+  if (levelBadge) levelBadge.textContent = `LV.${Math.min(99, Math.floor(readerExp / 30) + 1)}`;
 
   // --- SFX Toggle ---
   const btnSfx = document.getElementById('btn-sfx');
@@ -88,20 +76,8 @@
   const nowOverlay = document.getElementById('now-overlay');
   const btnNowOpen = document.getElementById('btn-now-pause');
   const btnNowClose = document.getElementById('btn-now-close');
-
-  function openNow() {
-    if (!nowOverlay) return;
-    nowOverlay.hidden = false;
-    playBeep(440, 0.1, 'sine', 0.05);
-  }
-
-  function closeNow() {
-    if (!nowOverlay) return;
-    nowOverlay.hidden = true;
-  }
-
-  if (btnNowOpen) btnNowOpen.addEventListener('click', openNow);
-  if (btnNowClose) btnNowClose.addEventListener('click', closeNow);
+  if (btnNowOpen && nowOverlay) btnNowOpen.addEventListener('click', () => { nowOverlay.hidden = false; playBeep(440, 0.1, 'sine', 0.05); });
+  if (btnNowClose && nowOverlay) btnNowClose.addEventListener('click', () => { nowOverlay.hidden = true; });
 
   // --- John Romero Key Item Modal ---
   const romeroModal = document.getElementById('romero-modal');
@@ -111,12 +87,10 @@
     playLevelUp();
     gainExp(15, 'Verified by John Romero');
   }
-
   ['btn-romero-seal', 'footer-romero-trigger'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.addEventListener('click', openRomero);
   });
-
   document.querySelectorAll('[data-close-modal]').forEach((el) => {
     el.addEventListener('click', () => {
       const target = document.getElementById(el.dataset.closeModal);
@@ -127,41 +101,35 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      closeNow();
+      if (nowOverlay) nowOverlay.hidden = true;
       if (romeroModal) romeroModal.hidden = true;
     }
   });
 
-  // --- "We'll see." Farmer & Tao Oracle ---
-  const oracles = [
-    '“His horse ran away. The neighbours said: what terrible luck! The farmer said: We’ll see.”',
-    '“An abundance of opportunities to contribute, with very few obligations to do so.” — Felix Felicis',
-    '“I love easy. I love the right kinds of shortcuts.” — Also applies to 4× EXP in Final Fantasy.',
-    '“Unclench your face while thinking. Curiosity, relaxation, and enjoyment.”',
-    '“First thing I realized looking through magick eyes: I could just buy fresh socks.”',
-    '“Ideal conditions for writing: a 16-hour bus ride, poor internet, and nobody expecting anything of you.”',
-    '“You are allowed to skip the opening chapters of Sapiens and still love the book.”',
-    '“Tifa is the best, and if you disagree you are wrong.”',
-    '“Getting on a Toronto streetcar with Morgana just to see where you end up: undefeated.”',
-    '“Luke has grown sweeter and more affectionate with age. He still hates other dogs.”'
+  // --- Verbatim Quotes from Dirceu's Actual Blog Posts ---
+  const blogQuotes = [
+    '“Everything is impermanent. Everyone will die. Nothing matters. Have fun!” — Advice to myself (2017)',
+    '“You can’t make yourself happy; you can only let yourself be happy.” — Advice to myself (2017)',
+    '“If ‘learning’ feels effortless, you’re probably not really learning.” — Learning with AI (2025)',
+    '“Tifa is the best, and if you disagree you are wrong.” — 2024 recommendations (2024)',
+    '“The higher you want to climb, the lighter you have to travel.” — Travel light (2017)',
+    '“The bad news is you’re falling through the air... The good news is there’s no ground.” — Groundlessness (2017)',
+    '“I started joking around, smiling more, humming to weird songs, and found ways to make almost any day a good day.” — Silly things (2018)',
+    '“Ask yourself: ‘Have I simplified enough?’” — Advice to myself (2017)'
   ];
-  let oracleIdx = -1;
-  const dialogueText = document.getElementById('dialogue-text');
-
-  function rollOracle() {
-    if (!dialogueText) return;
-    oracleIdx = (oracleIdx + 1) % oracles.length;
-    dialogueText.textContent = oracles[oracleIdx];
-    playBeep(740, 0.06);
-    gainExp(10, 'Consulted the farmer');
+  let quoteIdx = 0;
+  const bannerQuote = document.getElementById('banner-quote');
+  const btnOracle = document.getElementById('cmd-farmer-oracle');
+  if (btnOracle) {
+    btnOracle.addEventListener('click', () => {
+      quoteIdx = (quoteIdx + 1) % blogQuotes.length;
+      if (bannerQuote) bannerQuote.textContent = blogQuotes[quoteIdx];
+      playBeep(740, 0.06);
+      gainExp(10, 'Pulled a quote from the archive');
+    });
   }
 
-  ['btn-oracle-roll', 'cmd-farmer-oracle'].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.addEventListener('click', rollOracle);
-  });
-
-  // --- Random Quest Picker (via Hugo /index.json) ---
+  // --- Random Post Picker (via Hugo /index.json) ---
   const btnRandom = document.getElementById('cmd-random-quest');
   if (btnRandom) {
     btnRandom.addEventListener('click', async () => {
@@ -170,11 +138,10 @@
         const res = await fetch('/index.json');
         const posts = await res.json();
         if (Array.isArray(posts) && posts.length) {
-          const pick = posts[Math.floor(Math.random() * posts.length)];
-          window.location.href = pick.url;
+          window.location.href = posts[Math.floor(Math.random() * posts.length)].url;
         }
       } catch (_) {
-        window.location.href = '/posts/2018-03-25-silly-things/';
+        window.location.href = '/posts/2025-05-02-learning-with-llms/';
       }
     });
   }
@@ -187,43 +154,24 @@
       selected = (idx + cmdItems.length) % cmdItems.length;
       cmdItems.forEach((item, i) => item.classList.toggle('is-selected', i === selected));
     };
-
-    cmdItems.forEach((item, i) => {
-      item.addEventListener('mouseenter', () => {
-        setSelected(i);
-        playBeep(560, 0.03);
-      });
-    });
-
+    cmdItems.forEach((item, i) => item.addEventListener('mouseenter', () => { setSelected(i); playBeep(560, 0.03); }));
     document.addEventListener('keydown', (e) => {
       const tag = document.activeElement && document.activeElement.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-      if (e.key === 'ArrowDown' || e.key === 'j') {
-        e.preventDefault();
-        setSelected(selected + 1);
-        playBeep(560, 0.03);
-      } else if (e.key === 'ArrowUp' || e.key === 'k') {
-        e.preventDefault();
-        setSelected(selected - 1);
-        playBeep(620, 0.03);
-      } else if (e.key === 'Enter' && document.activeElement === document.body) {
-        cmdItems[selected].click();
-      }
+      if (e.key === 'ArrowDown' || e.key === 'j') { e.preventDefault(); setSelected(selected + 1); playBeep(560, 0.03); }
+      else if (e.key === 'ArrowUp' || e.key === 'k') { e.preventDefault(); setSelected(selected - 1); playBeep(620, 0.03); }
+      else if (e.key === 'Enter' && document.activeElement === document.body) { cmdItems[selected].click(); }
     });
   }
 
-  // --- Pixel Remaster Shortcuts ---
+  // --- Pixel Remaster Time Savers ---
   const btn4x = document.getElementById('toggle-4x-exp');
   if (btn4x) {
     btn4x.addEventListener('click', () => {
       expMultiplier = expMultiplier === 1 ? 4 : 1;
       btn4x.setAttribute('aria-pressed', String(expMultiplier === 4));
-      if (expMultiplier === 4) {
-        gainExp(10, '4× EXP Boost active!');
-      } else {
-        playBeep(380, 0.05);
-        showToast('EXP multiplier returned to 1×.');
-      }
+      if (expMultiplier === 4) gainExp(10, '4× EXP Boost active!');
+      else { playBeep(380, 0.05); showToast('EXP multiplier returned to 1×.'); }
     });
   }
 
@@ -233,7 +181,7 @@
       const active = document.body.classList.toggle('zen-mode');
       btnNoEnc.setAttribute('aria-pressed', String(active));
       playBeep(active ? 500 : 680, 0.06);
-      showToast(active ? '🛡️ Random encounters OFF — minimalist desk mode.' : '🛡️ Overworld restored!');
+      showToast(active ? '🛡️ Random encounters OFF — pure reading view.' : '🛡️ Overworld restored!');
     });
   }
 
@@ -244,48 +192,48 @@
       const open = magickStrip.hidden;
       magickStrip.hidden = !open;
       btnMagick.setAttribute('aria-pressed', String(open));
-      if (open) gainExp(12, 'Magick Eyes activated');
+      if (open) gainExp(12, 'Marginalia revealed');
       else playBeep(420, 0.05);
     });
   }
 
-  // --- Mood Spellbook ---
+  // --- Mood Spellbook (Directly from 2018-08-23-reading-for-mood-vs-reading-to-learn.md) ---
   const spells = {
     write: {
-      tome: 'Stephen King’s <em>On Writing</em>',
-      blurb: 'A few pages and suddenly your fingers itch to open a blank page, pace around the house, and find out what you actually think.',
+      tome: '<em>On Writing</em> (Stephen King), <em>2k to 10k</em> (Rachel Aaron)',
+      blurb: '“Usually, I don’t need much: just 5–15 minutes reading or skimming a book with highlighted content is enough to change my mood and disposition.”',
       posts: [
-        { title: 'Improving my journaling habit', url: '/posts/2017-12-22-improving-my-journaling-habit/' },
-        { title: 'I love long bus rides', url: '/posts/2017-12-18-i-love-long-bus-rides/' }
+        { title: 'Reading for mood vs reading to learn', url: '/posts/2018-08-23-reading-for-mood-vs-reading-to-learn/' },
+        { title: 'Improving my journaling habit', url: '/posts/2017-12-22-improving-my-journaling-habit/' }
       ]
     },
-    build: {
-      tome: 'David Kushner’s <em>Masters of Doom</em>',
-      blurb: 'Makes you want to open a terminal, write a scrappy script, and see what a computer can pull off on its own.',
+    hack: {
+      tome: '<em>Masters of Doom</em> (David Kushner)',
+      blurb: 'To feel like hacking: grab a concrete problem, build a prototype, and see what you learn by doing.',
       posts: [
-        { title: 'Learning with AI', url: '/posts/2025-05-02-learning-with-llms/' },
-        { title: 'Creating RSS feeds with rssifier', url: '/posts/2008-10-16-creating-rss-feeds-with-rssifier/' }
+        { title: 'My AI setup', url: '/posts/2025-04-24-my-ai-setup/' },
+        { title: 'Learning with AI', url: '/posts/2025-05-02-learning-with-llms/' }
       ]
     },
-    light: {
-      tome: 'Fumio Sasaki’s <em>Goodbye, Things</em>',
-      blurb: 'Makes you want to clear off the desk until only the light laptop, basic Kindle, G-Shock, and fresh socks remain.',
+    desires: {
+      tome: '<em>Life Nomadic</em> (Tynan), <em>Goodbye, Things</em> (Fumio Sasaki)',
+      blurb: '“To reduce my desires ($$$, career)” — a quick reset whenever stuff or complexity starts creeping back in.',
       posts: [
         { title: 'Minimalism and to-do lists', url: '/posts/2018-08-25-minimalism-and-to-do-lists/' },
         { title: 'Mobile minimalism', url: '/posts/2018-08-24-mobile-minimalism/' }
       ]
     },
     calm: {
-      tome: 'Bruce Lee’s <em>Striking Thoughts</em> &amp; the <em>Tao Te Ching</em>',
-      blurb: 'Helps everything settle down. Relax your forehead. The farmer says: We’ll see.',
+      tome: '<em>Striking Thoughts</em> (Bruce Lee), <em>Fuck It!</em> (John C. Parkin)',
+      blurb: '“To get calm and relaxed” — stepping back, letting go of tension, and remembering that resting is part of the job.',
       posts: [
-        { title: 'I have a tattoo now!', url: '/posts/2017-11-09-i-have-a-tattoo-now/' },
-        { title: 'Resting is part of the job', url: '/posts/2017-12-17-resting-is-part-of-the-job/' }
+        { title: 'Resting is part of the job', url: '/posts/2017-12-17-resting-is-part-of-the-job/' },
+        { title: 'I have a tattoo now!', url: '/posts/2017-11-09-i-have-a-tattoo-now/' }
       ]
     },
     silly: {
-      tome: '<em>Dragon Quest</em>, <em>Dr. Slump</em> &amp; <em>Calvin and Hobbes</em>',
-      blurb: 'Round, lanky, squat characters, absurd jokes, zero escalating misery, and permission to have a ridiculously good day.',
+      tome: '<em>Animal Crossing</em>, <em>Stardew Valley</em>, <em>Dr. Slump</em> &amp; <em>Calvin and Hobbes</em>',
+      blurb: '“I decided to try the opposite and only consume chill, silly content... and it works!”',
       posts: [
         { title: 'Silly things', url: '/posts/2018-03-25-silly-things/' },
         { title: 'Am I having fun?', url: '/posts/2018-10-20-am-i-having-fun/' }
@@ -297,8 +245,7 @@
   const spellResult = document.getElementById('spell-result');
   spellTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
-      const key = tab.dataset.spell;
-      const data = spells[key];
+      const data = spells[tab.dataset.spell];
       if (!data || !spellResult) return;
       spellTabs.forEach((t) => {
         const active = t === tab;
@@ -307,7 +254,7 @@
       });
       spellResult.innerHTML = `
         <div class="spell-book-meta">
-          <span class="spell-tome">📖 Reread Catalyst: <strong>${data.tome}</strong></span>
+          <span class="spell-tome">📖 Re-read pick: <strong>${data.tome}</strong></span>
           <p class="spell-blurb">${data.blurb}</p>
         </div>
         <div class="spell-posts">
@@ -319,7 +266,7 @@
     });
   });
 
-  // --- Chronicle Search & Era Filtering ---
+  // --- Archive Search & Era Filtering ---
   const searchInput = document.getElementById('quest-search');
   const eraBtns = document.querySelectorAll('.era-btn');
   const items = Array.from(document.querySelectorAll('#chronicle-list .chronicle-item'));
@@ -330,15 +277,12 @@
     const q = (searchInput ? searchInput.value : '').trim().toLowerCase();
     let visible = 0;
     items.forEach((item) => {
-      const matchEra = activeEra === 'all' || item.dataset.era === activeEra;
-      const matchQuery = !q || (item.dataset.title || '').includes(q);
-      const show = matchEra && matchQuery;
+      const show = (activeEra === 'all' || item.dataset.era === activeEra) && (!q || (item.dataset.title || '').includes(q));
       item.hidden = !show;
       if (show) visible++;
     });
     if (emptyMsg) emptyMsg.hidden = visible > 0;
   }
-
   if (searchInput) searchInput.addEventListener('input', filterChronicle);
   eraBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
