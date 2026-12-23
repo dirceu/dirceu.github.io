@@ -1,0 +1,37 @@
+{{ define "main" }}
+  {{- $pages := .Pages }}
+  {{- if .IsHome }}{{ $pages = where site.RegularPages "Section" "posts" }}{{ end }}
+  {{- /* Keep the historic /page/N/ and /posts/page/N/ URLs working. */}}
+  {{- $pager := .Paginate $pages }}
+  {{- if and .IsHome (eq $pager.PageNumber 1) }}
+    {{ partial "front.html" $pages }}
+  {{- else }}
+    {{- $archive := and (eq .Section "posts") (eq $pager.PageNumber 1) }}
+    {{- $entries := $pager.Pages }}
+    {{- if $archive }}{{ $entries = $pages }}{{ end }}
+    <section class="archive">
+      <div class="archive-top">
+        <h1>{{ if or .IsHome (eq .Section "posts") }}Archive{{ else }}{{ .Title }}{{ end }}</h1>
+        {{- if $archive }}
+          <input type="search" id="search" aria-label="Search posts by title or year" placeholder="Search by title or year…" hidden>
+        {{- else }}<a href="/posts/">All posts →</a>{{ end }}
+      </div>
+      <ul class="entries">
+      {{- range $entries }}
+        <li><a href="{{ .RelPermalink }}">
+          <span>{{ partial "title.html" . }}</span>
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+        </a></li>
+      {{- end }}
+      </ul>
+      {{- if $archive }}
+        <p id="result" role="status"></p>
+      {{- else }}
+        <nav class="pager" aria-label="Pagination">
+          {{- with $pager.Prev }}<a href="{{ .URL }}">← Newer posts</a>{{ end }}
+          {{- with $pager.Next }}<a class="older" href="{{ .URL }}">Older posts →</a>{{ end }}
+        </nav>
+      {{- end }}
+    </section>
+  {{- end }}
+{{ end }}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="{{ site.Language.LanguageCode }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ if .IsHome }}The Dirceu Gazette · {{ site.Params.name }}{{ else }}{{ partial "title.html" . }} · The Dirceu Gazette{{ end }}</title>
+  <meta name="author" content="{{ site.Params.name }}">
+  <meta name="description" content="{{ .Summary | plainify | htmlUnescape | truncate 170 | default site.Params.description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="alternate" type="application/rss+xml" href="/index.xml" title="{{ site.Title }}">
+  <link rel="icon" href="/gazette/icon.svg" type="image/svg+xml">
+  {{- hugo.Generator }}
+  {{- template "_internal/schema.html" . }}
+  {{- template "_internal/opengraph.html" . }}
+  {{- template "_internal/twitter_cards.html" . }}
+  <script>
+    try { document.documentElement.classList.toggle('dark', localStorage.getItem('dark') === 'true'); } catch {}
+  </script>
+  {{ with resources.Get "gazette.css" | minify }}<link rel="stylesheet" href="{{ .RelPermalink }}">{{ end }}
+  {{ with resources.Get "gazette.js" | minify }}<script defer src="{{ .RelPermalink }}"></script>{{ end }}
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  {{ partial "header.html" . }}
+  <main id="main">{{ block "main" . }}{{ end }}</main>
+  <footer class="bottom">
+    <a href="/">© {{ now.Year }} {{ site.Params.name }}</a>
+    <nav aria-label="Elsewhere">
+      <a rel="me" href="https://github.com/{{ site.Params.github }}">GitHub</a>
+      <a rel="me" href="https://twitter.com/{{ site.Params.twitter }}">Twitter</a>
+      <a rel="me" href="https://linkedin.com/in/{{ site.Params.linkedin }}">LinkedIn</a>
+      <a rel="alternate" href="/index.xml">RSS</a>
+    </nav>
+  </footer>
+</body>
+</html>
