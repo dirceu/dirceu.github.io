@@ -1,0 +1,16 @@
+# What the window shows at each year, who sits next to you, and what the sign says.
+# A year that isn't listed here gets the "default" entry, so new posts just work.
+default: { scene: lake, seat: raccoon, note: "A new stop. It wasn't on the map last time." }
+"2007": { scene: hills, seat: capybara, note: "Departure. Most passengers speak Portuguese and have opinions about Python." }
+"2008": { scene: city, seat: capybara, note: "Express service through a Summer of Code. Hold on to something." }
+"2009": { scene: sea, seat: octopus, note: "The bus has installed Erlang. Nobody knows why, but it won't crash." }
+"2014": { scene: beach, seat: octopus, note: "Everybody off for the beach. One post, sand in everything." }
+"2015": { scene: beach, seat: octopus, note: "A quiet stop with a good view." }
+"2017": { scene: rain, seat: cat, note: "The driver has discovered journaling and will now stop every four minutes." }
+"2018": { scene: lava, seat: skeleton, note: "Please keep your feet up. The floor is lava." }
+"2024": { scene: fuji, seat: alien, note: "Short break for novels. Buy something warm from the machine." }
+"2025": { scene: lake, seat: raccoon, note: "The bus has learned to talk. It's very encouraging." }
+gaps:
+  "2014": { scene: tunnel, note: "A long tunnel. No posts, no signal. Somebody unwraps a sandwich." }
+  "2017": { scene: fog, note: "Fog. The driver slows down and turns the radio low." }
+  "2024": { scene: space, seat: alien, note: "The bus leaves the road, then the planet. It's a scenic route." }

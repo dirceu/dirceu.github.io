@@ -1,0 +1,25 @@
+{{ define "main" }}
+<main id="main" class="lamp">
+  {{- if eq .Section "posts" }}
+  {{- $n := 0 }}{{ range $i, $p := (where .Site.RegularPages "Section" "posts").ByDate }}{{ if eq $p $ }}{{ $n = add $i 1 }}{{ end }}{{ end }}
+  <dl class="ticket">
+    <div><dt>Date</dt><dd><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time></dd></div>
+    <div><dt>Stop</dt><dd>{{ $n }}</dd></div>
+    <div><dt>Ride</dt><dd>{{ if lt .WordCount 60 }}Blink and you'll miss it{{ else }}{{ .ReadingTime }} min{{ end }}</dd></div>
+    <div><dt>Seat</dt><dd>Window</dd></div>
+  </dl>
+  {{- end }}
+  <article class="page">
+    <h1>{{ partial "title.html" . | htmlUnescape }}</h1>
+    <div class="prose">{{ .Content }}</div>
+  </article>
+  {{- if eq .Section "posts" }}
+  <nav class="near" aria-label="Nearby stops">
+    {{- with .PrevInSection }}<a href="{{ .RelPermalink }}" rel="prev"><small>Previous stop</small> {{ partial "title.html" . | htmlUnescape }}</a>{{ else }}<span></span>{{ end }}
+    {{- with .NextInSection }}<a href="{{ .RelPermalink }}" rel="next"><small>Next stop</small> {{ partial "title.html" . | htmlUnescape }}</a>{{ end }}
+  </nav>
+  {{- end }}
+  <p class="btns mid"><a class="btn" href="/{{ if eq .Section "posts" }}#y{{ .Date.Year }}{{ end }}">Look out of the window</a></p>
+  {{ partial "links.html" . }}
+</main>
+{{ end }}

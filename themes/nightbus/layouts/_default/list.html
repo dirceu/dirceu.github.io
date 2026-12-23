@@ -1,0 +1,19 @@
+{{ define "main" }}
+<main id="main" class="lamp">
+  <article class="page">
+    <h1>{{ if eq .Section "posts" }}All stops{{ else }}{{ .Title }}{{ end }}</h1>
+    {{- if eq .Section "posts" }}
+    <p>The timetable, newest first. The bus is late, but the timetable is accurate.</p>
+    <div class="line">
+    {{- range .Pages.GroupByDate "2006" }}
+      <h2>{{ .Key }}</h2>
+      <ul>{{ range .Pages }}<li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2" }}</time> <a href="{{ .RelPermalink }}">{{ partial "title.html" . | htmlUnescape }}</a></li>{{ end }}</ul>
+    {{- end }}
+    </div>
+    {{- else if .Pages }}<ul>{{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+    {{- else }}<p>This stop is out of service. A moth has moved in.</p>{{ end }}
+  </article>
+  <p class="btns mid"><a class="btn" href="/">Look out of the window</a></p>
+  {{ partial "links.html" . }}
+</main>
+{{ end }}
