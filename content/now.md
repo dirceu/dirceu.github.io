@@ -1,4 +1,5 @@
 ---
+aliases: ["/2016-06-24-now/"]
 title: "What I’m doing now"
 date: 2016-06-24
 ---

@@ -5,25 +5,27 @@ theme = 'paper'
 ignoreLogs = ['warning-goldmark-raw-html']
 
 [menu]
-
   [[menu.main]]
-    name = "Who?"
-    url = "/about/"
+    name = "Home"
+    url = "/"
     weight = 1
-
+  [[menu.main]]
+    name = "Writing"
+    url = "/posts/"
+    weight = 2
+  [[menu.main]]
+    name = "About"
+    url = "/about/"
+    weight = 3
   [[menu.main]]
     name = "Now"
     url = "/now/"
-    weight = 2
+    weight = 4
 
 [params]
   twitter = 'dirceu'
   github = 'dirceu'
-  # instagram = 'dirceut'
   linkedin = 'dirceu'
-  # mastodon = 'https://mastodon.social/@dirceut'
-  # threads = '@dirceut'
-  # bluesky = 'dirceu.bsky.social'
-  rss = true
-  avatar = 'dirceutiegs@gmail.com'
   name = 'Dirceu Pereira Tiegs'
+  description = 'Dirceu Pereira Tiegs writes about AI, books, video games and life in Toronto.'
+  images = ['/lakeside/day.webp']

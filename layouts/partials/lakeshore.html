@@ -1,0 +1,37 @@
+<div class="hero">
+  <div class="wrap intro">
+    <h1>Hi, I'm Dirceu!{{ partial "icon.html" "sparkles" }}</h1>
+    <p>I build AI agents at Shopify in Toronto. I&nbsp;like long walks, short books, and spending hours levelling&nbsp;up to make a boss fight easy.</p>
+    <div class="actions">
+      <a class="btn" href="/about/">{{ partial "icon.html" "chat" }}About me</a>
+      <button hidden class="btn secondary" id="random">{{ partial "icon.html" "dice" }}Random post</button>
+      {{- $urls := slice }}
+      {{- range . }}{{ $urls = $urls | append .RelPermalink }}{{ end }}
+      <script type="application/json" id="destinations">{{ $urls }}</script>
+    </div>
+  </div>
+  <div class="scene">
+    <button hidden id="book" title="Open the book of moods" aria-label="Open Dirceu’s book of moods" aria-haspopup="dialog">
+      {{ partial "icon.html" "sparkles" }}
+    </button>
+    <button hidden id="luke" title="Pet Luke" aria-label="Pet Luke, the French bulldog">
+      <img src="/lakeside/heart.svg" width="27" height="24" alt="">
+    </button>
+    <span id="woof" role="status"></span>
+  </div>
+</div>
+
+<dialog closedby="any" id="shelf" aria-labelledby="shelf-title">
+  <form method="dialog"><button aria-label="Close">{{ partial "icon.html" "close" }}</button></form>
+  {{ partial "icon.html" "book" }}
+  <h2 id="shelf-title">The book of moods</h2>
+  <p>Sometimes five minutes with an old favourite changes my whole day. What do you feel like doing?</p>
+  <div class="choices">
+    <button data-pick="On Writing" data-author="Stephen King">Write</button>
+    <button data-pick="Masters of Doom" data-author="David Kushner">Code</button>
+    <button data-pick="Striking Thoughts" data-author="Bruce Lee">Relax</button>
+    <button data-pick="Goodbye, Things" data-author="Fumio Sasaki">Buy less</button>
+  </div>
+  <div id="pick" role="status"></div>
+  <a class="more" href="/posts/2018-08-23-reading-for-mood-vs-reading-to-learn/">Why I reread books {{ partial "icon.html" "arrow" }}</a>
+</dialog>

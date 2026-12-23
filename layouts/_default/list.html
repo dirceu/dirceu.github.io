@@ -1,0 +1,46 @@
+{{ define "main" }}
+  {{- $pages := .Pages }}
+  {{- if .IsHome }}{{ $pages = where site.RegularPages "Section" "posts" }}{{ end }}
+  {{- $pager := .Paginate $pages }}
+  {{- $home := and .IsHome (eq $pager.PageNumber 1) }}
+  {{- $archive := and (eq .Section "posts") (eq $pager.PageNumber 1) }}
+  {{- if $home }}{{ partial "lakeshore.html" $pages }}{{ end }}
+
+  <section class="wrap writing" aria-labelledby="list-title">
+    <div class="heading">
+      {{- if $home }}
+        <h2 id="list-title">{{ partial "icon.html" "book" }}Latest posts</h2>
+        <a href="/posts/" class="more">All posts {{ partial "icon.html" "arrow" }}</a>
+      {{- else }}
+        <h1 id="list-title">{{ partial "icon.html" "book" }}{{ if or .IsHome (eq .Section "posts") }}All posts{{ else }}{{ .Title }}{{ end }}</h1>
+        {{- if $archive }}
+          <input hidden type="search" id="search" aria-label="Filter by title or year" placeholder="Search by title or year…">
+        {{- else }}<a href="/posts/" class="more">All posts {{ partial "icon.html" "arrow" }}</a>{{ end }}
+      {{- end }}
+    </div>
+    {{- $entries := $pager.Pages }}
+    {{- if $archive }}{{ $entries = $pages }}{{ end }}
+    <ul class="entries">
+      {{- range $entries }}
+        <li>
+          <a href="{{ .RelPermalink }}">
+            {{ partial "icon.html" (.Params.item | default "scroll") }}
+            <span>{{ partial "title.html" . }}</span>
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+            {{ partial "icon.html" "right" }}
+          </a>
+        </li>
+      {{- end }}
+    </ul>
+    {{- if $home }}
+      <a class="more end" href="/posts/">All {{ len $pages }} posts {{ partial "icon.html" "arrow" }}</a>
+    {{- else if $archive }}
+      <p id="result" role="status"></p>
+    {{- else }}
+      <nav class="pager" aria-label="More posts">
+        {{- with $pager.Prev }}<a href="{{ .URL }}">← Newer posts</a>{{ end }}
+        {{- with $pager.Next }}<a class="older" href="{{ .URL }}">Older posts →</a>{{ end }}
+      </nav>
+    {{- end }}
+  </section>
+{{ end }}

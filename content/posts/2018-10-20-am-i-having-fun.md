@@ -1,4 +1,5 @@
 ---
+item: dice
 title: "Am I having fun?"
 date: 2018-10-20
 ---
