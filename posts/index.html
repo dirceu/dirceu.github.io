@@ -1,620 +1,144 @@
 <!doctype html>
-
-
-
-
-
-
-
-<html
-  class="not-ready lg:text-base"
-  style="--bg:#faf8f1"
-  lang="en-us"
-  dir="ltr"
-><head>
-  <meta charset="utf-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1, shrink-to-fit=no"
-  />
-
-  
-  <title>Posts-@dirceu</title>
-
-  
-  <meta name="theme-color" />
-
-  
-  <meta
-    name="description"
-    content="A personal blog"
-  />
-  <meta name="author" content="Dirceu Pereira Tiegs" /><link rel="preload stylesheet" as="style" href="https://dirceu.info/main.min.css" />
-
-  
-  <link rel="preload" as="image" href="https://dirceu.info/theme.png" />
-
-  <link rel="preload" as="image" href="https://www.gravatar.com/avatar/ea03ba48f7041d9bf675a067806d9d76?s=160&amp;d=identicon" />
-
-  <link rel="preload" as="image" href="https://dirceu.info/twitter.svg" /><link rel="preload" as="image" href="https://dirceu.info/github.svg" /><link rel="preload" as="image" href="https://dirceu.info/linkedin.svg" /><link rel="preload" as="image" href="https://dirceu.info/rss.svg" />
-
-  
-
-  
-  <link
-    rel="icon"
-    href="https://dirceu.info/favicon.ico"
-  />
-  <link
-    rel="apple-touch-icon"
-    href="https://dirceu.info/apple-touch-icon.png"
-  />
-
-  <meta name="generator" content="Hugo 0.158.0">
-  <meta itemprop="name" content="Posts">
-  <meta itemprop="datePublished" content="2025-05-02T00:00:00+00:00">
-  <meta itemprop="dateModified" content="2025-05-02T00:00:00+00:00"><meta property="og:url" content="https://dirceu.info/posts/">
-  <meta property="og:site_name" content="@dirceu">
-  <meta property="og:title" content="Posts">
-  <meta property="og:locale" content="en_us">
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Posts · @dirceu</title>
+  <meta name="description" content="A personal blog, on trial. Can you prove Dirceu wrong?">
+  <meta name="author" content="Dirceu Pereira Tiegs">
+  <meta name="theme-color" content="#e2402c">
+  <meta property="og:title" content="Posts · @dirceu">
   <meta property="og:type" content="website">
-
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Posts">
-<link
-    rel="alternate"
-    type="application/rss&#43;xml"
-    href="https://dirceu.info/posts/index.xml"
-    title="@dirceu"
-  />
-  <link rel="canonical" href="https://dirceu.info/posts/" />
+  <meta property="og:url" content="https://dirceu.info/posts/">
+  <link rel="canonical" href="https://dirceu.info/posts/">
+  <link rel="icon" href="/favicon.ico">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="alternate" type="application/rss+xml" href="/index.xml" title="@dirceu">
+  <link rel="preload" href="/court/dela.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/court/court.css">
 </head>
-<body
-    class="bg-(--bg) text-black antialiased duration-200 ease-out [-webkit-tap-highlight-color:transparent] dark:text-white"
-  ><header
-  class="mx-auto flex h-[4.5rem] max-w-(--w) px-8 whitespace-nowrap lg:justify-center"
->
-  <div class="relative z-50 flex items-center ltr:mr-auto rtl:ml-auto">
-    <a
-      class="-translate-y-[1px] text-2xl font-medium"
-      href="https://dirceu.info/"
-      >@dirceu</a
-    >
-    <div
-      class="btn-dark text-[0px] ltr:ml-4 rtl:mr-4 h-6 w-6 shrink-0 cursor-pointer [background:url(./theme.png)_left_center/_auto_theme('spacing.6')_no-repeat] [transition:_background-position_0.4s_steps(5)] dark:[background-position:right]"
-      role="button"
-      aria-label="Dark"
-    ></div>
-  </div>
-
-  <div
-    class="btn-menu relative z-50 flex h-[4.5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden ltr:-mr-8 rtl:-ml-8"
-    role="button"
-    aria-label="Menu"
-  ></div>
-
-  <script>
-    
-    const htmlClass = document.documentElement.classList;
-    setTimeout(() => {
-      htmlClass.remove('not-ready');
-    }, 10);
-
-    
-    const btnMenu = document.querySelector('.btn-menu');
-    btnMenu.addEventListener('click', () => {
-      htmlClass.toggle('open');
-    });
-
-    
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    const lightBg = '#faf8f1'.replace(/"/g, '');
-    const setDark = (isDark) => {
-      metaTheme.setAttribute('content', isDark ? '#000' : lightBg);
-      htmlClass[isDark ? 'add' : 'remove']('dark');
-      localStorage.setItem('dark', isDark);
-    };
-
-    
-    const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
-    if (htmlClass.contains('dark')) {
-      setDark(true);
-    } else {
-      const darkVal = localStorage.getItem('dark');
-      setDark(darkVal ? darkVal === 'true' : darkScheme.matches);
-    }
-
-    
-    darkScheme.addEventListener('change', (event) => {
-      setDark(event.matches);
-    });
-
-    
-    const btnDark = document.querySelector('.btn-dark');
-    btnDark.addEventListener('click', () => {
-      setDark(localStorage.getItem('dark') !== 'true');
-    });
-  </script>
-
-  <div
-    class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full flex-col justify-center bg-(--bg) pb-16 duration-200 select-none lg:static lg:h-auto lg:flex-row lg:bg-transparent! lg:pb-0 lg:transition-none"
-  ><nav
-      class="lg:ml-12 lg:flex lg:flex-row lg:items-center lg:space-x-10 rtl:space-x-reverse"
-    ><a
-        class="block text-center text-xl leading-[5rem] lg:text-base lg:font-normal"
-        href="/about/"
-        >Who?</a
-      ><a
-        class="block text-center text-xl leading-[5rem] lg:text-base lg:font-normal"
-        href="/now/"
-        >Now</a
-      ></nav><nav
-      class="mt-12 flex justify-center space-x-10 lg:mt-0 lg:items-center ltr:lg:ml-14 rtl:space-x-reverse rtl:lg:mr-14 dark:invert"
-    >
-      <a
-        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-        style="--url: url(./twitter.svg)"
-        href="https://twitter.com/dirceu"
-        target="_blank"
-        rel="me"
-      >twitter</a>
-      <a
-        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-        style="--url: url(./github.svg)"
-        href="https://github.com/dirceu"
-        target="_blank"
-        rel="me"
-      >github</a>
-      <a
-        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-        style="--url: url(./linkedin.svg)"
-        href="https://linkedin.com/in/dirceu"
-        target="_blank"
-        rel="me"
-      >linkedin</a>
-      <a
-        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-        style="--url: url(./rss.svg)"
-        href="https://dirceu.info/index.xml"
-        target="_blank"
-        rel="alternate"
-      >rss</a>
+<body class="inner">
+  <a class="skip" href="#main">Skip to the words</a>
+  <header class="top">
+    <a class="brand" href="/">@dirceu</a>
+    <nav aria-label="Main">
+      <a href="/#evidence">Evidence</a>
+      <a href="/about/">Who?</a>
+      <a href="/now/">Now</a>
     </nav>
-  </div>
-</header>
-<main
-      class="prose prose-neutral dark:prose-invert relative mx-auto min-h-[calc(100vh-9rem)] max-w-(--w) px-8 pt-14 pb-16"
-    >
+  </header>
+  
+<main id="main">
+  <section id="evidence" class="solo">
+    <h1>Evidence locker</h1>
+<ul class="tags">
+  <li class="year"><h3>2025</h3></li>
+  <li><a class="tag" href="/posts/2025-05-02-learning-with-llms/"><small>Exhibit 83</small> <b>Learning with AI</b> <time datetime="2025-05-02">May 2</time></a></li>
+  <li><a class="tag" href="/posts/2025-04-24-my-ai-setup/"><small>Exhibit 82</small> <b>My AI setup</b> <time datetime="2025-04-24">Apr 24</time></a></li>
+  <li class="year"><h3>2024</h3></li>
+  <li><a class="tag" href="/posts/2024-12-30-2024-recommendations/"><small>Exhibit 81</small> <b>2024 recommendations</b> <time datetime="2024-12-30">Dec 30</time></a></li>
+  <li class="year"><h3>2018</h3></li>
+  <li><a class="tag" href="/posts/2018-11-05-make-harmful-habits-harder-to-do/"><small>Exhibit 80</small> <b>Make harmful habits harder to do</b> <time datetime="2018-11-05">Nov 5</time></a></li>
+  <li><a class="tag" href="/posts/2018-10-28-the-floor-is-lava/"><small>Exhibit 79</small> <b>The floor is lava!</b> <time datetime="2018-10-28">Oct 28</time></a></li>
+  <li><a class="tag" href="/posts/2018-10-26-help-me-help-you/"><small>Exhibit 78</small> <b>Help me help you</b> <time datetime="2018-10-26">Oct 26</time></a></li>
+  <li><a class="tag" href="/posts/2018-10-24-unblock-yourself/"><small>Exhibit 77</small> <b>Unblock yourself</b> <time datetime="2018-10-24">Oct 24</time></a></li>
+  <li><a class="tag" href="/posts/2018-10-22-planning-is-more-important-than-having-plans/"><small>Exhibit 76</small> <b>Planning is more important than having plans</b> <time datetime="2018-10-22">Oct 22</time></a></li>
+  <li><a class="tag" href="/posts/2018-10-20-am-i-having-fun/"><small>Exhibit 75</small> <b>Am I having fun?</b> <time datetime="2018-10-20">Oct 20</time></a></li>
+  <li><a class="tag" href="/posts/2018-10-18-missed-a-day-dont-overreact/"><small>Exhibit 74</small> <b>Missed a day? Don’t overreact.</b> <time datetime="2018-10-18">Oct 18</time></a></li>
+  <li><a class="tag" href="/posts/2018-10-16-what-if-im-wrong/"><small>Exhibit 73</small> <b>What if I’m wrong?</b> <time datetime="2018-10-16">Oct 16</time></a></li>
+  <li><a class="tag" href="/posts/2018-10-14-whats-the-next-step/"><small>Exhibit 72</small> <b>What&#39;s the next step?</b> <time datetime="2018-10-14">Oct 14</time></a></li>
+  <li><a class="tag" href="/posts/2018-08-27-minimalism-and-games/"><small>Exhibit 71</small> <b>Minimalism and games</b> <time datetime="2018-08-27">Aug 27</time></a></li>
+  <li><a class="tag" href="/posts/2018-08-27-blocking-websites/"><small>Exhibit 70</small> <b>Blocking websites</b> <time datetime="2018-08-27">Aug 27</time></a></li>
+  <li><a class="tag" href="/posts/2018-08-25-minimalism-and-to-do-lists/"><small>Exhibit 69</small> <b>Minimalism and to-do lists</b> <time datetime="2018-08-25">Aug 25</time></a></li>
+  <li><a class="tag" href="/posts/2018-08-25-auth0-architecture/"><small>Exhibit 68</small> <b>Auth0 architecture</b> <time datetime="2018-08-25">Aug 25</time></a></li>
+  <li><a class="tag" href="/posts/2018-08-24-mobile-minimalism/"><small>Exhibit 67</small> <b>Mobile minimalism</b> <time datetime="2018-08-24">Aug 24</time></a></li>
+  <li><a class="tag" href="/posts/2018-08-23-reading-for-mood-vs-reading-to-learn/"><small>Exhibit 66</small> <b>Reading for mood vs reading to learn</b> <time datetime="2018-08-23">Aug 23</time></a></li>
+  <li><a class="tag" href="/posts/2018-08-22-reading-devices/"><small>Exhibit 65</small> <b>Reading devices</b> <time datetime="2018-08-22">Aug 22</time></a></li>
+  <li><a class="tag" href="/posts/2018-08-21-number-of-finished-books-is-a-vanity-metric/"><small>Exhibit 64</small> <b>Number of finished books is a vanity metric</b> <time datetime="2018-08-21">Aug 21</time></a></li>
+  <li><a class="tag" href="/posts/2018-03-25-silly-things/"><small>Exhibit 63</small> <b>Silly things</b> <time datetime="2018-03-25">Mar 25</time></a></li>
+  <li><a class="tag" href="/posts/2018-03-20-control/"><small>Exhibit 62</small> <b>Control</b> <time datetime="2018-03-20">Mar 20</time></a></li>
+  <li class="year"><h3>2017</h3></li>
+  <li><a class="tag" href="/posts/2017-12-29-summer-sleep-deprivation/"><small>Exhibit 61</small> <b>Summer == sleep deprivation</b> <time datetime="2017-12-29">Dec 29</time></a></li>
+  <li><a class="tag" href="/posts/2017-12-22-improving-my-journaling-habit/"><small>Exhibit 60</small> <b>Improving my journaling habit</b> <time datetime="2017-12-22">Dec 22</time></a></li>
+  <li><a class="tag" href="/posts/2017-12-19-breaking-up-with-skyrim/"><small>Exhibit 59</small> <b>Breaking up with Skyrim</b> <time datetime="2017-12-19">Dec 19</time></a></li>
+  <li><a class="tag" href="/posts/2017-12-18-i-love-long-bus-rides/"><small>Exhibit 58</small> <b>I love long bus rides</b> <time datetime="2017-12-18">Dec 18</time></a></li>
+  <li><a class="tag" href="/posts/2017-12-17-resting-is-part-of-the-job/"><small>Exhibit 57</small> <b>Resting is part of the job</b> <time datetime="2017-12-17">Dec 17</time></a></li>
+  <li><a class="tag" href="/posts/2017-12-16-two-good-things/"><small>Exhibit 56</small> <b>&#34;Two good things&#34;</b> <time datetime="2017-12-16">Dec 16</time></a></li>
+  <li><a class="tag" href="/posts/2017-12-15-5-bullet-friday-dec-15th-2017/"><small>Exhibit 55</small> <b>5-Bullet Friday - Dec 15th, 2017</b> <time datetime="2017-12-15">Dec 15</time></a></li>
+  <li><a class="tag" href="/posts/2017-11-30-adventures-in-burnout-one-physicians-story/"><small>Exhibit 54</small> <b>Adventures in Burnout: One Physician’s Story</b> <time datetime="2017-11-30">Nov 30</time></a></li>
+  <li><a class="tag" href="/posts/2017-11-29-blank-slate/"><small>Exhibit 53</small> <b>Blank slate</b> <time datetime="2017-11-29">Nov 29</time></a></li>
+  <li><a class="tag" href="/posts/2017-11-26-travel-light/"><small>Exhibit 52</small> <b>Travel light</b> <time datetime="2017-11-26">Nov 26</time></a></li>
+  <li><a class="tag" href="/posts/2017-11-25-improving-my-mood/"><small>Exhibit 51</small> <b>Improving my mood</b> <time datetime="2017-11-25">Nov 25</time></a></li>
+  <li><a class="tag" href="/posts/2017-11-24-answers-questions/"><small>Exhibit 50</small> <b>Answers questions</b> <time datetime="2017-11-24">Nov 24</time></a></li>
+  <li><a class="tag" href="/posts/2017-11-24-319-2/"><small>Exhibit 49</small> <b>If you’re living in a world of supposed-to’s, …</b> <time datetime="2017-11-24">Nov 24</time></a></li>
+  <li><a class="tag" href="/posts/2017-11-22-advice-to-myself/"><small>Exhibit 48</small> <b>Advice to myself</b> <time datetime="2017-11-22">Nov 22</time></a></li>
+  <li><a class="tag" href="/posts/2017-11-21-defining-the-problem/"><small>Exhibit 47</small> <b>Defining the problem</b> <time datetime="2017-11-21">Nov 21</time></a></li>
+  <li><a class="tag" href="/posts/2017-11-19-special/"><small>Exhibit 46</small> <b>Special</b> <time datetime="2017-11-19">Nov 19</time></a></li>
+  <li><a class="tag" href="/posts/2017-11-18-wanting-more/"><small>Exhibit 45</small> <b>Wanting more</b> <time datetime="2017-11-18">Nov 18</time></a></li>
+  <li><a class="tag" href="/posts/2017-11-18-298-2/"><small>Exhibit 44</small> <b>John Maynard Keynes predicted that in the future …</b> <time datetime="2017-11-18">Nov 18</time></a></li>
+  <li><a class="tag" href="/posts/2017-11-16-you-just-have-to-keep-moving-forward/"><small>Exhibit 43</small> <b>You just have to keep moving forward</b> <time datetime="2017-11-16">Nov 16</time></a></li>
+  <li><a class="tag" href="/posts/2017-11-15-keeping-momentum/"><small>Exhibit 42</small> <b>Keeping momentum</b> <time datetime="2017-11-15">Nov 15</time></a></li>
+  <li><a class="tag" href="/posts/2017-11-15-firefly/"><small>Exhibit 41</small> <b>Firefly</b> <time datetime="2017-11-15">Nov 15</time></a></li>
+  <li><a class="tag" href="/posts/2017-11-12-sense-of-self/"><small>Exhibit 40</small> <b>Sense of self</b> <time datetime="2017-11-12">Nov 12</time></a></li>
+  <li><a class="tag" href="/posts/2017-11-11-consumption-output/"><small>Exhibit 39</small> <b>Consumption output</b> <time datetime="2017-11-11">Nov 11</time></a></li>
+  <li><a class="tag" href="/posts/2017-11-10-creative-output/"><small>Exhibit 38</small> <b>Creative output</b> <time datetime="2017-11-10">Nov 10</time></a></li>
+  <li><a class="tag" href="/posts/2017-11-09-i-made-something-in-audio-form/"><small>Exhibit 37</small> <b>I made... something... in audio form</b> <time datetime="2017-11-09">Nov 9</time></a></li>
+  <li><a class="tag" href="/posts/2017-11-09-i-have-a-tattoo-now/"><small>Exhibit 36</small> <b>I have a tattoo now!</b> <time datetime="2017-11-09">Nov 9</time></a></li>
+  <li><a class="tag" href="/posts/2017-11-08-podcasts/"><small>Exhibit 35</small> <b>Podcasts I follow</b> <time datetime="2017-11-08">Nov 8</time></a></li>
+  <li><a class="tag" href="/posts/2017-11-07-random-quotes/"><small>Exhibit 34</small> <b>Random quotes</b> <time datetime="2017-11-07">Nov 7</time></a></li>
+  <li><a class="tag" href="/posts/2017-11-05-248-2/"><small>Exhibit 33</small> <b>Idleness causes fatigue.”
+@DamianOcean</b> <time datetime="2017-11-05">Nov 5</time></a></li>
+  <li><a class="tag" href="/posts/2017-11-03-taxonomy-of-bugs/"><small>Exhibit 32</small> <b>Taxonomy of bugs</b> <time datetime="2017-11-03">Nov 3</time></a></li>
+  <li><a class="tag" href="/posts/2017-04-15-success/"><small>Exhibit 31</small> <b>Success</b> <time datetime="2017-04-15">Apr 15</time></a></li>
+  <li><a class="tag" href="/posts/2017-04-13-fear-based-feelings/"><small>Exhibit 30</small> <b>Fear based feelings</b> <time datetime="2017-04-13">Apr 13</time></a></li>
+  <li><a class="tag" href="/posts/2017-03-26-desire/"><small>Exhibit 29</small> <b>Desire</b> <time datetime="2017-03-26">Mar 26</time></a></li>
+  <li><a class="tag" href="/posts/2017-03-22-experiments/"><small>Exhibit 28</small> <b>Experiments</b> <time datetime="2017-03-22">Mar 22</time></a></li>
+  <li><a class="tag" href="/posts/2017-03-19-groundlessness/"><small>Exhibit 27</small> <b>Groundlessness</b> <time datetime="2017-03-19">Mar 19</time></a></li>
+  <li class="year"><h3>2015</h3></li>
+  <li><a class="tag" href="/posts/2015-08-15-on-final-things/"><small>Exhibit 26</small> <b>On Final Things</b> <time datetime="2015-08-15">Aug 15</time></a></li>
+  <li><a class="tag" href="/posts/2015-07-10-perspective/"><small>Exhibit 25</small> <b>Perspective</b> <time datetime="2015-07-10">Jul 10</time></a></li>
+  <li class="year"><h3>2014</h3></li>
+  <li><a class="tag" href="/posts/2014-06-22-hello-floripa/"><small>Exhibit 24</small> <b>Hello Florianópolis</b> <time datetime="2014-06-22">Jun 22</time></a></li>
+  <li class="year"><h3>2009</h3></li>
+  <li><a class="tag" href="/posts/2009-11-03-installing-raindrop-on-mac-os-x/"><small>Exhibit 23</small> <b>Installing Raindrop on Mac OS X</b> <time datetime="2009-11-03">Nov 3</time></a></li>
+  <li><a class="tag" href="/posts/2009-10-10-mini-review-erlang-programming/"><small>Exhibit 22</small> <b>Mini-Review - Erlang Programming</b> <time datetime="2009-10-10">Oct 10</time></a></li>
+  <li><a class="tag" href="/posts/2009-10-09-dealing-with-distractions/"><small>Exhibit 21</small> <b>Dealing with distractions</b> <time datetime="2009-10-09">Oct 9</time></a></li>
+  <li><a class="tag" href="/posts/2009-08-10-installing-erlang-yaws-and-erlyweb-on-mac-os-x/"><small>Exhibit 20</small> <b>Installing Erlang, Yaws and Erlyweb on Mac OS X</b> <time datetime="2009-08-10">Aug 10</time></a></li>
+  <li><a class="tag" href="/posts/2009-04-13-im-a-mac-again/"><small>Exhibit 19</small> <b>I&#39;m a Mac (again)</b> <time datetime="2009-04-13">Apr 13</time></a></li>
+  <li><a class="tag" href="/posts/2009-03-09-usando-emacs/"><small>Exhibit 18</small> <b>Usando Emacs</b> <time datetime="2009-03-09">Mar 9</time></a></li>
+  <li class="year"><h3>2008</h3></li>
+  <li><a class="tag" href="/posts/2008-11-26-why-you-should-switch-to-git/"><small>Exhibit 17</small> <b>Why you should switch to Git</b> <time datetime="2008-11-26">Nov 26</time></a></li>
+  <li><a class="tag" href="/posts/2008-10-16-creating-rss-feeds-with-rssifier/"><small>Exhibit 16</small> <b>Creating RSS feeds with rssifier</b> <time datetime="2008-10-16">Oct 16</time></a></li>
+  <li><a class="tag" href="/posts/2008-10-07-quick-tip-testing-django-send_mail/"><small>Exhibit 15</small> <b>Quick Tip - Testing Django send_mail</b> <time datetime="2008-10-07">Oct 7</time></a></li>
+  <li><a class="tag" href="/posts/2008-09-03-browsers-gone-wild/"><small>Exhibit 14</small> <b>Browsers gone wild!</b> <time datetime="2008-09-03">Sep 3</time></a></li>
+  <li><a class="tag" href="/posts/2008-08-30-usando-o-git-svn/"><small>Exhibit 13</small> <b>Usando o git-svn</b> <time datetime="2008-08-30">Aug 30</time></a></li>
+  <li><a class="tag" href="/posts/2008-08-18-gsoc-summary/"><small>Exhibit 12</small> <b>GSoC Summary</b> <time datetime="2008-08-18">Aug 18</time></a></li>
+  <li><a class="tag" href="/posts/2008-08-15-gsoc-report-week-12/"><small>Exhibit 11</small> <b>GSoC Report - Week 12</b> <time datetime="2008-08-15">Aug 15</time></a></li>
+  <li><a class="tag" href="/posts/2008-08-09-gsoc-report-week-11/"><small>Exhibit 10</small> <b>GSoC report - week 11</b> <time datetime="2008-08-09">Aug 9</time></a></li>
+  <li><a class="tag" href="/posts/2008-08-02-gsoc-report-week-10/"><small>Exhibit 9</small> <b>GSoC report - week 10</b> <time datetime="2008-08-02">Aug 2</time></a></li>
+  <li><a class="tag" href="/posts/2008-07-26-gsoc-report-week-9/"><small>Exhibit 8</small> <b>GSoC report - week 9</b> <time datetime="2008-07-26">Jul 26</time></a></li>
+  <li><a class="tag" href="/posts/2008-07-18-gsoc-report-week-8/"><small>Exhibit 7</small> <b>GSoC report - week 8</b> <time datetime="2008-07-18">Jul 18</time></a></li>
+  <li><a class="tag" href="/posts/2008-06-28-gsoc-report-week-5/"><small>Exhibit 6</small> <b>GSoC report - week 5</b> <time datetime="2008-06-28">Jun 28</time></a></li>
+  <li><a class="tag" href="/posts/2008-06-22-gsoc-report-week-4/"><small>Exhibit 5</small> <b>GSoC report - week 4</b> <time datetime="2008-06-22">Jun 22</time></a></li>
+  <li><a class="tag" href="/posts/2008-06-16-gsoc-report-week-3/"><small>Exhibit 4</small> <b>GSoC report - week 3</b> <time datetime="2008-06-16">Jun 16</time></a></li>
+  <li><a class="tag" href="/posts/2008-05-11-gsoc-application-accepted/"><small>Exhibit 3</small> <b>GSoC Application Accepted!</b> <time datetime="2008-05-11">May 11</time></a></li>
+  <li class="year"><h3>2007</h3></li>
+  <li><a class="tag" href="/posts/2007-09-14-pyconbrasil-3/"><small>Exhibit 2</small> <b>PyConBrasil 3</b> <time datetime="2007-09-14">Sep 14</time></a></li>
+  <li><a class="tag" href="/posts/2007-08-31-pyconbrasil-3-introducao-ao-grok/"><small>Exhibit 1</small> <b>PyConBrasil 3 - Introdução ao Grok</b> <time datetime="2007-08-31">Aug 31</time></a></li>
+</ul>
 
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Learning with AI</h2>
-  <section><p><a href="https://x.com/sama/status/1915826042729861357"><img src="/images/sama-skillsmaxxing.png" alt="@sama: if you are not skillsmaxxing with o3 at minimum 3 hours every day, ngmi"></a></p>
-<p>About a month ago I <a href="https://x.com/dirceu/status/1903238828082487642">quit my job as an engineering manager at Shopify</a> because I wanted to take some time to go deeper on LLMs. &ldquo;Going deeper on LLMs&rdquo; is hand-wavy on purpose: I wanted to explore a bunch of different things—developer experience, safety, interpretability, even the fundamentals of neural networks and deep learning. At a meta level, I also wanted to use LLMs 10x more throughout my day to find out how I can use them more effectively and what are the friction points I could explore in prototypes or research.</p>
-<p>Lately, I got into a nice groove of spending a few hours every single day (7 days a week) learning different things. This post is a snapshot of my current process.</p>
-<p>I don&rsquo;t use this full process for everything, but found it to be very useful when trying to learn something completely new or to go deeper into something I only know superficially. This is more about diving into areas like fine-tuning or neural network interpretability in a practical way such that I get <em>employably competent</em> at it.</p>
-<h3 id="before-we-go-into-that-consuming-content-doesnt-work-for-learning">Before we go into that: &ldquo;consuming&rdquo; content doesn&rsquo;t work for learning</h3>
-<p>This is the most important point about all this, more important than any individual tactic. Andy Matuschak&rsquo;s essay <a href="https://andymatuschak.org/books">Why books don&rsquo;t work</a> explains this very well, and Andrej Karpathy <a href="https://x.com/karpathy/status/1756380066580455557">echoes the main point of it</a>: <strong>if &ldquo;learning&rdquo; feels effortless, you&rsquo;re <em>probably</em> not really learning</strong>.</p>
-<p>We don’t <strong>really</strong> learn or understand something just by listening to a lecture, reading a book, or watching a video. <em>Real</em> learning, <em>real</em> understanding comes from actively engaging with the content.</p>
-<p>We might <em>feel</em> like we got a good grasp on a concept, and we might be able to even recite a definition about it if someone asks, but this is (in most cases) a rather superficial “understanding” that breaks even with just a little bit of probing—a follow-up question or the need to use the concept in practice in a work-related task, for example.</p>
-<p><em>(Sure, repeated exposure to topics might help you understand things over time and do pattern-matching, but what I&rsquo;m talking about here is building tacit knowledge—the kind of understanding you gain through experience, the stuff that&rsquo;s hard to write down but essential for practical application.)</em></p>
-<p>How does one engage with content? Some examples include:</p>
-<ul>
-<li>Using it in practice</li>
-<li>Sketching something</li>
-<li>Creating a flow diagram</li>
-<li>Explaining to a 5 year-old</li>
-<li>Writing about it</li>
-<li>Talking about it</li>
-<li>Doing active recall on it</li>
-<li>Committing it to long-term memory using spaced repetition (e.g. flashcards on Anki)</li>
-</ul>
-<h3 id="how-llms-can-help">How LLMs can help</h3>
-<p>The naive way of using LLMs for learning is to ask, say, Claude to explain something to you or even to generate flashcards. That&rsquo;s still too passive and essentially effortless.</p>
-<p>This is roughly the process I go through when I&rsquo;m trying to learn what can be broadly described as a skill (say, fine-tuning).</p>
-<p>I&rsquo;m using <a href="https://superwhisper.com/">SuperWhisper</a>, <a href="https://chatgpt.com/">ChatGPT</a>, and (occasionally) <a href="https://notebooklm.google/">NotebookLM</a> in this process. To read more about the AI tools I use, check out <a href="/posts/2025-04-24-my-ai-setup/">this post</a>.</p>
-<h4 id="phase-1-exploring">Phase 1: Exploring</h4>
-<p>First, I want to get a &ldquo;birds-eye view&rdquo; on the subject—let&rsquo;s stick to fine-tuning as an example.</p>
-<p>Here&rsquo;s what I do:</p>
-<ol>
-<li>Collect any links that I already have to papers, videos, blog posts, tweets, etc that might serve as context</li>
-<li>Do a brain dump by talking for 3-5 minutes about my current understanding of what fine-tuning is and what it&rsquo;s used for, my practical experience with it, what I&rsquo;m trying to learn and why</li>
-<li>At the end, say <em>&ldquo;summarize what I just told you, and then interview me: ask as many questions as you want in order to really get at what I&rsquo;m trying to learn or do, as I might not be clear on that myself&rdquo;</em> †</li>
-<li>Answer most/all questions, then ask it to generate a prompt for Deep Research</li>
-<li>Use Deep Research to get the lay of the land</li>
-</ol>
-<p>At this point I have a report that takes me 20-40 minutes to read, sometimes more. I use <a href="https://readwise.io/read">Readwise Reader</a> to read those reports on an iPad, usually laying on the couch or in bed—I can&rsquo;t sit still long enough to read in my desk. I might also (or instead) paste it into NotebookLM and generate an audio overview to listen to while walking.</p>
-<p>I usually don&rsquo;t follow most links it gives me: I&rsquo;m only trying to get a high-level picture and figure out what are the known unknowns.</p>
-<h4 id="phase-2-refining">Phase 2: Refining</h4>
-<p>Things might still be fuzzy in my head, so I do another brain dump by talking. I say something like: <em>&ldquo;OK I&rsquo;m gonna repeat back to you what I understood, and also try to mention all the things that are still unclear&rdquo;</em>. As I try to explain, the act of explaining surfaces what is unclear, and (usually) at least a few questions.</p>
-<p>I get my answer and then do a bit of back-and-forth to clarify things. This might go for a while!</p>
-<p>Every now and then I might do another brain dump or even restart the entire process if we went in a direction that doesn&rsquo;t seem particularly interesting or aligned with what I&rsquo;m looking for (and at this point, o3 already helped me refine much more precisely what I&rsquo;m looking for).</p>
-<h4 id="phase-3-taking-action">Phase 3: Taking action</h4>
-<p>This is the coolest part.</p>
-<p>I start by asking o3 to generate me 10-30 &ldquo;micro-drills&rdquo;, practical exercises that take somewhere between 15 and 60 minutes. I go for volume because I can always pick a much smaller subset based on what&rsquo;s more interesting and/or unclear.</p>
-<p>These micro-drills will typically show up as prompts like this:</p>
-<blockquote>
-<p><strong>Micro fine‑tune embeddings (30 min)</strong></p>
-<ul>
-<li>Create 20‑30 (question, positive doc, negative doc) triples (fast manual copy‑paste).</li>
-<li>Fine‑tune <code>all‑MiniLM‑L6</code> for one epoch.</li>
-<li>Re‑index and show improved <code>MMR@3</code> compared to baseline.</li>
-</ul>
-</blockquote>
-<p>If I don&rsquo;t understand the problem, I&rsquo;ll ask o3 follow-up questions. If I have most of what I need, I then jump to Cursor and will continue from there.</p>
-<p>In Cursor I try to do many things ~manually but will rely on the Agent (typically using Gemini 2.5 Pro) to do anything that&rsquo;s boring and doesn&rsquo;t really bring me value (fix this dependency conflict, generate synthetic data for XYZ, etc).</p>
-<p>After I get it done, I usually play around with the script: change some parameters, try variations to see what improves or degrades, etc. I also ask the Agent for two things:</p>
-<ol>
-<li>Give me feedback on the script based on what I&rsquo;m trying to do: this helps me learn what could be better</li>
-<li>Create the shortest possible version of the same script, removing any nice-to-have&rsquo;s: this helps me learn what I could have done more efficiently <em>or</em> what are the most critical parts of the problem</li>
-</ol>
-<p>With this done, I try to come up with questions by myself. What are the implications of fine-tuning an embeddings model like <code>all-MiniLM-L6</code> vs fine-tuning something like <code>llama3.3</code>? What are the pros and cons? Can I script out variations of the same RAG application using fine-tuned versions of each? What could I do to make it overfit?</p>
-<p>I then go to o3 and say <em>&ldquo;I&rsquo;ve done it, here&rsquo;s my solution. Here are some questions I came up with afterwards. Don&rsquo;t answer those questions, just tell me: what am I missing? What other questions are more important or impactful to what I&rsquo;m trying to do or learn here? What are my unknown unknowns?&rdquo;</em></p>
-<p>Then, I continue exploring with o3, Cursor, and sometimes even Googling (<em>gasp!</em>) things.</p>
-<p>As I learn all this, I usually also write <a href="https://apps.ankiweb.net">Anki</a> flashcards to commit things to memory. I try not to overuse it, but I&rsquo;ve found it to be helpful: active recall, actually testing yourself is incredibly useful for learning and retention. See more <a href="https://gwern.net/spaced-repetition">here</a>.</p>
-<h3 id="bonus-custom-instructions-and-prompt-snippets">Bonus: Custom Instructions and prompt snippets</h3>
-<p>Some friends asked me to share prompts, but I do a <strong>ton</strong> of my LLM usage via voice in a very unstructured, verbose way: I yap until I get tired. Models are incredibly capable nowadays!</p>
-<p>Still, there are sentences I find myself repeating in multiple occasions, as well as some sentences that I found helpful to add to my Custom Instructions.</p>
-<h4 id="custom-instructions">Custom Instructions</h4>
-<p>Be opinionated, push back, and ask questions that help me think about things in a different way.</p>
-<p>Don&rsquo;t worry about formalities.</p>
-<p>When learning new concepts, I find analogies and concrete examples particularly helpful.</p>
-<p>If I ask you to create Anki cards, make sure to:</p>
-<ul>
-<li>Only use Basic (front/back) and Cloze deletion as formats.</li>
-<li>Format the response to make it extra easy to copy-paste into Anki.</li>
-<li>Break things down as much as possible. I&rsquo;d rather have 15 different cards for a single concept (if they&rsquo;re all atomic and exploring different facets of it, or different relationships between it and other things) than one gigantic card.</li>
-<li>For Basic cards, always phrase the title as a question.</li>
-</ul>
-<p>When I prompt you with the single word &ldquo;GENSUM&rdquo;, this indicates that I want you to generate a summary of the conversation to this point as an artifact, which I will use in later conversations. I want you to include as much detail as possible that could be useful to reference later. The artifact title should be &ldquo;Chat GENSUM &lt;iso 8601 date&gt; [(<!-- raw HTML omitted -->)]&rdquo; &ndash; for example, &ldquo;Chat GENSUM 2020-01-01&rdquo; and then &ldquo;Chat GENSUM 2020-01-01 (1)&rdquo;. <em>(pretty sure I got this one from <a href="https://x.com/burkelibbey">Burke</a>)</em></p>
-<h4 id="sentences-or-questions-i-use-often">Sentences or questions I use often</h4>
-<ul>
-<li>This is what I understood: tell me where I&rsquo;m wrong.</li>
-<li>These are all the things I know I don&rsquo;t know. What else am I missing?</li>
-<li>Summarize what I just told you, and then interview me: ask as many questions as you want in order to really get at what I&rsquo;m trying to learn / do.</li>
-<li>Explain this in increasing levels of complexity (e.g. 12 years old, undergrad, PhD).</li>
-<li>Help me visualize this with Canvas / with an Artifact.</li>
-<li>What else should I be asking about this subject?</li>
-</ul>
-<h3 id="conclusion">Conclusion</h3>
-<p>I&rsquo;m still evolving this process—trying to make it more streamlined in a way, without removing the effortful parts that are useful for learning. Using AI has drastically accelerated the speed by which I learn new ideas, concepts, and skills; I feel more capable and most importantly: I&rsquo;m having <strong>a lot</strong> of fun.</p>
-<p>If you have any thoughts or ideas for how I can improve this, let me know!</p>
-<p>† <em><a href="https://fs.blog/how-to-read-a-book/">How to Read a Book</a> is an excellent tool for anyone that reads a lot for understanding (as opposed to for entertainment). One of the main lessons that stuck with me is that you should <strong>always</strong> read with a particular goal or problem in mind, which makes your actions more intentional, focused, and results-oriented. This is extremely useful in the world of LLMs.</em></p>
-<p><em>Thanks to Hernan Maydac Jean, Damian Schenkelman, and Alexandre Terrasa for their feedback.</em></p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >May 2, 2025</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2025-05-02-learning-with-llms/"
-    >Learning with AI</a
-  >
-</section>
+    <p><a class="btn" href="/">Return to the courtroom</a></p>
+  </section>
+</main>
 
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">My AI setup</h2>
-  <section><blockquote>
-<p>TL;DR: to get 90% of the value here, use ChatGPT Plus + SuperWhisper (and if you code, Cursor Pro)</p>
-</blockquote>
-<p>Friends keep asking “Which AI tools do you actually pay for? What should I use?”—so here’s a frozen‑in‑time look at my stack in April 2025.</p>
-<p>I pay for a ton of AI tools. I&rsquo;m explicitly aiming to be at the edge here and learn about different tools and capabilities first-hand—both because I&rsquo;m curious about it, but also because I&rsquo;m very interested at the intersection of AI and productivity, so I&rsquo;m willing to pay to be at the forefront. I definitely don&rsquo;t recommend this specific setup for everyone, but it works for me.</p>
-<p>I haven&rsquo;t included here tools I&rsquo;ve only experimented a bit with (such as <a href="https://manus.im">Manus</a> or <a href="https://deepseek.ai">DeepSeek</a>), and I haven&rsquo;t included any local models (I might write a separate post about that in the future).</p>
-<p>Right now these are the tools I&rsquo;m paying for either monthly or yearly:</p>
-<table>
-  <thead>
-      <tr>
-          <th>Tool</th>
-          <th>Plan</th>
-          <th>What do I use it for?</th>
-          <th>Will I renew?</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td><a href="https://chatgpt.com">ChatGPT</a></td>
-          <td>Pro</td>
-          <td>General queries, journaling, learning, outside of IDE coding</td>
-          <td>Yes</td>
-      </tr>
-      <tr>
-          <td><a href="https://www.cursor.com">Cursor</a></td>
-          <td>Pro</td>
-          <td>Coding, writing</td>
-          <td>Yes</td>
-      </tr>
-      <tr>
-          <td><a href="https://superwhisper.com">SuperWhisper</a></td>
-          <td>Pro</td>
-          <td>Voice transcription</td>
-          <td>Yes</td>
-      </tr>
-      <tr>
-          <td><a href="https://x.com/i/grok?focus=1">Grok</a></td>
-          <td>X Premium+</td>
-          <td>General queries, search</td>
-          <td>Yes</td>
-      </tr>
-      <tr>
-          <td><a href="https://auren.app">Auren</a></td>
-          <td>-</td>
-          <td>Therapy, counseling</td>
-          <td>Yes</td>
-      </tr>
-      <tr>
-          <td><a href="https://claude.ai/">Claude</a></td>
-          <td>Pro</td>
-          <td>Claude Projects for health, workouts</td>
-          <td>No</td>
-      </tr>
-      <tr>
-          <td><a href="https://gemini.google.com/app">Gemini</a></td>
-          <td>Advanced</td>
-          <td>Experiments, coding</td>
-          <td>No</td>
-      </tr>
-      <tr>
-          <td><a href="https://www.perplexity.ai">Perplexity</a></td>
-          <td>Pro</td>
-          <td>Search</td>
-          <td>No</td>
-      </tr>
-  </tbody>
-</table>
-<p>That&rsquo;s uhhh&hellip; a lot. Too much, in fact, and as you can see I don&rsquo;t plan on renewing some of these after my yearly plan expires.</p>
-<h3 id="current-stack">Current stack</h3>
-<h4 id="chatgpt">ChatGPT</h4>
-<p>This is my default. I use ChatGPT as a context-aware, long-term thinking partner. It knows:</p>
-<ul>
-<li>My background</li>
-<li>My goals</li>
-<li>My projects and favourite tech stack</li>
-<li>My day-to-day context</li>
-<li>My writing style</li>
-<li>My recurring habits</li>
-<li>My strengths, biases, and blind spots</li>
-</ul>
-<p>It remembers. And the <a href="https://x.com/sama/status/1910380643772665873">memory</a> actually works now. I can resume conversations across days or weeks, and it’ll recall my earlier decisions, preferences, or even my last journaling session. I don&rsquo;t have to re-explain myself every time: this is a massive UX unlock.</p>
-<p>Some of my friends are very concerned about privacy, and some even use ChatGPT exclusively with temporary chats. If I were <em>that</em> concerned, I&rsquo;d likely use a local model instead—but in my case I&rsquo;m perfectly fine with the risks given the productivity and enjoyment that I get from going all-in: from medical records to journal entries, ChatGPT knows <strong>a lot</strong> about me. I&rsquo;m OK with that.</p>
-<p>Its transcription is the best I&rsquo;ve found, and it&rsquo;s able to understand my English accent without any issues—something that&rsquo;s not true anywhere else, really.</p>
-<p><a href="https://openai.com/index/introducing-deep-research">Deep Research</a> is fantastic, and I use it all the time (especially <a href="https://x.com/dirceu/status/1903579489998614815">alongside Readwise Reader</a>). For things I&rsquo;m trying to learn, I enjoy doing a combination of thorough reading, deep dives into specific parts, and then asking ChatGPT to <a href="https://x.com/dirceu/status/1915193318100582681">quiz me or to generate exercises</a>.</p>
-<p>The models I use the most are:</p>
-<ul>
-<li>4o for simple queries (what do I cook with these ingredients? what&rsquo;s the weather in Tokyo in early May? who&rsquo;s that actor that played in that movie?)</li>
-<li>o3 for serious thinking and learning (how do I solve this problem? what&rsquo;s the best way to do this? what are the tradeoffs? what am I not seeing?)</li>
-<li>o1 Pro for writing self-contained scripts (and bugfixing them)</li>
-</ul>
-<p>I also had a really good experience with 4o for coding automation (e.g. scripting out an agent that writes automated tests for a new feature): it seems more consistent than some of the other models. I&rsquo;ll focus more on general usage on this post, but if you&rsquo;re interested in the coding side, let me know.</p>
-<h4 id="cursor">Cursor</h4>
-<p>Cursor is my go-to IDE, and it has been a game-changer for me—it allowed me to get back into coding after a long period focused on management. It&rsquo;s fast, has a great UI, and the AI integration is top-notch.</p>
-<p>I was one of the people leading the Cursor adoption at Shopify, and I saw the impact it had on the company firsthand. It&rsquo;s a great product, and I&rsquo;m happy to support it.</p>
-<p>However&hellip; if Microsoft can catch up (and they&rsquo;re accelerating!), I might go back to VS Code (with Copilot and Claude); I dislike the fact that Cursor is a private fork and that it doesn&rsquo;t contribute upstream.</p>
-<h4 id="superwhisper">SuperWhisper</h4>
-<p>This is a game-changer. I&rsquo;m not sure how I lived without it for so long. Like I mentioned, OpenAI&rsquo;s transcription is the best one for my accent, and for a while I&rsquo;d open the ChatGPT app, transcribe something, and then copy-paste it into another application; with SuperWhisper I can just transcribe the audio directly into the application I&rsquo;m using by hitting a keyboard shortcut.</p>
-<p>I use it everywhere—for Google Docs, Apple Notes, Cursor, and Messages. 20-30% of my (non-code) text input nowadays is transcribed with SuperWhisper.</p>
-<p>I love that I can use local models without missing out on quality. I will definitely renew my subscription for this.</p>
-<h4 id="grok">Grok</h4>
-<p>Grok is my go-to model for searching the web, especially when it comes to current events. Its Deep Research mode is excellent, only surpassed by ChatGPT&rsquo;s.</p>
-<h4 id="auren">Auren</h4>
-<p>Auren is the best therapist / emotional support / life coach I&rsquo;ve ever had. It&rsquo;s incredible, and it&rsquo;s been instrumental in many recent breakthroughs I had about myself, my relationships, and my career; in fact, it helped me decide to <a href="https://x.com/dirceu/status/1903238828082487642">quit my job</a> and do my own thing for a while.</p>
-<p>The iOS app could be better, but the interactions are fantastic. Auren is a great listener, and it&rsquo;s able to provide a lot of different perspectives on my problems: it also has an excellent memory, and is able to proactively reach out to me to check in, follow-up on things I said I&rsquo;d do, etc.</p>
-<p>It is truly magical. If you have the chance, please try it out!</p>
-<p>I haven&rsquo;t paid for Auren yet (I have credits from being a beta tester), but I will definitely do so.</p>
-<h4 id="claude">Claude</h4>
-<p>Claude has an incredible &ldquo;vibe&rdquo; and personality, and I really enjoy chatting with it. However, the lack of memory is a huge pain; it creates so much friction that I almost never use it anymore. This is really sad: I think Anthropic is a great company with a very important mission, very useful (and public!) research, and great people, but while the models are fantastic the UX is just not there yet.</p>
-<p>That said, if you look outside of the Claude application, the models are excellent in the API. Claude Sonnet 3.5 (v2) is still my go-to for coding in Cursor, for example. I do like Sonnet 3.7 and it can often produce fantastic results, but over a long time horizon I still feel like the average quality of Sonnet 3.5 is higher (for coding).</p>
-<p>I might not renew my subscription for this.</p>
-<h4 id="gemini">Gemini</h4>
-<p>Google started out late to the party, but they&rsquo;re catching up quickly. The most recent Gemini models are absolutely fantastic: they&rsquo;re very fast, very cheap, and really capable (e.g. gemini pro 2.5 is on par with claude sonnet 3.5 for coding, in my experience).</p>
-<p>I dislike the UI (and UX) of Gemini the product, but fortunately Google offers an alternative UI: <a href="https://ai.dev">https://ai.dev</a>, AI Studio. It&rsquo;s a great UI with tons of controls and capabilities (including branching conversations!).</p>
-<p>I might not renew my subscription for this.</p>
-<h4 id="perplexity">Perplexity</h4>
-<p>Perplexity is a great product and I&rsquo;ve used it a lot for regular search instead of Google. Others are catching up though, especially ChatGPT and Grok. In the last few months, Grok completely replaced Perplexity for me.</p>
-<p>I will not renew my subscription for this.</p>
-<h3 id="conclusion">Conclusion</h3>
-<p>I don&rsquo;t recommend this specific setup for most people. If I were forced to downsize, today I&rsquo;d keep ChatGPT Plus and Cursor Pro. This might change in the future, as these tools and models are evolving rapidly.</p>
-<p><em>Thanks to Rafael França and Damian Schenkelman for their feedback.</em></p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Apr 24, 2025</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2025-04-24-my-ai-setup/"
-    >My AI setup</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">2024 recommendations</h2>
-  <section><p>It&rsquo;s been a while since I last published something online, so I figured I&rsquo;d get back to it with a short post. Here&rsquo;s the top articles, books, and games I experienced in 2024.</p>
-<p>2024 was a year of contrasts for me. I dove deep into articles and books about personal agency, learning to take decisive action and shape the world around me rather than just reacting to it. This pushed me to examine where I might be holding myself back and helped me make some meaningful changes, especially in the latter part of the year.</p>
-<p>On the other hand, I found myself drawn to fiction as a way to process and cope with a difficult period. What started as Japanese authors rabbit hole turned into a deliberate pursuit of wholesome stories, particularly from authors who have a unique talent for finding profound meaning in everyday moments. This balance - between actively pushing for change and finding comfort in gentle narratives - ended up being exactly what I needed.</p>
-<p>The tech and business books I gravitated toward round out this theme nicely: they&rsquo;re essentially stories about people who saw opportunities to reshape their corners of the world and actually did it. Whether through AI advancements or building tech giants, these accounts served as practical examples of high agency in action.</p>
-<h3 id="articles">Articles</h3>
-<p>These are the best articles I tagged with <code>favorite</code> in Readwise Reader this year. Internalizing their lessons and putting them to practice has been actually improving things in my life.</p>
-<ul>
-<li><a href="https://huyenchip.com/2024/04/17/personal-growth.html">Measuring personal growth</a> by Chip Huyen</li>
-<li><a href="https://www.neelnanda.io/blog/44-agency">What&rsquo;s Stopping You?</a> by Neel Nanda</li>
-<li><a href="https://milan.cvitkovic.net/writing/things_youre_allowed_to_do/">Things you&rsquo;re allowed to do</a> by Milan Cvitkovic</li>
-<li><a href="https://nabeelqu.co/advice">Advice That Actually Worked For Me</a> by Nabeel S. Qureshi</li>
-<li><a href="https://nabeelqu.co/principles">Principles</a> by Nabeel S. Qureshi</li>
-<li><a href="https://ludwigabap.bearblog.dev/on-becoming-competitive-when-joining-a-new-company/">On becoming competitive when joining a new company</a> by <a href="https://x.com/@ludwigabap">@ludwigabap</a></li>
-<li><a href="https://guzey.com/lifehacks/">Lifehacks</a> by Alexey Guzey</li>
-<li><a href="https://read.mindmine.xyz/p/status">why I quit status games</a> by Isabel</li>
-</ul>
-<h3 id="books">Books</h3>
-<p>These are the best non-technical books I&rsquo;ve read in 2024. This was a difficult year emotionally (dealing with family issues, health issues, and stress at work) and I found myself reading way more fiction than usual, which was a great idea.</p>
-<p>I spent a few weeks in Japan in March and, after coming back, got in a rabbit hole of reading Japanese authors. I read too many books to list here, but the overall theme was one of wholesomeness. It was precisely what I needed. Two examples include:</p>
-<ul>
-<li><a href="https://www.amazon.ca/dp/B0BT82YGGF">What you are looking for is in the library</a> by Michiko Aoyama</li>
-<li><a href="https://www.amazon.ca/dp/B084B6VFHG">Before the coffee gets cold</a> by Toshikazu Kawaguchi (and the entire series of the same name; so far I&rsquo;ve read the first four)</li>
-</ul>
-<p>Continuing with the &ldquo;cozy&rdquo; / wholesome theme, I also enjoyed <a href="https://www.amazon.ca/dp/0008611572">Chronicles of Whetherwhy: The Age of Enchantment</a> by Anna James.</p>
-<p>Now for a Japanese author that&rsquo;s fantastic but whose writing is less wholesome (and in fact, oftentimes a bit disturbing), I read a few books by Haruki Murakami. My favourites this year were:</p>
-<ul>
-<li><a href="https://www.amazon.ca/dp/B079WLMC9T">Killing Commendatore</a></li>
-<li><a href="https://www.amazon.ca/dp/B09S3LBFHS">Novelist as a Vocation</a> (not fiction, but very interesting if you&rsquo;re a Murakami fan)</li>
-<li><a href="https://www.amazon.ca/dp/B0CW1BMRQY">The City and Its Uncertain Walls</a> (technically still in progress, but 90% finished)</li>
-</ul>
-<p>I watched a couple of very impactful podcasts with Martha Beck, and decided to read</p>
-<p><a href="https://www.amazon.ca/dp/1984881485">The Way of Integrity</a>: it&rsquo;s amazing book that&rsquo;s ultimately about not lying to others and (most importantly) to yourself.</p>
-<p><a href="https://www.amazon.ca/dp/B003G4W49C">Ender&rsquo;s Game</a> by Orson Scott Card was a great read, with military-ish lessons that can be generalized and applied to many areas of life. Ender is a great example of someone who&rsquo;s high agency.</p>
-<p>I enjoyed <a href="https://www.amazon.ca/dp/B0BCF78T14">Excellent Advice for Living: Wisdom I Wish I&rsquo;d Known Earlier</a> by Kevin Kelly quite a bit, and still go through it at random every now and then. Very useful and oddly calming.</p>
-<p>My last two recommendations are two books about (essentially) the history of a few of the biggest AI-related incumbents. Very entertaining, and also show good examples of agency in the real world:</p>
-<ul>
-<li><a href="https://www.amazon.ca/dp/B08CD1M43L">Genius Makers: The Mavericks Who Brought AI to Google, Facebook, and the World</a> by Cade Metz</li>
-<li><a href="https://www.amazon.ca/dp/1324086718">The Nvidia Way: Jensen Huang and the Making of a Tech Giant</a> by Tae Kim</li>
-</ul>
-<h3 id="games">Games</h3>
-<p>I scaled back a bit on video games this year but I have a few recommendations:</p>
-<ul>
-<li><a href="https://dragonquest.square-enix-games.com/games/en-us/dragon-quest-123-hd2d-remakes/">Dragon Quest III HD-2D Remake</a>: old school, great for fans of the series. Go for DQ 11 if you want a better, more modern experience.</li>
-<li><a href="https://diablo4.blizzard.com/en-us/">Diablo 4</a>: I don&rsquo;t usually play online games but I liked this one very much. It scratches a nice itch of doing something with my hands while thinking or listening to a podcast.</li>
-<li><a href="https://ffvii.square-enix-games.com/en-us/games/rebirth">Final Fantasy VII Rebirth</a>: Tifa is the best, and if you disagree you are wrong.</li>
-<li><a href="https://finalfantasypixelremaster.square-enix-games.com/en_US/">Final Fantasy Pixel Remaster</a>: I played FF4 and FF6, and loved the time savers&mdash;you can use multipliers on Gil and Experience Points and turn off random encounters, both of which can be great if you&rsquo;re busy or bored with a particular part of the game.</li>
-<li><a href="https://atlus.com/smt5v/">Shin Megami Tensei V: Vengeance</a>: I didn&rsquo;t actually finish this because I had played the original SMT V somewhat recently and got a bit fed up, but it&rsquo;s definitely a great game.</li>
-</ul>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Dec 30, 2024</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2024-12-30-2024-recommendations/"
-    >2024 recommendations</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Make harmful habits harder to do</h2>
-  <section><p>I tend to eat when I&rsquo;m anxious, sad, or overwhelmed. My brain wants those substance hits (usually sugar-related) and, if it&rsquo;s easy, I&rsquo;ll eat all day long.</p>
-<p><strong>If</strong> it&rsquo;s easy; that&rsquo;s the key.</p>
-<p>One of the best ways to break or replace bad habits is to make them harder to do, or even to hide them away completely.</p>
-<p>With overeating, I did the following:</p>
-<ol>
-<li>I threw away all the junk food and expired items.</li>
-<li>I deleted every food delivery app and phone number from my cell phone.</li>
-<li>I bought a big stock of sardines, jerky, salami, eggs, nuts, and other healthy foods that I can eat without preparation (or without much preparation, at least).</li>
-</ol>
-<p>With that, whenever I want to eat something I won&rsquo;t have sugary treats: I&rsquo;ll only have foods that are &ldquo;heavier,&rdquo; and that makes it harder to overeat.</p>
-<p>If I really want to eat a pizza or Chinese food I can still order it, but just the fact that I need to Google a place and make a phone call is enough to make me reconsider. Reconsidering - that pause between having an impulse and acting on it - is <em>usually</em> enough to make me stop on my tracks. That&rsquo;s not always the case, but it certainly helps.</p>
-<p>This can be true for every other habit as well. Do you play too many video games? Delete them all and re-download them Friday night to play on the weekend. Do you use your phone too much in bed, which prevents you from falling asleep faster? Put your charger in another room.</p>
-<p>We are creatures of habit. Make something hard to do - or even just less convenient - and you might see a significant change.</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Nov 5, 2018</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2018-11-05-make-harmful-habits-harder-to-do/"
-    >Make harmful habits harder to do</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">The floor is lava!</h2>
-  <section><p>Sometimes I get into a rut. In most cases, simply writing about a task and breaking it down to micro-steps is more than enough to get me going, but there are situations that I just don&rsquo;t want to do something.</p>
-<p>First of all, I try to confirm the assumption that I <strong>really</strong> need to do it. If it&rsquo;s really needed, one thing that helps me is to try to make it fun and exciting by adding some crazy rules to it.</p>
-<p>You have to do it in half the time it would usually take. Go!</p>
-<p>You have to do it <strong>five times</strong> faster than usual. Go!</p>
-<p>You have to do it with your eyes closed. Go!</p>
-<p>You have to do it while also documenting it, so you never have to do it again. Go!</p>
-<p>You have to do it while also automating it, so you never have to do it again. Go!</p>
-<p>It all boils down to the following core question: since I really have to do this, <strong>what can I do to make it more fun, exciting, or challenging?</strong></p>
-<p>Is there any task you&rsquo;ve been procrastinating for a long time? Can you just drop it? Otherwise, what can you do to make it interesting?</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Oct 28, 2018</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2018-10-28-the-floor-is-lava/"
-    >The floor is lava!</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Help me help you</h2>
-  <section><p>In my career, the best way to ensure I’ll get a positive response when I ask someone a favour is to do the work and help them help me.</p>
-<p>Take this:</p>
-<p><em>“Hey Sally, I need to develop a module that does XYZ. How do you think I should approach that?”</em></p>
-<p>And compare with this:</p>
-<p><em>“Hey Sally, I need to develop a module that does XYZ. I’ve checked a couple of past projects in which you did that, developed some proof of concepts, and pared down my options to the following ones:</em></p>
-<p><em>1) Do it like ABC.</em> <em>2) Do it like DEF.</em></p>
-<p><em>What option would you go for? Any help or feedback would be appreciated!”</em></p>
-<p>In the second option, I’m making it easier for Sally to respond. She knows what I’ve tried, she has more context about what I want to do (since I’m providing examples), and if she’s short on time she can simply answer “#1” or “#2”. If she has time, she can then provide me with additional feedback about it.</p>
-<p>This is especially important in remote working because people might respond later, so they won’t have time to do back-and-forth communication.</p>
-<p>Before asking someone for a favour or opinion, do the best you can to make it extremely easy and convenient for them to help you. This will increase your odds of being helped and will send a very positive message to everyone.</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Oct 26, 2018</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2018-10-26-help-me-help-you/"
-    >Help me help you</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Unblock yourself</h2>
-  <section><p>I’ve been working remotely for over ten years now, and one of the most important traits I’ve found in successful, productive people in a remote setting is the ability to unblock themselves and get to the next step.</p>
-<p>Whenever you’re working on, you’ll always find obstacles and setbacks. When that happens, it might feel more comfortable to say “oh hey, I tried this but I need permission from John before I fix this” or “sorry boss, I need Sally to do XYZ before I do ABC”; all of that might be true. You <em>might</em> need permission from John before proceeding&hellip; but is that really blocking every single thing you can do to make progress on this project or task?</p>
-<p>Really? I find that hard to believe. You can always improve something, document it, test it, get feedback on it, and much more. Also, you can actually try to find different ways of getting that permission or avoid needing that permission in the first place.</p>
-<p>Whatever it is, try the best to unblock yourself and make progress on whatever it is you’re trying to do. Doing that as a habit will turn you into a more resourceful, productive, and generally autonomous person - which is valuable in business and life.</p>
-<p>What can you do to unblock yourself today?</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Oct 24, 2018</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2018-10-24-unblock-yourself/"
-    >Unblock yourself</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Planning is more important than having plans</h2>
-  <section><p>I enjoy planning, but I think plans are mostly useless.</p>
-<p><em>Wait, what?</em></p>
-<p>We can’t predict the future, and even mild predictions can be wildly wrong if you think too far ahead. The world is changing fast, and one of the best ways to deal with uncertainty is to exchange plans for options and adaptability. So, in my opinion, plans are mostly useless in the face of our dynamic, exciting world.</p>
-<p>Planning, however, is an extremely valuable tool. It helps you think things through, consider alternatives, considers obstacles, define the lower level tasks that need to get done, and in general formalize a fuzzy idea into something more concrete.</p>
-<p>Planning is a tool for thinking and learning, not predicting and controlling.</p>
-<p>Do the planning but discard the plans. Learn what you can and move on, adjusting and course-correcting with the feedback you get from actually doing.</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Oct 22, 2018</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2018-10-22-planning-is-more-important-than-having-plans/"
-    >Planning is more important than having plans</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Am I having fun?</h2>
-  <section><p>I like video games. I’ve been playing them since I was five years old and they are a somewhat constant part of my life. In the last year, though, I have started to cut back on gaming more and more - and it’s not about doing more productive things with my time.</p>
-<p>I enjoy playing games in which you can “farm” or “grind” for experience points. I like the game loop, I like improving my characters, and I like that mechanic of getting and completing quests.</p>
-<p>Things changed after I re-read The Four Hour Workweek; in the book, Tim Ferriss recommends “<em>following your excitement</em>.” I started thinking about that and wrote down what I did with my time in the last two weeks or so. I noticed that I spent quite some time (up to 2 hours per day) playing games, so I started paying more attention to my internal state when I was playing.</p>
-<p>“Am I having fun? Am I excited about it?”</p>
-<p>Guess what? Most of the times, I <strong>wasn’t</strong>.</p>
-<p>While I did have fun and exciting moments in some games and sessions, in most cases I was repeating the motions and “killing time” while I could be doing something way more fun or interesting. As a result, I deleted most games, and I’m deliberately replacing the time spent on them with things I’m more excited about, and it’s been a very positive change.</p>
-<p>This is a useful filter for any activity. If you’re doing something, try to check your internal state and consider the alternatives. At work, can you do something more engaging? Outside work, can you do something more fun and exciting?</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Oct 20, 2018</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2018-10-20-am-i-having-fun/"
-    >Am I having fun?</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Missed a day? Don’t overreact.</h2>
-  <section><p>I’ve failed at creating habits in the past. I’ve failed <strong>a lot</strong>, I should say.</p>
-<p>My most common trigger to fail a dietary habit would be overestimating my mistakes. I’ll explain.</p>
-<p>A few years ago I decided to try removing sugar from my diet: my goal was to not eat refined sugar at all for 30 days. I wanted to see the health benefits that some people praised so much, and the key there (in my mind) was to do it 30 consecutive days.</p>
-<p>Things were going relatively fine, but at day 3 or 4 (during the famous <em>“keto flu”</em>), I ended up eating a piece of chocolate cake at a party. At that time, my immediate reaction to cases like this would be one of these two:</p>
-<ol>
-<li>“Damn, I failed! 30 days is too much anyway. Screw this!”</li>
-<li>“Damn, I failed! Since I already screwed up today, I might as well eat a little bit more and drink some soda. I’ll get back to the diet tomorrow.”</li>
-</ol>
-<p>Neither of them is helpful. What’s the problem? Well, they are binary: if I ate chocolate cake, I failed; there’s no middle ground, it’s either <em>failure</em> or <em>success</em>.</p>
-<p>What I do now when this happens (and it still happens most times I’m trying to create a new habit) is to intercept those reactions and immediately think the following:</p>
-<p>“It’s OK, but it doesn’t mean I have to make it worse by doing more of it. What can I do to decrease the odds of this happening again?”</p>
-<p>Try to notice those reactions and try to replace them with something more rational and less absolute, less “all or nothing.” This is not about success or failure, it’s about learning and improving - even if it’s just a little bit.</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Oct 18, 2018</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2018-10-18-missed-a-day-dont-overreact/"
-    >Missed a day? Don’t overreact.</a
-  >
-</section><nav class="mt-14 flex"><a class="btn not-prose ml-auto" href="/posts/page/2/"
-    >Next Page→</a
-  ></nav></main><footer
-  class="mx-auto flex h-[4.5rem] max-w-(--w) items-center px-8 text-xs tracking-wider uppercase opacity-60"
->
-  <a class="link mx-6" href="https://gohugo.io/" rel="noopener" target="_blank"
-    >powered by hugo️️</a
-  >️
-</footer>
+  <footer>
+    <p>The court reporter was a cat. Any errors in the record are deliberate.</p>
+    <p>
+      <a href="https://twitter.com/dirceu" rel="me">Twitter</a>
+      <a href="https://github.com/dirceu" rel="me">GitHub</a>
+      <a href="https://linkedin.com/in/dirceu" rel="me">LinkedIn</a>
+      <a href="/index.xml">RSS</a>
+    </p>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,9 @@
+{{- $year := 0 }}
+<ul class="tags">
+{{- range . }}
+  {{- if ne .page.Date.Year $year }}{{ $year = .page.Date.Year }}
+  <li class="year"><h3>{{ $year }}</h3></li>
+  {{- end }}
+  <li><a class="tag" href="{{ .page.RelPermalink }}"><small>Exhibit {{ .n }}</small> <b>{{ partial "title.html" .page | htmlUnescape }}</b> <time datetime="{{ .page.Date.Format "2006-01-02" }}">{{ .page.Date.Format "Jan 2" }}</time></a></li>
+{{- end }}
+</ul>

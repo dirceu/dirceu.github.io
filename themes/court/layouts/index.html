@@ -1,0 +1,34 @@
+{{ define "main" }}
+{{- $ex := partial "exhibits.html" . }}
+<section id="court" data-view="judge" data-mood="stern" aria-label="The trial, an interactive scene. All the evidence is also listed below.">
+  {{ partial "scenes.html" . }}
+  <div id="poster">
+    <h1>The Internet <i>v.</i> Dirceu</h1>
+    <p>He says he is right. He put it on his website. Somebody should do something.</p>
+    <div class="btns"><button id="begin" class="btn">Prosecute him</button> <a class="btn alt" href="#evidence">Just read the evidence</a></div>
+  </div>
+  <div id="patience" hidden><span>The judge’s patience</span> <b aria-live="polite"></b></div>
+  <button id="sound" class="chip" hidden aria-pressed="false">Sound: off</button>
+  <div id="burst" aria-hidden="true"></div>
+  <div id="talk" hidden>
+    <strong id="who"></strong>
+    <div id="line" aria-live="polite"></div>
+    <div id="choices" class="btns"></div>
+  </div>
+</section>
+<dialog id="locker" aria-labelledby="lockerh">
+  <form method="dialog"><h2 id="lockerh">Present which exhibit?</h2><button class="chip">Never mind</button></form>
+  <label for="find">Search the evidence</label><input id="find" type="search" placeholder="Try a word, or a year" autocomplete="off">
+  <ul id="pick"></ul>
+</dialog>
+<main id="main">
+  <section id="evidence">
+    <h2>Evidence locker</h2>
+    <p>{{ len $ex }} exhibits, all written by the defendant. None of them have ever been used against him successfully.</p>
+    {{ partial "tags.html" $ex }}
+  </section>
+</main>
+{{- $d := slice }}{{ range $ex }}{{ $d = $d | append (dict "n" .n "t" (partial "title.html" .page | htmlUnescape) "u" .page.RelPermalink "d" (.page.Date.Format "Jan 2, 2006")) }}{{ end }}
+<script id="data" type="application/json">{{ $d | jsonify | safeJS }}</script>
+<script src="/court/court.js" defer></script>
+{{ end }}
