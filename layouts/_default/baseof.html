@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en-us">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{{ if .IsHome }}{{ site.Title }} — Dirceu Pereira Tiegs{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ if .IsHome }}{{ site.Params.description }}{{ else }}{{ .Summary | plainify | truncate 155 }}{{ end }}{{ end }}" />
+  <meta name="author" content="{{ site.Params.name }}" />
+  <meta name="theme-color" content="#142754" />
+  <link rel="icon" href="/favicon.ico" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="canonical" href="{{ .Permalink }}" />
+  <link rel="alternate" type="application/rss+xml" href="{{ "index.xml" | absURL }}" title="{{ site.Title }}" />
+
+  <meta property="og:title" content="{{ if .IsHome }}{{ site.Title }} — {{ site.Params.name }}{{ else }}{{ .Title }}{{ end }}" />
+  <meta property="og:description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}" />
+  <meta property="og:type" content="{{ if .IsHome }}website{{ else }}article{{ end }}" />
+  <meta property="og:url" content="{{ .Permalink }}" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;0,7..72,700;1,7..72,400&family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/jrpg.css" />
+</head>
+<body class="jrpg-body">
+  <header class="site-header" role="banner">
+    <div class="header-inner">
+      <a class="brand-link" href="/" id="brand-home">
+        <span class="brand-wing" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none">
+            <path d="M3 16c4 0 7-1.5 9.5-4.5C15 8.5 18 7 21 7c-1 2.5-2.8 4.4-5.2 5.3 2 .2 3.7-.2 5.2-1.3-1.2 2.7-3.8 4.5-7.4 4.8 1.5.7 3 .7 4.4.2-2.2 2.2-5.4 3-9.2 2.5L4 19l-1-3Z" fill="#e5b340" stroke="#142754" stroke-width="1.4" stroke-linejoin="round"/>
+          </svg>
+        </span>
+        <span class="brand-title">@dirceu</span>
+        <span class="brand-level" id="reader-level-badge" title="Your Reader Level">LV.1</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="/#chronicle" class="nav-link">Chronicle</a>
+        {{ range site.Menus.main }}
+          <a href="{{ .URL }}" class="nav-link{{ if eq $.RelPermalink .URL }} is-active{{ end }}">{{ .Name }}</a>
+        {{ end }}
+        <a href="/index.xml" class="nav-link" title="RSS Feed (built with love since rssifier 2008)">RSS</a>
+      </nav>
+
+      <div class="header-tools">
+        <button type="button" class="tool-btn" id="btn-sfx" aria-pressed="false" title="Toggle 8-bit chiptune sound effects">
+          <span aria-hidden="true">♪</span> <span id="sfx-label">SFX: OFF</span>
+        </button>
+        <button type="button" class="tool-btn tool-btn-now" id="btn-now-pause" title="Take a breath (just like the wrist tattoo)">
+          now.
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="site-main" id="main-content">
+    {{ block "main" . }}{{ end }}
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-inner">
+      <div class="footer-mantra">
+        <span class="pixel-tag">THREE WORDS</span>
+        <span class="mantra-words">Curiosity · Relaxation · Enjoyment</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/{{ site.Params.github }}" target="_blank" rel="me noopener">GitHub</a>
+        <a href="https://twitter.com/{{ site.Params.twitter }}" target="_blank" rel="me noopener">Twitter / X</a>
+        <a href="https://linkedin.com/in/{{ site.Params.linkedin }}" target="_blank" rel="me noopener">LinkedIn</a>
+        <a href="/index.xml">RSS Feed</a>
+      </div>
+      <p class="footer-note">
+        Dirceu Pereira Tiegs · Toronto, Canada (via Florianópolis &amp; Ottawa) ·
+        <button type="button" class="inline-link-btn" id="footer-romero-trigger">Certified right by John Romero</button>
+      </p>
+    </div>
+  </footer>
+
+  <!-- John Romero Key Item Treasure Modal -->
+  <div class="rpg-modal" id="romero-modal" role="dialog" aria-modal="true" aria-labelledby="romero-modal-title" hidden>
+    <div class="rpg-modal-backdrop" data-close-modal="romero-modal"></div>
+    <div class="dq-box rpg-modal-card">
+      <div class="dq-box-head">
+        <span class="pixel-tag" id="romero-modal-title">KEY ITEM OBTAINED</span>
+        <button type="button" class="dq-close" data-close-modal="romero-modal" aria-label="Close">✕</button>
+      </div>
+      <p class="modal-lead">The only thing you truly need to know about Dirceu is that <em>he is right</em>. Primary source:</p>
+      <figure class="romero-frame">
+        <img src="/images/romero.jpg" alt="John Romero replying on Twitter: @dirceu : you're right" loading="lazy" />
+      </figure>
+      <div class="modal-actions">
+        <span class="pixel-tag pixel-tag-gold">PROOF RATING: 999 / 999</span>
+        <button type="button" class="dq-action-btn" data-close-modal="romero-modal">▶ FAIR ENOUGH</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- "now." Focus / Wrist Tattoo Breathing Overlay -->
+  <div class="now-overlay" id="now-overlay" role="dialog" aria-modal="true" aria-label="Pause and be present" hidden>
+    <div class="now-overlay-inner">
+      <p class="now-word">now.</p>
+      <p class="now-prompt">Unclench your jaw. Relax your face.<br />What do you want to be doing <em>now</em>?</p>
+      <p class="now-sub">Inspired by a 2017 wrist tattoo, a distraction blocker, and one-day jhāna retreats.</p>
+      <button type="button" class="now-return-btn" id="btn-now-close">Return to the overworld (Esc)</button>
+    </div>
+  </div>
+
+  <!-- Level Up Toast -->
+  <div class="exp-toast" id="exp-toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="/js/jrpg.js" defer></script>
+</body>
+</html>

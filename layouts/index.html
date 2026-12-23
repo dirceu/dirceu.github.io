@@ -1,0 +1,231 @@
+{{ define "main" }}
+{{ $posts := where site.RegularPages "Section" "posts" }}
+{{ $nowPage := site.GetPage "/now" }}
+{{ $latest := first 4 $posts }}
+
+<!-- Compact Panoramic Overworld Banner -->
+<section class="overworld-banner-wrap" aria-label="Dirceu's Overworld">
+  <div class="overworld-frame">
+    <img
+      src="/images/jrpg/overworld-banner.jpg"
+      alt="16-bit pixel art overworld connecting a red Toronto streetcar stop, a cozy Japanese retro bookstore, winged sandals, and Luke the French bulldog"
+      class="overworld-art"
+    />
+    <div class="overworld-caption-bar">
+      <span class="caption-loc">@dirceu · DIRCEU PEREIRA TIEGS</span>
+      <span class="caption-note" id="banner-quote">“Everything is impermanent. Everyone will die. Nothing matters. Have fun!” — Advice to myself</span>
+    </div>
+  </div>
+</section>
+
+<!-- Two-Column Blog + RPG Command Layout (Real Posts Immediately Above the Fold) -->
+<div class="overworld-layout">
+  <!-- Left RPG Command & Real /now/ Column -->
+  <aside class="overworld-sidebar" aria-label="Navigation and status">
+    <div class="dq-box command-box">
+      <div class="dq-box-head">
+        <span class="pixel-tag">COMMAND</span>
+        <span class="key-hint">↑↓ + ↵</span>
+      </div>
+      <ul class="command-list" id="command-list" role="menu">
+        <li role="none">
+          <a href="#latest-posts" class="cmd-item is-selected" role="menuitem">
+            <span class="cmd-cursor" aria-hidden="true">▶</span>
+            <span>LATEST POSTS</span>
+            <span class="cmd-meta">{{ len $posts }}</span>
+          </a>
+        </li>
+        <li role="none">
+          <a href="/about/" class="cmd-item" role="menuitem">
+            <span class="cmd-cursor" aria-hidden="true">▶</span>
+            <span>WHO?</span>
+            <span class="cmd-meta">RIGHT</span>
+          </a>
+        </li>
+        <li role="none">
+          <a href="/now/" class="cmd-item" role="menuitem">
+            <span class="cmd-cursor" aria-hidden="true">▶</span>
+            <span>NOW</span>
+            <span class="cmd-meta">2026</span>
+          </a>
+        </li>
+        <li role="none">
+          <button type="button" class="cmd-item" role="menuitem" id="cmd-random-quest">
+            <span class="cmd-cursor" aria-hidden="true">▶</span>
+            <span>RANDOM POST</span>
+            <span class="cmd-meta">🎲</span>
+          </button>
+        </li>
+        <li role="none">
+          <button type="button" class="cmd-item" role="menuitem" id="cmd-farmer-oracle">
+            <span class="cmd-cursor" aria-hidden="true">▶</span>
+            <span>RANDOM QUOTE</span>
+            <span class="cmd-meta">📜</span>
+          </button>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Real content pulled directly from content/now.md -->
+    <div class="dq-box now-status-box">
+      <div class="party-row">
+        <img
+          src="/images/jrpg/luke-badge.jpg"
+          alt="16-bit pixel art portrait of Luke the French bulldog"
+          class="luke-portrait"
+          width="58"
+          height="58"
+        />
+        <div>
+          <span class="pixel-tag">NOW STATUS</span>
+          <div class="member-sub">From <a href="/now/">/now/</a></div>
+        </div>
+      </div>
+      {{ with $nowPage }}
+        <div class="now-live-content">
+          {{ .Content }}
+        </div>
+      {{ end }}
+      <div class="sidebar-actions">
+        <button type="button" class="dq-action-btn" id="btn-romero-seal">🏆 PROOF I’M RIGHT</button>
+      </div>
+    </div>
+
+    <!-- Pixel Remaster Shortcuts (from 2024 recommendations post) -->
+    <div class="shortcut-panel">
+      <div class="shortcut-panel-head">
+        <span class="pixel-tag pixel-tag-navy">TIME SAVERS</span>
+        <span class="shortcut-ref">FF Pixel Remaster mode</span>
+      </div>
+      <div class="shortcut-stack">
+        <button type="button" class="boost-btn" id="toggle-4x-exp" aria-pressed="false">⚡ 4× Reader EXP</button>
+        <button type="button" class="boost-btn" id="toggle-no-encounters" aria-pressed="false">🛡️ No Random Encounters</button>
+        <button type="button" class="boost-btn" id="toggle-magick-eyes" aria-pressed="false">✨ Marginalia Notes</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Right Main Blog Feed (Real Posts First!) -->
+  <div class="overworld-feed" id="latest-posts">
+    <div class="feed-header">
+      <div>
+        <span class="pixel-tag pixel-tag-navy">RECENT DISPATCHES</span>
+        <h1>Latest from dirceu.info</h1>
+      </div>
+      <a href="#chronicle" class="all-posts-jump">All {{ len $posts }} posts ↓</a>
+    </div>
+
+    <!-- Optional Marginalia Strip (revealed when toggled) -->
+    <div class="magick-eyes-strip" id="magick-eyes-strip" hidden>
+      <div class="magick-note">
+        <span class="pixel-tag pixel-tag-gold">FROM 2024 RECOMMENDATIONS</span>
+        <p>“<strong>Tifa is the best</strong>, and if you disagree you are wrong.” — <a href="/posts/2024-12-30-2024-recommendations/">2024 recommendations</a></p>
+      </div>
+      <div class="magick-note">
+        <span class="pixel-tag pixel-tag-gold">FROM BLOCKING WEBSITES</span>
+        <p>Every blocked distracting site redirects to a single word: <strong>“now.”</strong> — <a href="/posts/2018-08-27-blocking-websites/">Blocking websites</a></p>
+      </div>
+      <div class="magick-note">
+        <span class="pixel-tag pixel-tag-gold">FROM BREAKING UP WITH SKYRIM</span>
+        <p>Bought Skyrim on PS3, Steam, PS4, and Switch before deleting it to make room for new things. — <a href="/posts/2017-12-19-breaking-up-with-skyrim/">Breaking up with Skyrim</a></p>
+      </div>
+    </div>
+
+    <!-- Real Latest Blog Post Cards (Generated directly from content/posts/) -->
+    <div class="real-posts-stack">
+      {{ range $idx, $post := $latest }}
+        {{ $title := $post.Title }}
+        {{ if not $title }}{{ $title = $post.Plain | htmlUnescape | truncate 70 }}{{ end }}
+        <article class="post-card{{ if eq $idx 0 }} post-card-lead{{ end }}">
+          <div class="post-card-meta">
+            <time datetime="{{ $post.Date.Format "2006-01-02" }}">{{ $post.Date.Format "Jan 2, 2006" }}</time>
+            <span>·</span>
+            <span>{{ if gt $post.ReadingTime 0 }}{{ $post.ReadingTime }}{{ else }}1{{ end }} min read</span>
+            {{ if eq $idx 0 }}<span class="latest-badge">LATEST</span>{{ end }}
+          </div>
+          <h2 class="post-card-title">
+            <a href="{{ $post.RelPermalink }}">{{ $title }}</a>
+          </h2>
+          <p class="post-card-excerpt">{{ $post.Plain | htmlUnescape | truncate 220 }}</p>
+          <a href="{{ $post.RelPermalink }}" class="post-read-more">▶ Read full post</a>
+        </article>
+      {{ end }}
+    </div>
+  </div>
+</div>
+
+<!-- Reading for Mood Spellbook (Directly from 2018-08-23-reading-for-mood-vs-reading-to-learn.md) -->
+<section class="mood-section quirky-widget" aria-labelledby="mood-heading">
+  <div class="section-header">
+    <div>
+      <span class="pixel-tag pixel-tag-navy">SPELLBOOK</span>
+      <h2 id="mood-heading">Reading for Mood vs. Reading to Learn</h2>
+    </div>
+    <p class="section-desc">Real re-read picks from <a href="/posts/2018-08-23-reading-for-mood-vs-reading-to-learn/">my 2018 post</a>:</p>
+  </div>
+
+  <div class="spell-tabs" role="tablist" aria-label="Mood spells">
+    <button type="button" class="spell-tab is-active" role="tab" aria-selected="true" data-spell="write">✍️ Feel like writing</button>
+    <button type="button" class="spell-tab" role="tab" aria-selected="false" data-spell="hack">💻 Feel like hacking</button>
+    <button type="button" class="spell-tab" role="tab" aria-selected="false" data-spell="desires">🪶 Reduce desires</button>
+    <button type="button" class="spell-tab" role="tab" aria-selected="false" data-spell="calm">🌊 Calm &amp; relaxed</button>
+    <button type="button" class="spell-tab" role="tab" aria-selected="false" data-spell="silly">🎮 Chill &amp; silly</button>
+  </div>
+
+  <div class="spell-result" id="spell-result" role="tabpanel">
+    <div class="spell-book-meta">
+      <span class="spell-tome">📖 Re-read pick: <strong><em>On Writing</em> (Stephen King), <em>2k to 10k</em> (Rachel Aaron)</strong></span>
+      <p class="spell-blurb">“Usually, I don’t need much: just 5–15 minutes reading or skimming a book with highlighted content is enough to change my mood and disposition.”</p>
+    </div>
+    <div class="spell-posts">
+      <a href="/posts/2018-08-23-reading-for-mood-vs-reading-to-learn/" class="spell-post-link">▶ Reading for mood vs reading to learn</a>
+      <a href="/posts/2017-12-22-improving-my-journaling-habit/" class="spell-post-link">▶ Improving my journaling habit</a>
+    </div>
+  </div>
+</section>
+
+<!-- Complete Blog Archive (All 83 Real Posts, Zero Blank Titles) -->
+<section class="chronicle-section" id="chronicle" aria-labelledby="chronicle-heading">
+  <div class="chronicle-header">
+    <div>
+      <span class="pixel-tag pixel-tag-navy">FULL ARCHIVE</span>
+      <h2 id="chronicle-heading">All Posts ({{ len $posts }})</h2>
+    </div>
+    <div class="chronicle-controls">
+      <label class="sr-only" for="quest-search">Filter posts by title</label>
+      <input type="search" id="quest-search" class="quest-search" placeholder="Filter {{ len $posts }} posts..." autocomplete="off" />
+    </div>
+  </div>
+
+  <div class="era-filters" role="group" aria-label="Filter by era">
+    <button type="button" class="era-btn is-active" data-era="all">All</button>
+    <button type="button" class="era-btn" data-era="recent">2024–2025</button>
+    <button type="button" class="era-btn" data-era="2018">2018</button>
+    <button type="button" class="era-btn" data-era="2017">2017</button>
+    <button type="button" class="era-btn" data-era="classic">2007–2015</button>
+  </div>
+
+  <ol class="chronicle-list" id="chronicle-list">
+    {{ range $posts }}
+      {{ $y := .Date.Format "2006" }}
+      {{ $era := "classic" }}
+      {{ if or (eq $y "2024") (eq $y "2025") (eq $y "2026") }}{{ $era = "recent" }}
+      {{ else if eq $y "2018" }}{{ $era = "2018" }}
+      {{ else if eq $y "2017" }}{{ $era = "2017" }}
+      {{ end }}
+      {{ $displayTitle := .Title }}
+      {{ if not $displayTitle }}{{ $displayTitle = .Plain | htmlUnescape | truncate 72 }}{{ end }}
+      {{ if not $displayTitle }}{{ $displayTitle = .File.ContentBaseName }}{{ end }}
+      <li class="chronicle-item" data-era="{{ $era }}" data-title="{{ lower $displayTitle }}">
+        <a href="{{ .RelPermalink }}" class="chronicle-link">
+          <span class="chronicle-arrow" aria-hidden="true">▶</span>
+          <time class="chronicle-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+          <span class="chronicle-title">{{ $displayTitle }}</span>
+          <span class="chronicle-turns">{{ if gt .ReadingTime 0 }}{{ .ReadingTime }}{{ else }}1{{ end }} min</span>
+        </a>
+      </li>
+    {{ end }}
+  </ol>
+  <p class="empty-search-msg" id="empty-search-msg" hidden>No posts match that filter. Try clearing the search box.</p>
+</section>
+{{ end }}

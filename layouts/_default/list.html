@@ -1,0 +1,28 @@
+{{ define "main" }}
+<section class="chronicle-section">
+  <div class="article-breadcrumb">
+    <a href="/" class="back-link">◀ Back to Overworld</a>
+  </div>
+  <div class="chronicle-header">
+    <div>
+      <span class="pixel-tag pixel-tag-navy">ARCHIVE</span>
+      <h1>{{ .Title }}</h1>
+    </div>
+  </div>
+  <ol class="chronicle-list">
+    {{ range .Pages }}
+      {{ $displayTitle := .Title }}
+      {{ if not $displayTitle }}{{ $displayTitle = .Plain | truncate 72 }}{{ end }}
+      {{ if not $displayTitle }}{{ $displayTitle = .File.ContentBaseName }}{{ end }}
+      <li class="chronicle-item">
+        <a href="{{ .RelPermalink }}" class="chronicle-link">
+          <span class="chronicle-arrow" aria-hidden="true">▶</span>
+          <time class="chronicle-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
+          <span class="chronicle-title">{{ $displayTitle }}</span>
+          <span class="chronicle-turns">{{ if gt .ReadingTime 0 }}{{ .ReadingTime }}{{ else }}1{{ end }} min</span>
+        </a>
+      </li>
+    {{ end }}
+  </ol>
+</section>
+{{ end }}
