@@ -370,7 +370,7 @@
       <link>https://dirceu.info/posts/2017-11-03-taxonomy-of-bugs/</link>
       <pubDate>Fri, 03 Nov 2017 00:00:00 +0000</pubDate>
       <guid>https://dirceu.info/posts/2017-11-03-taxonomy-of-bugs/</guid>
-      <description>&lt;!-- raw HTML omitted --&gt;</description>
+      <description>&lt;p&gt;&lt;a href=&#34;https://www.youtube.com/watch?v=mE49u3hK2js&#34;&gt;Watch Taxonomy of bugs on YouTube&lt;/a&gt;&lt;/p&gt;</description>
     </item>
     <item>
       <title></title>
@@ -433,7 +433,7 @@
       <link>https://dirceu.info/about/</link>
       <pubDate>Fri, 18 Jul 2014 00:00:00 +0000</pubDate>
       <guid>https://dirceu.info/about/</guid>
-      <description>&lt;p&gt;Hi! My name is Dirceu Pereira Tiegs.&lt;/p&gt;&#xA;&lt;p&gt;The only thing you should know about me is that &lt;em&gt;I am right&lt;/em&gt;:&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://dirceu.info/images/romero.jpg&#34; alt=&#34;&#34;&gt;&lt;/p&gt;</description>
+      <description>&lt;p&gt;Hi! My name is Dirceu Pereira Tiegs.&lt;/p&gt;&#xA;&lt;p&gt;The only thing you should know about me is that &lt;em&gt;I am right&lt;/em&gt;:&lt;/p&gt;&#xA;&lt;p&gt;&lt;img src=&#34;https://dirceu.info/images/romero.jpg&#34; alt=&#34;John Romero replying to @dirceu with “you’re right”&#34;&gt;&lt;/p&gt;&#xA;&lt;h3 id=&#34;since-youre-still-here&#34;&gt;Since you’re still here&lt;/h3&gt;&#xA;&lt;p&gt;I’m Brazilian and Canadian. I live in Toronto and work on Sidekick at Shopify, where I’m an engineering manager.&lt;/p&gt;&#xA;&lt;p&gt;In 2008 I &lt;a href=&#34;https://dirceu.info/posts/2008-10-16-creating-rss-feeds-with-rssifier/&#34;&gt;wrote a little Ruby library&lt;/a&gt; so my computer could fetch my favourite webcomics for me. These days I work on AI agents. I’m still very interested in what my computer can get done while I’m off reading something funny.&lt;/p&gt;</description>
     </item>
     <item>
       <title>Hello Florianópolis</title>
@@ -597,11 +597,11 @@
       <description>&lt;p&gt;A PyConBrasil III reúne usuários e interessados na linguagem Python para alguns dias de palestras, treinamentos e confraternização. Este é um evento itinerante - já esteve em Campinas, Brasília e esse ano foi em Joinville / SC (poucas horas aqui de casa), nos dias 30 e 31 de agosto e 1o de setembro.&lt;/p&gt;&#xA;&lt;p&gt;Um dia antes do começo do evento, dia 29/30, tivemos uma assembléia da Associação Python Brasil destinada a eleição da nova diretoria e de partes do conselho fiscal e do conselho deliberativo. Infelizmente, por causa do mau tempo e consequente fechamento dos aeroportos de Joinville e Curitiba, relativamente poucas pessoas estiveram presentes. Aliás, fui eleito por unanimida&amp;hellip; OK, OK, por W.O., não tinha concorrência, para membro do conselho fiscal. Me disponibilizei como voluntário e espero poder ajudar no que for possível.&lt;/p&gt;</description>
     </item>
     <item>
-      <title>PyConBrasil 3 - Introdu&amp;ccedil;&amp;atilde;o ao Grok</title>
+      <title>PyConBrasil 3 - Introdução ao Grok</title>
       <link>https://dirceu.info/posts/2007-08-31-pyconbrasil-3-introducao-ao-grok/</link>
       <pubDate>Fri, 31 Aug 2007 00:00:00 +0000</pubDate>
       <guid>https://dirceu.info/posts/2007-08-31-pyconbrasil-3-introducao-ao-grok/</guid>
-      <description>&lt;!-- raw HTML omitted --&gt;</description>
+      <description>&lt;p&gt;&lt;a href=&#34;https://www.slideshare.net/dirceutiegs/introduco-ao-grok-pyconbrasil-3&#34;&gt;Introdução ao Grok — PyConBrasil 3&lt;/a&gt;&lt;/p&gt;&#xA;&lt;p&gt;Palestra apresentada por mim na III PyConBrasil, em Joinville/SC, no dia 30/08/2007.&lt;/p&gt;</description>
     </item>
   </channel>
 </rss>
