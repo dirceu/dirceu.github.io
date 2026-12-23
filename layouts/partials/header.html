@@ -1,0 +1,59 @@
+{{- $posts := where site.RegularPages "Section" "posts" -}}
+<header class="top sheet {{ if not .IsHome }}compact{{ end }}">
+  {{- if .IsHome }}
+  <div class="dateline small">
+    <span>Toronto, Canada</span>
+    <span>A personal blog by <b>{{ site.Params.name }}</b></span>
+    <span>Est. {{ (index (last 1 $posts) 0).Date.Year }}</span>
+  </div>
+  {{- end }}
+  <div class="mast">
+    <a class="cut editor" id="editor" href="/posts/2017-11-22-advice-to-myself/" title="Luke’s advice column" aria-label="Luke’s advice column"></a>
+    <a class="name" href="/">The Dirceu Gazette</a>
+    <a class="stamp" href="/about/" title="See the original reply" aria-label="John Romero’s reply to Dirceu">
+      <svg viewBox="0 0 112 112" aria-hidden="true">
+        <circle cx="56" cy="56" r="53" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="56" cy="56" r="49.5" fill="none" stroke="currentColor"/>
+        <path id="seal-top" d="M16 57a40 40 0 1 1 80 0" fill="none"/>
+        <path id="seal-base" d="M12 54a44 44 0 1 0 88 0" fill="none"/>
+        <text><textPath href="#seal-top" startOffset="50%">JOHN ROMERO</textPath></text>
+        <text><textPath href="#seal-base" startOffset="50%">@DIRCEU</textPath></text>
+        <path stroke="currentColor" d="M27 33h58M27 79h58"/>
+        <text x="56" y="53" class="verdict">YOU’RE</text>
+        <text x="56" y="73" class="verdict">RIGHT</text>
+        <text x="16" y="60">★</text><text x="96" y="60">★</text>
+      </svg>
+    </a>
+  </div>
+  <div class="bar">
+    <span class="folio small">No. {{ printf "%03d" (len $posts) }}</span>
+    <nav class="links" aria-label="Main">
+      <a href="/" {{ if .IsHome }}aria-current="page"{{ end }}>Front page</a>
+      <a href="/posts/" {{ if eq .Section "posts" }}aria-current="page"{{ end }}>Archive</a>
+      {{- range site.Menus.main }}
+        <a href="{{ .URL }}" {{ if eq .URL $.RelPermalink }}aria-current="page"{{ end }}>{{ .Name }}</a>
+      {{- end }}
+      <button hidden id="random">Random post</button>
+    </nav>
+    <div class="tools">
+      <a href="/index.xml" aria-label="RSS feed" title="RSS feed"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><circle cx="4.5" cy="19.5" r="1.25"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17"/></svg></a>
+      <button id="theme" hidden aria-label="Night edition" title="Night edition"><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 1 1 0 16Z"/></svg></button>
+    </div>
+  </div>
+  {{- $urls := slice }}
+  {{- range $posts }}{{ $urls = $urls | append .RelPermalink }}{{ end }}
+  <script type="application/json" id="destinations">{{ $urls }}</script>
+</header>
+{{- with site.GetPage "/posts/2017-11-22-advice-to-myself" }}
+<dialog closedby="any" aria-labelledby="advice">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <div class="cut editor"></div>
+  <h2 id="advice">Luke’s advice column</h2>
+  <div class="small">From “{{ .Title }}” · {{ .Date.Format "2006" }}</div>
+  {{- range findRE "(?s)<li>.*?</li>" .Content }}
+    <blockquote hidden>{{ . | plainify | htmlUnescape }}</blockquote>
+  {{- end }}
+  <button class="read" id="next">Another clipping ↻</button>
+  <a href="{{ .RelPermalink }}">Read the original →</a>
+</dialog>
+{{- end }}

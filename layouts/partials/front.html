@@ -1,0 +1,53 @@
+{{- $posts := . -}}
+<div class="sheet">
+  {{- with index $posts 0 }}
+  <section class="lead">
+    <div>
+      <div class="kicker small"><strong>Latest post</strong><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time> · {{ .ReadingTime }} min read</div>
+      <h1{{ if gt (len .Title) 18 }} class="long"{{ end }}><a href="{{ .RelPermalink }}">{{ replace (.Title | htmlEscape) " with " " <em>with</em> " | safeHTML }}</a></h1>
+      {{- $copy := .Summary | plainify | htmlUnescape | truncate 170 }}
+      {{- if eq .File.ContentBaseName "2025-05-02-learning-with-llms" }}
+        {{- with findRE "<p>Lately, .*?</p>" .Content 1 }}{{ $copy = index . 0 | plainify | htmlUnescape }}{{ end }}
+      {{- end }}
+      <p>{{ $copy }}</p>
+      <a href="{{ .RelPermalink }}" class="read">Read the story <span>⟶</span></a>
+    </div>
+    <a class="engraving" href="{{ .RelPermalink }}" tabindex="-1" aria-label="{{ .Title }}">
+      <img fetchpriority="high" src="/gazette/eye.webp" width="1659" height="948" alt="A one-eyed computer with mechanical arms reads an enormous book.">
+    </a>
+  </section>
+  {{- end }}
+  <section class="more">
+    <div class="section-title">
+      <h2>More stories</h2>
+      <a href="/posts/">All {{ len $posts }} posts →</a>
+    </div>
+    <div class="columns">
+      {{- $cuts := dict "2025-04-24-my-ai-setup" "robot" "2024-12-30-2024-recommendations" "books" "2018-11-05-make-harmful-habits-harder-to-do" "donut" "2017-12-18-i-love-long-bus-rides" "bus" "2017-12-19-breaking-up-with-skyrim" "heart" }}
+      {{- range first 3 (after 1 $posts) }}
+      <a href="{{ .RelPermalink }}">
+        {{- with index $cuts .File.ContentBaseName }}<span class="cut {{ . }}"></span>{{ end }}
+        <time class="small" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+        <h3>{{ .Title }}</h3>
+      </a>
+      {{- end }}
+    </div>
+  </section>
+  <section class="vault">
+    <div class="section-title"><h2>From the archives</h2></div>
+    <div class="pair">
+      {{- range slice "2017-12-18-i-love-long-bus-rides" "2017-12-19-breaking-up-with-skyrim" }}
+        {{- with site.GetPage (print "/posts/" .) }}
+        <a href="{{ .RelPermalink }}">
+          <span class="cut {{ index $cuts .File.ContentBaseName }}"></span>
+          <div>
+            <time class="small" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time>
+            <h3>{{ .Title }}</h3>
+            {{- range findRE "<p>(Recently|I started).*?</p>" .Content 1 }}<p>{{ . | plainify | htmlUnescape | truncate 124 }}</p>{{ end }}
+          </div>
+        </a>
+        {{- end }}
+      {{- end }}
+    </div>
+  </section>
+</div>

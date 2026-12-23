@@ -1,0 +1,9 @@
+{{- /* Some old quotes and image posts only have a date. */ -}}
+{{- if .Title -}}
+  {{ .Title | htmlUnescape }}
+{{- else if .File -}}
+  {{- $slug := replaceRE "^\\d{4}-\\d\\d-\\d\\d-" "" .File.ContentBaseName -}}
+  {{- if findRE "^\\d" $slug -}}Quote from {{ .Date.Format "Jan 2, 2006" }}{{- else -}}{{ humanize $slug }}{{- end -}}
+{{- else -}}
+  {{ site.Title }}
+{{- end -}}

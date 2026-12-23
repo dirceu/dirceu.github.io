@@ -25,5 +25,6 @@ ignoreLogs = ['warning-goldmark-raw-html']
   # threads = '@dirceut'
   # bluesky = 'dirceu.bsky.social'
   rss = true
-  avatar = 'dirceutiegs@gmail.com'
+  description = 'The Dirceu Gazette, a personal blog by Dirceu Pereira Tiegs.'
+  images = ["/gazette/eye.webp"]
   name = 'Dirceu Pereira Tiegs'

@@ -1,424 +1,151 @@
 <!doctype html>
-
-
-
-
-
-
-
-<html
-  class="not-ready lg:text-base"
-  style="--bg:#faf8f1"
-  lang="en-us"
-  dir="ltr"
-><head>
-  <meta charset="utf-8" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1, shrink-to-fit=no"
-  />
-
-  
-  <title>Posts-@dirceu</title>
-
-  
-  <meta name="theme-color" />
-
-  
-  <meta
-    name="description"
-    content="A personal blog"
-  />
-  <meta name="author" content="Dirceu Pereira Tiegs" /><link rel="preload stylesheet" as="style" href="https://dirceu.info/main.min.css" />
-
-  
-  <link rel="preload" as="image" href="https://dirceu.info/theme.png" />
-
-  <link rel="preload" as="image" href="https://www.gravatar.com/avatar/ea03ba48f7041d9bf675a067806d9d76?s=160&amp;d=identicon" />
-
-  <link rel="preload" as="image" href="https://dirceu.info/twitter.svg" /><link rel="preload" as="image" href="https://dirceu.info/github.svg" /><link rel="preload" as="image" href="https://dirceu.info/linkedin.svg" /><link rel="preload" as="image" href="https://dirceu.info/rss.svg" />
-
-  
-
-  
-  <link
-    rel="icon"
-    href="https://dirceu.info/favicon.ico"
-  />
-  <link
-    rel="apple-touch-icon"
-    href="https://dirceu.info/apple-touch-icon.png"
-  />
-
-  <meta name="generator" content="Hugo 0.158.0">
+<html lang="en-us">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Posts · The Dirceu Gazette</title>
+  <meta name="author" content="Dirceu Pereira Tiegs">
+  <meta name="description" content="The Dirceu Gazette, a personal blog by Dirceu Pereira Tiegs.">
+  <link rel="canonical" href="https://dirceu.info/posts/">
+  <link rel="alternate" type="application/rss+xml" href="/index.xml" title="@dirceu">
+  <link rel="icon" href="/gazette/icon.svg" type="image/svg+xml"><meta name="generator" content="Hugo 0.158.0">
   <meta itemprop="name" content="Posts">
+  <meta itemprop="description" content="The Dirceu Gazette, a personal blog by Dirceu Pereira Tiegs.">
   <meta itemprop="datePublished" content="2025-05-02T00:00:00+00:00">
-  <meta itemprop="dateModified" content="2025-05-02T00:00:00+00:00"><meta property="og:url" content="https://dirceu.info/posts/">
+  <meta itemprop="dateModified" content="2025-05-02T00:00:00+00:00">
+  <meta itemprop="image" content="https://dirceu.info/gazette/eye.webp"><meta property="og:url" content="https://dirceu.info/posts/">
   <meta property="og:site_name" content="@dirceu">
   <meta property="og:title" content="Posts">
+  <meta property="og:description" content="The Dirceu Gazette, a personal blog by Dirceu Pereira Tiegs.">
   <meta property="og:locale" content="en_us">
   <meta property="og:type" content="website">
+    <meta property="og:image" content="https://dirceu.info/gazette/eye.webp">
 
-  <meta name="twitter:card" content="summary">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://dirceu.info/gazette/eye.webp">
   <meta name="twitter:title" content="Posts">
-<link
-    rel="alternate"
-    type="application/rss&#43;xml"
-    href="https://dirceu.info/posts/index.xml"
-    title="@dirceu"
-  />
-  <link rel="canonical" href="https://dirceu.info/posts/" />
-</head>
-<body
-    class="bg-(--bg) text-black antialiased duration-200 ease-out [-webkit-tap-highlight-color:transparent] dark:text-white"
-  ><header
-  class="mx-auto flex h-[4.5rem] max-w-(--w) px-8 whitespace-nowrap lg:justify-center"
->
-  <div class="relative z-50 flex items-center ltr:mr-auto rtl:ml-auto">
-    <a
-      class="-translate-y-[1px] text-2xl font-medium"
-      href="https://dirceu.info/"
-      >@dirceu</a
-    >
-    <div
-      class="btn-dark text-[0px] ltr:ml-4 rtl:mr-4 h-6 w-6 shrink-0 cursor-pointer [background:url(./theme.png)_left_center/_auto_theme('spacing.6')_no-repeat] [transition:_background-position_0.4s_steps(5)] dark:[background-position:right]"
-      role="button"
-      aria-label="Dark"
-    ></div>
-  </div>
-
-  <div
-    class="btn-menu relative z-50 flex h-[4.5rem] w-[5rem] shrink-0 cursor-pointer flex-col items-center justify-center gap-2.5 lg:hidden ltr:-mr-8 rtl:-ml-8"
-    role="button"
-    aria-label="Menu"
-  ></div>
+  <meta name="twitter:description" content="The Dirceu Gazette, a personal blog by Dirceu Pereira Tiegs.">
 
   <script>
-    
-    const htmlClass = document.documentElement.classList;
-    setTimeout(() => {
-      htmlClass.remove('not-ready');
-    }, 10);
-
-    
-    const btnMenu = document.querySelector('.btn-menu');
-    btnMenu.addEventListener('click', () => {
-      htmlClass.toggle('open');
-    });
-
-    
-    const metaTheme = document.querySelector('meta[name="theme-color"]');
-    const lightBg = '#faf8f1'.replace(/"/g, '');
-    const setDark = (isDark) => {
-      metaTheme.setAttribute('content', isDark ? '#000' : lightBg);
-      htmlClass[isDark ? 'add' : 'remove']('dark');
-      localStorage.setItem('dark', isDark);
-    };
-
-    
-    const darkScheme = window.matchMedia('(prefers-color-scheme: dark)');
-    if (htmlClass.contains('dark')) {
-      setDark(true);
-    } else {
-      const darkVal = localStorage.getItem('dark');
-      setDark(darkVal ? darkVal === 'true' : darkScheme.matches);
-    }
-
-    
-    darkScheme.addEventListener('change', (event) => {
-      setDark(event.matches);
-    });
-
-    
-    const btnDark = document.querySelector('.btn-dark');
-    btnDark.addEventListener('click', () => {
-      setDark(localStorage.getItem('dark') !== 'true');
-    });
+    try { document.documentElement.classList.toggle('dark', localStorage.getItem('dark') === 'true'); } catch {}
   </script>
-
-  <div
-    class="nav-wrapper fixed inset-x-0 top-full z-40 flex h-full flex-col justify-center bg-(--bg) pb-16 duration-200 select-none lg:static lg:h-auto lg:flex-row lg:bg-transparent! lg:pb-0 lg:transition-none"
-  ><nav
-      class="lg:ml-12 lg:flex lg:flex-row lg:items-center lg:space-x-10 rtl:space-x-reverse"
-    ><a
-        class="block text-center text-xl leading-[5rem] lg:text-base lg:font-normal"
-        href="/about/"
-        >Who?</a
-      ><a
-        class="block text-center text-xl leading-[5rem] lg:text-base lg:font-normal"
-        href="/now/"
-        >Now</a
-      ></nav><nav
-      class="mt-12 flex justify-center space-x-10 lg:mt-0 lg:items-center ltr:lg:ml-14 rtl:space-x-reverse rtl:lg:mr-14 dark:invert"
-    >
-      <a
-        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-        style="--url: url(./twitter.svg)"
-        href="https://twitter.com/dirceu"
-        target="_blank"
-        rel="me"
-      >twitter</a>
-      <a
-        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-        style="--url: url(./github.svg)"
-        href="https://github.com/dirceu"
-        target="_blank"
-        rel="me"
-      >github</a>
-      <a
-        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-        style="--url: url(./linkedin.svg)"
-        href="https://linkedin.com/in/dirceu"
-        target="_blank"
-        rel="me"
-      >linkedin</a>
-      <a
-        class="h-7 w-7 text-[0px] [background:var(--url)_center_center/cover_no-repeat] lg:h-6 lg:w-6"
-        style="--url: url(./rss.svg)"
-        href="https://dirceu.info/index.xml"
-        target="_blank"
-        rel="alternate"
-      >rss</a>
-    </nav>
+  <link rel="stylesheet" href="/gazette.min.css">
+  <script defer src="/gazette.min.js"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Skip to content</a>
+  <header class="top sheet compact">
+  <div class="mast">
+    <a class="cut editor" id="editor" href="/posts/2017-11-22-advice-to-myself/" title="Luke’s advice column" aria-label="Luke’s advice column"></a>
+    <a class="name" href="/">The Dirceu Gazette</a>
+    <a class="stamp" href="/about/" title="See the original reply" aria-label="John Romero’s reply to Dirceu">
+      <svg viewBox="0 0 112 112" aria-hidden="true">
+        <circle cx="56" cy="56" r="53" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="56" cy="56" r="49.5" fill="none" stroke="currentColor"/>
+        <path id="seal-top" d="M16 57a40 40 0 1 1 80 0" fill="none"/>
+        <path id="seal-base" d="M12 54a44 44 0 1 0 88 0" fill="none"/>
+        <text><textPath href="#seal-top" startOffset="50%">JOHN ROMERO</textPath></text>
+        <text><textPath href="#seal-base" startOffset="50%">@DIRCEU</textPath></text>
+        <path stroke="currentColor" d="M27 33h58M27 79h58"/>
+        <text x="56" y="53" class="verdict">YOU’RE</text>
+        <text x="56" y="73" class="verdict">RIGHT</text>
+        <text x="16" y="60">★</text><text x="96" y="60">★</text>
+      </svg>
+    </a>
   </div>
+  <div class="bar">
+    <span class="folio small">No. 083</span>
+    <nav class="links" aria-label="Main">
+      <a href="/" >Front page</a>
+      <a href="/posts/" aria-current="page">Archive</a>
+        <a href="/about/" >Who?</a>
+        <a href="/now/" >Now</a>
+      <button hidden id="random">Random post</button>
+    </nav>
+    <div class="tools">
+      <a href="/index.xml" aria-label="RSS feed" title="RSS feed"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><circle cx="4.5" cy="19.5" r="1.25"/><path d="M3 11a10 10 0 0 1 10 10M3 4a17 17 0 0 1 17 17"/></svg></a>
+      <button id="theme" hidden aria-label="Night edition" title="Night edition"><svg width="19" height="19" viewBox="0 0 20 20" fill="currentColor"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 2a8 8 0 1 1 0 16Z"/></svg></button>
+    </div>
+  </div>
+  <script type="application/json" id="destinations">["/posts/2025-05-02-learning-with-llms/","/posts/2025-04-24-my-ai-setup/","/posts/2024-12-30-2024-recommendations/","/posts/2018-11-05-make-harmful-habits-harder-to-do/","/posts/2018-10-28-the-floor-is-lava/","/posts/2018-10-26-help-me-help-you/","/posts/2018-10-24-unblock-yourself/","/posts/2018-10-22-planning-is-more-important-than-having-plans/","/posts/2018-10-20-am-i-having-fun/","/posts/2018-10-18-missed-a-day-dont-overreact/","/posts/2018-10-16-what-if-im-wrong/","/posts/2018-10-14-whats-the-next-step/","/posts/2018-08-27-blocking-websites/","/posts/2018-08-27-minimalism-and-games/","/posts/2018-08-25-auth0-architecture/","/posts/2018-08-25-minimalism-and-to-do-lists/","/posts/2018-08-24-mobile-minimalism/","/posts/2018-08-23-reading-for-mood-vs-reading-to-learn/","/posts/2018-08-22-reading-devices/","/posts/2018-08-21-number-of-finished-books-is-a-vanity-metric/","/posts/2018-03-25-silly-things/","/posts/2018-03-20-control/","/posts/2017-12-29-summer-sleep-deprivation/","/posts/2017-12-22-improving-my-journaling-habit/","/posts/2017-12-19-breaking-up-with-skyrim/","/posts/2017-12-18-i-love-long-bus-rides/","/posts/2017-12-17-resting-is-part-of-the-job/","/posts/2017-12-16-two-good-things/","/posts/2017-12-15-5-bullet-friday-dec-15th-2017/","/posts/2017-11-30-adventures-in-burnout-one-physicians-story/","/posts/2017-11-29-blank-slate/","/posts/2017-11-26-travel-light/","/posts/2017-11-25-improving-my-mood/","/posts/2017-11-24-319-2/","/posts/2017-11-24-answers-questions/","/posts/2017-11-22-advice-to-myself/","/posts/2017-11-21-defining-the-problem/","/posts/2017-11-19-special/","/posts/2017-11-18-298-2/","/posts/2017-11-18-wanting-more/","/posts/2017-11-16-you-just-have-to-keep-moving-forward/","/posts/2017-11-15-firefly/","/posts/2017-11-15-keeping-momentum/","/posts/2017-11-12-sense-of-self/","/posts/2017-11-11-consumption-output/","/posts/2017-11-10-creative-output/","/posts/2017-11-09-i-have-a-tattoo-now/","/posts/2017-11-09-i-made-something-in-audio-form/","/posts/2017-11-08-podcasts/","/posts/2017-11-07-random-quotes/","/posts/2017-11-05-248-2/","/posts/2017-11-03-taxonomy-of-bugs/","/posts/2017-04-15-success/","/posts/2017-04-13-fear-based-feelings/","/posts/2017-03-26-desire/","/posts/2017-03-22-experiments/","/posts/2017-03-19-groundlessness/","/posts/2015-08-15-on-final-things/","/posts/2015-07-10-perspective/","/posts/2014-06-22-hello-floripa/","/posts/2009-11-03-installing-raindrop-on-mac-os-x/","/posts/2009-10-10-mini-review-erlang-programming/","/posts/2009-10-09-dealing-with-distractions/","/posts/2009-08-10-installing-erlang-yaws-and-erlyweb-on-mac-os-x/","/posts/2009-04-13-im-a-mac-again/","/posts/2009-03-09-usando-emacs/","/posts/2008-11-26-why-you-should-switch-to-git/","/posts/2008-10-16-creating-rss-feeds-with-rssifier/","/posts/2008-10-07-quick-tip-testing-django-send_mail/","/posts/2008-09-03-browsers-gone-wild/","/posts/2008-08-30-usando-o-git-svn/","/posts/2008-08-18-gsoc-summary/","/posts/2008-08-15-gsoc-report-week-12/","/posts/2008-08-09-gsoc-report-week-11/","/posts/2008-08-02-gsoc-report-week-10/","/posts/2008-07-26-gsoc-report-week-9/","/posts/2008-07-18-gsoc-report-week-8/","/posts/2008-06-28-gsoc-report-week-5/","/posts/2008-06-22-gsoc-report-week-4/","/posts/2008-06-16-gsoc-report-week-3/","/posts/2008-05-11-gsoc-application-accepted/","/posts/2007-09-14-pyconbrasil-3/","/posts/2007-08-31-pyconbrasil-3-introducao-ao-grok/"]</script>
 </header>
-<main
-      class="prose prose-neutral dark:prose-invert relative mx-auto min-h-[calc(100vh-9rem)] max-w-(--w) px-8 pt-14 pb-16"
-    >
+<dialog closedby="any" aria-labelledby="advice">
+  <form method="dialog"><button aria-label="Close">×</button></form>
+  <div class="cut editor"></div>
+  <h2 id="advice">Luke’s advice column</h2>
+  <div class="small">From “Advice to myself” · 2017</div>
+    <blockquote hidden>The past doesn’t matter and the future is not here yet. Focus on the present moment.</blockquote>
+    <blockquote hidden>Lower your expectations and be grateful for what is.</blockquote>
+    <blockquote hidden>You can’t make yourself happy; you can only let yourself be happy.</blockquote>
+    <blockquote hidden>Disregard physical posessions. Freedom and health are the most valuable things you can “have”.</blockquote>
+    <blockquote hidden>New information, new games, new books, new gadgets… you already have more than enough to be informed and entertained for years.</blockquote>
+    <blockquote hidden>Eat meat and vegetables. Drink water. Walk. You don’t need much effort to be healthy.</blockquote>
+    <blockquote hidden>Ask yourself: “Have I simplified enough?”</blockquote>
+    <blockquote hidden>Ask yourself: “Does this bring me joy?”</blockquote>
+    <blockquote hidden>Everything is impermanent. Everyone will die. Nothing matters. Have fun!</blockquote>
+  <button class="read" id="next">Another clipping ↻</button>
+  <a href="/posts/2017-11-22-advice-to-myself/">Read the original →</a>
+</dialog>
 
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Installing Raindrop on Mac OS X</h2>
-  <section><p>I&rsquo;m really excited about <a href="http://mozillalabs.com/raindrop">Mozilla Raindrop</a>; it have many cool features <em>and</em> technologies behind it. If you don&rsquo;t know what Raindrop is, take a look at <a href="http://mozillalabs.com/raindrop/2009/10/22/introducing-raindrop/">Introducing Raindrop</a>.</p>
-<p>This is a very short how-to showing how to install Raindrop on a machine running Mac OS X; a more complete guide can be found on <a href="https://wiki.mozilla.org/Raindrop/Install">Mozilla Wiki</a>.</p>
-<p>First, download and install <a href="http://janl.github.com/couchdbx/">CouchDBX</a>. Then create a file called ~/.raindrop containing something like this:</p>
-<!-- raw HTML omitted -->
-<!-- raw HTML omitted -->
-<p>Finally, install Raindrop and it&rsquo;s dependencies:</p>
-<!-- raw HTML omitted -->
-<!-- raw HTML omitted -->
-<p>After the &ldquo;run-raindrop.py&rdquo; command finishes you can access <a href="http://127.0.0.1:5984/raindrop/inflow/index.html">http://127.0.0.1:5984/raindrop/inflow/index.html</a> to see the Raindrop web interface.</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Nov 3, 2009</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2009-11-03-installing-raindrop-on-mac-os-x/"
-    >Installing Raindrop on Mac OS X</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Mini-Review - Erlang Programming</h2>
-  <section><p><a href="http://www.amazon.com/Erlang-Programming-Francesco-Cesarini/dp/0596518188/ref=sr_1_1?ie=UTF8&amp;s=books&amp;qid=1255205652&amp;sr=8-1" title="Erlang Programming">Erlang Programming</a> is probably the best book I&rsquo;ve ever read about a programming language, and is worth reading even if you don&rsquo;t plan to use Erlang.</p>
-<p>The exercises in this book are helping me a lot to learn more about functional programming and recursion; also, it&rsquo;s been a very good experience to use processes and &ldquo;pure&rdquo; functions instead of threading and shared-state.</p>
-<h4 id="book-contents">Book contents</h4>
-<ol>
-<li>Introduction: story, high level overview and cases</li>
-<li>Basic Erlang: data types, shell and patterns matching</li>
-<li>Sequential Erlang: BIFs, conditionals, recursion, libraries and error handling</li>
-<li>Concurrent Programming: process creation and managing, message passing, benchmarks and some theory</li>
-<li>Process Design Patterns: client / server, finite state machines, event managers and handlers</li>
-<li>Process Error Handling: process linking, exit signals, monitors and supervisors</li>
-<li>Records and Macros</li>
-<li>Software Upgrade: hot code swapping</li>
-<li>More Data Types and High-Level Constructs: anonymous functions, list comprehensions, binaries and references</li>
-<li>ETS and Dets Tables</li>
-<li>Distributed Programming in Erlang: communication between erlang nodes</li>
-<li>OTP Behaviours: introduction to generic servers, supervisors and other applications</li>
-<li>Introducing Mnesia</li>
-<li>GUI Programming with wxErlang</li>
-<li>Socket Programming</li>
-<li>Interfacing Erlang with Other Programming Languages</li>
-<li>Trace BIFs, the dbg Tracer, and Match Specifications</li>
-<li>Types and Documentation</li>
-<li>EUnit and Test-Driven Development</li>
-<li>Style and Efficiency</li>
-<li>Appendix - Using Erlang: installing erlang, editors and other tools</li>
-</ol>
-<h4 id="the-good">The good</h4>
-<ul>
-<li>The book have a great structure that teaches the language, functional and concurrent / distributed programming with baby steps;</li>
-<li>It&rsquo;s very well written and formatted;</li>
-<li>Exercises! Every programming language book should provide exercises like these - short, well defined and that sometimes challenging.</li>
-</ul>
-<h4 id="the-bad">The bad</h4>
-<ul>
-<li>The EUnit chapter should be in the beginning. It&rsquo;s boring to compile and test things manually in the shell. Of course, you don&rsquo;t need to read it in order, but still.</li>
-</ul>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Oct 10, 2009</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2009-10-10-mini-review-erlang-programming/"
-    >Mini-Review - Erlang Programming</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Dealing with distractions</h2>
-  <section><p>Most developers have trouble with distractions. The 5 minutes you take to check Twitter / Hacker News / Google Reader can quickly become 1 hour, and sometimes you need to <em>force</em> yourself to actually do something. This post lists some techniques I&rsquo;ve been using to get more focused time.</p>
-<h4 id="blocking-websites">Blocking websites</h4>
-<p>I&rsquo;ve been using <a href="http://al3x.net/2009/09/14/my-get-back-to-work-hack.html" title="Alex Payne's Get-Back-To-Work Hack">Alex Payne&rsquo;s &ldquo;Get-Back-To-Work Hack&rdquo;</a> with success for almost two weeks. It&rsquo;s very simple and while I can easily edit /etc/hosts and un-block everything, I don&rsquo;t do it. In fact, I&rsquo;m spending much less time on twitter, email and feeds.</p>
-<h4 id="dont-guess-measure">Don&rsquo;t guess, measure</h4>
-<p>I use the <a href="http://www.rescuetime.com/" title="Rescue Time">Rescue Time</a> daemon to track how I&rsquo;m using my time. It have some pretty cool reports on the web interface and that is helping me a lot to see what distract me most.</p>
-<h4 id="stop-notifications">Stop notifications</h4>
-<p>I&rsquo;ve disabled Growl, changed the clock to analog and now I just keep <a href="https://www.getdropbox.com/referrals/NTI2NDIyMDk" title="Dropbox - Secure backup, sync and sharing made easy">Dropbox</a>, wi-fi status, volume and the clock on the top bar. The digital clock distracts me more than the analog one (since I cannot see the exact time without clicking on it).</p>
-<h4 id="automate-what-you-can">Automate what you can</h4>
-<p>I use <a href="https://www.getdropbox.com/referrals/NTI2NDIyMDk" title="Dropbox - Secure backup, sync and sharing made easy">Dropbox</a> to automatically backup my dotfiles (/etc/apache2, .zsh*, .bash*, .ssh/config, etc), ebooks, pictures and other important files automatically - it&rsquo;s really cool that you can use symlinks instead of copying / pasting.</p>
-<p>I also schedule tasks using <a href="http://culturedcode.com/things/" title="Things - task management on the Mac">Things</a> so I always remember to do repeating tasks and stuff in my calendar.</p>
-<h4 id="dont-use-im">Don&rsquo;t use IM</h4>
-<p>Most of the time I don&rsquo;t use any IM software. I have google talk and skype accounts, but I only use it to talk to my co-workers (when I <strong>really</strong> need it). I think that a good (and short) meeting at the beginning or at the end of the day is way better then staying online all day on google talk, for example.</p>
-<p>This &ldquo;rule&rdquo; have at least two good exceptions: Skype (for pair-programming) and IRC. IRC it&rsquo;s nice because you don&rsquo;t get windows jumping on your face and you can give attention to it when <strong>you</strong> want; also reading the logs is easier than on Skype.</p>
-<p>I&rsquo;m working on a project with a friend and usually we don&rsquo;t work at the same time, so IM don&rsquo;t work well. We&rsquo;re using the <a href="http://coopapp.com/" title="Join the Co-op">Co-op app</a>, a twitter-like application with cool additions like a solo / group agenda to communicate about the project.</p>
-<h4 id="take-breaks">Take breaks</h4>
-<p>When you simply can&rsquo;t work on something, try taking a break <strong>away from keyboard</strong>. Sometimes I feel my concentration going away because I&rsquo;m too tired, so I take a break, drink some water (or tea, caffeine FTW) and just rest for some minutes. Sometimes a &ldquo;power nap&rdquo; is a good idea too, if you don&rsquo;t overdo it.</p>
-<h4 id="additional-links">Additional links</h4>
-<ul>
-<li><a href="http://news.ycombinator.com/item?id=869034" title="Ask HN: How do you concentrate?">Ask HN: How do you concentrate?</a></li>
-<li><a href="http://webr3.org/blog/general/forced-coding/" title="Forced Coding">Forced Coding</a></li>
-<li><a href="http://lifedev.net/2006/09/computer-fast/" title="The 5 Day PM Computer Fast: Why I Got More Done In Less Time">The 5 Day PM Computer Fast: Why I Got More Done In Less Time</a></li>
-<li><a href="http://www.scotthyoung.com/blog/2007/10/18/the-art-of-the-finish-how-to-go-from-busy-to-accomplished/" title="The Art of the Finish: How to Go From Busy to Accomplished">The Art of the Finish: How to Go From Busy to Accomplished</a></li>
-<li><a href="http://calnewport.com/blog/?p=115" title="The Einstein Principle: Accomplish More By Doing Less">The Einstein Principle: Accomplish More By Doing Less</a></li>
-</ul>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Oct 9, 2009</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2009-10-09-dealing-with-distractions/"
-    >Dealing with distractions</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Installing Erlang, Yaws and Erlyweb on Mac OS X</h2>
-  <section><p>This is a short how-to showing how to install <!-- raw HTML omitted -->Erlang<!-- raw HTML omitted -->, <!-- raw HTML omitted -->Yaws<!-- raw HTML omitted --> and <!-- raw HTML omitted -->Erlyweb<!-- raw HTML omitted --> on Mac OS X via <!-- raw HTML omitted -->MacPorts<!-- raw HTML omitted -->.</p>
-<!-- raw HTML omitted -->
-<!-- raw HTML omitted -->
-<!-- raw HTML omitted -->
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Aug 10, 2009</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2009-08-10-installing-erlang-yaws-and-erlyweb-on-mac-os-x/"
-    >Installing Erlang, Yaws and Erlyweb on Mac OS X</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">I&#39;m a Mac (again)</h2>
-  <section><p>Almost three years ago <!-- raw HTML omitted -->my boss<!-- raw HTML omitted --> sent me an iBook G4 to work with. It was an absolutely awesome machine: fast, great battery life, beautiful hardware, beautiful OS. I loved it, but after 1,5 years using it some problems arise.</p>
-<p>First, the battery just died - it just worked when connected to the charger. Second, I work(ed) with Zope and Plone on a daily basis, and things like running the entire <!-- raw HTML omitted -->gocept.zeoraid<!-- raw HTML omitted --> test suite took about 40 minutes. Even PloneTestCase with some functional tests was painfully slow. A Macbook was too expensive for me at that time, but I needed a new laptop.</p>
-<h4 id="linux">Linux</h4>
-<p>Before using that iBook I used Linux for almost 4 years, so I brought an <!-- raw HTML omitted -->inexpensive laptop<!-- raw HTML omitted --> to run Linux. The laptop has an Intel Core 2 Duo 1.66GHz, 2 GB of RAM and 120 GB of disk space - a reasonably good machine, except for the video and the wireless card. It took me almost 6 hours to install Ubuntu on that laptop (which came with <!-- raw HTML omitted -->Satux Linux<!-- raw HTML omitted --> installed by default) and much, <!-- raw HTML omitted -->much<!-- raw HTML omitted --> more time to get everything right.</p>
-<p>I was reasonably happy with that setup, but every now and then I needed to fix something in the OS. One day I decided to buy a <!-- raw HTML omitted -->second monitor<!-- raw HTML omitted -->, and so I did it. Big mistake.</p>
-<h4 id="windows">Windows</h4>
-<p>It seems that the SiS Mirage 3 video card is a Windows fanboy and I couldn&rsquo;t get the new monitor to work with Linux. It worked out of the box with an <!-- raw HTML omitted -->Asus eeePC<!-- raw HTML omitted --> running eeeBuntu, but not on my laptop. Damn it. After that and some other minor annoyances I decided to give Windows Vista a try, following some advice from <!-- raw HTML omitted -->Sidnei<!-- raw HTML omitted -->.</p>
-<p>Windows Vista surprised me. It&rsquo;s a good OS, every piece of hardware on my machine worked without &ldquo;serious&rdquo; configuration. As I can&rsquo;t live without a Unix I installed <!-- raw HTML omitted -->andLinux<!-- raw HTML omitted -->, but it was not enough: using Linux to manipulate a NTFS filesystem is a PITA.</p>
-<h4 id="mac-os-x---again">Mac OS X - Again</h4>
-<p>After so much trouble I realized I was losing time with all these annoyances; then I saved money, did some freelance work on my spare time and <!-- raw HTML omitted -->voila<!-- raw HTML omitted -->: last week I brought a white Macbook.</p>
-<p>I can&rsquo;t tell you how much I&rsquo;m happy with it. It took me less than 1 hour to download and install every application that I need - well, almost all of them, since XCode is really big and the download took almost 2 hours itself.</p>
-<p>One good surprise is XCode / iPhone Simulator. XCode is a very good IDE and it&rsquo;s been a lot of fun to learn Objective-C and how to develop iPhone applications.</p>
-<p>If you need to buy some tool (be it hardware or software), buy the best tool your money can buy. Some programmers hesitate to spend some money on a good chair, on a good editor or on a good computer (like me, before all this) but damn, we spend 8-12 hours a day using these things! Every single thing that can save you time or give you more comfort is worth it.</p>
-<p>I have a profile on <!-- raw HTML omitted -->iUseThis<!-- raw HTML omitted --> that shows the apps that I have on my Mac. If you have any recomendations please leave a comment!</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Apr 13, 2009</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2009-04-13-im-a-mac-again/"
-    >I&#39;m a Mac (again)</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Usando Emacs</h2>
-  <section><p><!-- raw HTML omitted -->Desde que comecei a programar eu pulei de editor para editor (sempre usando com mais frequência o VIm), mas nunca parei para me aprofundar <!-- raw HTML omitted -->de verdade<!-- raw HTML omitted --> no uso de nenhum deles. Alguns meses atrás eu decidi me dedicar a resolver esse problema e desde então tenho usado diariamente o Emacs.</p>
-<p>Por que o Emacs? Pelo mesmo motivo que me levou a aprender Zope e Plone: tem muita gente <!-- raw HTML omitted -->realmente boa<!-- raw HTML omitted --> usando o Emacs, o que significa que algo de bom ele tem. Além disso o Emacs é multiplataforma, o que é importante pra mim, já que pretendo voltar a usar Mac OS X em breve.</p>
-<p>Logo que voltei a estudar o Emacs eu assisti o screencast <!-- raw HTML omitted -->Meet Emacs<!-- raw HTML omitted -->, do <!-- raw HTML omitted -->PeepCode.com<!-- raw HTML omitted --> (altamente recomendado, aliás), o que me ajudou muito. O screencast apresenta os principais comandos, major / minor modes, color modes, eshell, ido-mode, textmate.el, vc-mode (para controle de versão), magit (para usar git) e vários outros recursos interessantes.</p>
-<p>A coisa mais útil do screencast, na verdade, foi apresentar o <!-- raw HTML omitted -->Emacs Starter Kit<!-- raw HTML omitted -->. O ESK é um diretório de configuração para o Emacs (.emacs.d) cheio de major e minor modes muitos úteis e vários <!-- raw HTML omitted -->defaults<!-- raw HTML omitted --> melhorados. Vale a pena testar.</p>
-<p>No github existe uma <!-- raw HTML omitted -->grande variedade de forks<!-- raw HTML omitted --> do Emacs Starter Kit; eu mesmo mantenho meu .emacs.d como um fork desse projeto. O <!-- raw HTML omitted -->meu fork<!-- raw HTML omitted --> adiciona algumas coisas interessantes como o yasnippet (com snippets variados para Python, Ruby e outras linguagens) e o whitespace.el (muito útil pra programar em Python).</p>
-<p>O Emacs é muito flexível. Abrir diversos buffers lado a lado, fazer commits, verificar sintaxe, fazer diffs e funções como a jump-to-symbol do ido-mode sem dúvida me proporcionaram uma maior produtividade. O contraponto disso é que é fácil ficar &ldquo;perdendo tempo&rdquo; personalizando o .emacs.d e brincando com elisp :-).</p>
-<p>No geral estou bastante satisfeito com a minha escolha de editor. Pretendo me aprofundar mais e assim melhorar minha produtividade - afinal de contas um dos requisitos para entrar no estado de &ldquo;<!-- raw HTML omitted -->flow<!-- raw HTML omitted -->&rdquo; é usar bem e intuitivamente as ferramentas que mais usamos.</p>
-<p>No meu <!-- raw HTML omitted -->delicious<!-- raw HTML omitted --> tem alguns links interessantes sobre Emacs: <!-- raw HTML omitted --><a href="http://delicious.com/dirceu/emacs">http://delicious.com/dirceu/emacs</a><!-- raw HTML omitted -->.</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Mar 9, 2009</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2009-03-09-usando-emacs/"
-    >Usando Emacs</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Why you should switch to Git</h2>
-  <section><p>Over the last few months I&rsquo;ve switched from Subversion and Bazaar to Git. I&rsquo;m using Git on a daily basis now and I&rsquo;m much happier with it than I was when using Subversion. In this post I&rsquo;ll try to explain why and provide some useful links.</p>
-<!-- raw HTML omitted -->
-<p>When using Git you don&rsquo;t work on a &ldquo;working copy&rdquo; of the last revision (as you do with Subversion) - using &ldquo;git clone URL&rdquo; you clone the <em>entire repository</em>: all commits, merges, branches, everything.</p>
-<!-- raw HTML omitted -->
-<p>With Git I can clone a remote repository, create branches, try things out and never ever send anything back to the origin repository. I can do pretty much everything without getting permission, without bureaucracy.</p>
-<!-- raw HTML omitted -->
-<p>Also it allows you to make &ldquo;pull requests&rdquo; (a way to poke someone and let them know youíve got some code they may want) and  get your code on the main repository.</p>
-<!-- raw HTML omitted -->
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Nov 26, 2008</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2008-11-26-why-you-should-switch-to-git/"
-    >Why you should switch to Git</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Creating RSS feeds with rssifier</h2>
-  <section><p>Two of my favorite webcomics doesn&rsquo;t have official feeds - <!-- raw HTML omitted -->Malvados<!-- raw HTML omitted --> and <!-- raw HTML omitted -->The Order of The Stick<!-- raw HTML omitted --> (this one actually <em>have</em> a feed, but the images aren&rsquo;t shown in the feed items). I didn&rsquo;t like to visit these sites manually, so I quickly wrote a script (which is now a very simple Ruby lib) to create these feeds for me: <!-- raw HTML omitted -->rssifier<!-- raw HTML omitted -->.</p>
-<p>The lib code is ugly at some points, but it&rsquo;s working for me. Here is an example script (malvados.rb) that uses rssifier to create a feed:</p>
-<!-- raw HTML omitted -->
-<p>(<!-- raw HTML omitted -->Link of the Gist<!-- raw HTML omitted -->).</p>
-<p>And <!-- raw HTML omitted -->this<!-- raw HTML omitted --> is the result; I have a cronjob calling the malvados.rb periodically, so this XML gets updated from time to time.</p>
-<p>Any contributions via�<!-- raw HTML omitted -->github<!-- raw HTML omitted --> are obviously welcome :-).</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Oct 16, 2008</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2008-10-16-creating-rss-feeds-with-rssifier/"
-    >Creating RSS feeds with rssifier</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Quick Tip - Testing Django send_mail</h2>
-  <section><p>I&rsquo;ve been working on a Django project lately and I had the need to send some emails from my application. I was trying to figure out how to write a mocked version of django.core.mail.send_mail when I read about <!-- raw HTML omitted -->django.core.mail.outbox<!-- raw HTML omitted -->, which apparently is a new feature of Django 1.0.</p>
-<p>django.core.mail.outbox is a list of all instances of emails sent with django.core.mail.send_mail that is available only in the testing framework. With it you can do things like these:</p>
-<!-- raw HTML omitted -->
-<p>(<!-- raw HTML omitted -->Link of the Gist<!-- raw HTML omitted -->)</p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Oct 7, 2008</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2008-10-07-quick-tip-testing-django-send_mail/"
-    >Quick Tip - Testing Django send_mail</a
-  >
-</section>
-
-<section class="relative my-10 first-of-type:mt-0 last-of-type:mb-0"><h2 class="my-0!">Browsers gone wild!</h2>
-  <section><p>Dois lançamentos recentes estão deixando o povo que &lsquo;mexe com web&rsquo; agitado: o <!-- raw HTML omitted -->Mozilla Ubiquity<!-- raw HTML omitted --> e o <!-- raw HTML omitted -->Google Chrome<!-- raw HTML omitted -->.</p>
-<!-- raw HTML omitted -->
-<p>Uma das coisas que eu mais achei interessante é a facilidade de manipular conteúdo; vocÍ pode, por exemplo, selecionar um texto qualquer em uma página, abrir o ubiquity e digitar &rsquo;email this to fulano&rsquo; - isso irá abrir uma tela do gmail já com um email parcialmente preenchido para o &lsquo;fulano&rsquo; (que deve estar nos seus contatos).</p>
-<!-- raw HTML omitted -->
-<!-- raw HTML omitted -->
-<p>O Chrome foi desenhado pensando nessa &rsquo;nova web&rsquo;: entre outras coisas, cada aba é um processo. Isso faz com que esse navegador seja mais seguro (uma aba não consegue acessar os dados das outras), mais rápido (uma aba lenta não afeta as outras) e trave menos (se uma aba travar, é só ela que vai travar). A interface é minimalista: a idéia é que o navegador seja &lsquo;invisível&rsquo;, que o usuário só preste atenção no conteúdo que está acessando.</p>
-<p>&ldquo;<!-- raw HTML omitted -->Mas como assim p*rra? O Google e a Mozilla não tinham um &lsquo;caso&rsquo;?<!-- raw HTML omitted -->&rdquo;</p>
-<p>Pois é. Como <!-- raw HTML omitted -->bem disse<!-- raw HTML omitted --> o Sidnei, o Chrome tem tudo pra &lsquo;roubar&rsquo; usuários do Firefox. De qualquer forma, <!-- raw HTML omitted -->a bagaça é open source<!-- raw HTML omitted --> - se a Mozilla quiser pode &lsquo;deitar e rolar&rsquo; com o código do Chrome - inclusive pode aproveitar e começar a usar a <!-- raw HTML omitted -->engine javascript<!-- raw HTML omitted --> do novo browser, que é bem mais rápida que a do Firefox.</p>
-<!-- raw HTML omitted -->
-<p>E vejam que beleza: migrei do OS X de volta pra Linux há menos de uma semana. O jeito é usar o <!-- raw HTML omitted -->VirtualBox<!-- raw HTML omitted -->.</p>
-<p><em>sigh</em></p>
-</section>
-  <time class="text-xs antialiased opacity-60"
-    >Sep 3, 2008</time
-  >
-  <a class="absolute inset-0 text-[0px]" href="https://dirceu.info/posts/2008-09-03-browsers-gone-wild/"
-    >Browsers gone wild!</a
-  >
-</section><nav class="mt-14 flex"><a class="btn not-prose" href="/posts/page/6/"
-    >←Prev Page</a
-  ><a class="btn not-prose ml-auto" href="/posts/page/8/"
-    >Next Page→</a
-  ></nav></main><footer
-  class="mx-auto flex h-[4.5rem] max-w-(--w) items-center px-8 text-xs tracking-wider uppercase opacity-60"
->
-  <a class="link mx-6" href="https://gohugo.io/" rel="noopener" target="_blank"
-    >powered by hugo️️</a
-  >️
-</footer>
+  <main id="main">
+    <section class="archive">
+      <div class="archive-top">
+        <h1>Archive</h1><a href="/posts/">All posts →</a>
+      </div>
+      <ul class="entries">
+        <li><a href="/posts/2009-11-03-installing-raindrop-on-mac-os-x/">
+          <span>Installing Raindrop on Mac OS X</span>
+          <time datetime="2009-11-03">Nov 3, 2009</time>
+        </a></li>
+        <li><a href="/posts/2009-10-10-mini-review-erlang-programming/">
+          <span>Mini-Review - Erlang Programming</span>
+          <time datetime="2009-10-10">Oct 10, 2009</time>
+        </a></li>
+        <li><a href="/posts/2009-10-09-dealing-with-distractions/">
+          <span>Dealing with distractions</span>
+          <time datetime="2009-10-09">Oct 9, 2009</time>
+        </a></li>
+        <li><a href="/posts/2009-08-10-installing-erlang-yaws-and-erlyweb-on-mac-os-x/">
+          <span>Installing Erlang, Yaws and Erlyweb on Mac OS X</span>
+          <time datetime="2009-08-10">Aug 10, 2009</time>
+        </a></li>
+        <li><a href="/posts/2009-04-13-im-a-mac-again/">
+          <span>I&#39;m a Mac (again)</span>
+          <time datetime="2009-04-13">Apr 13, 2009</time>
+        </a></li>
+        <li><a href="/posts/2009-03-09-usando-emacs/">
+          <span>Usando Emacs</span>
+          <time datetime="2009-03-09">Mar 9, 2009</time>
+        </a></li>
+        <li><a href="/posts/2008-11-26-why-you-should-switch-to-git/">
+          <span>Why you should switch to Git</span>
+          <time datetime="2008-11-26">Nov 26, 2008</time>
+        </a></li>
+        <li><a href="/posts/2008-10-16-creating-rss-feeds-with-rssifier/">
+          <span>Creating RSS feeds with rssifier</span>
+          <time datetime="2008-10-16">Oct 16, 2008</time>
+        </a></li>
+        <li><a href="/posts/2008-10-07-quick-tip-testing-django-send_mail/">
+          <span>Quick Tip - Testing Django send_mail</span>
+          <time datetime="2008-10-07">Oct 7, 2008</time>
+        </a></li>
+        <li><a href="/posts/2008-09-03-browsers-gone-wild/">
+          <span>Browsers gone wild!</span>
+          <time datetime="2008-09-03">Sep 3, 2008</time>
+        </a></li>
+      </ul>
+        <nav class="pager" aria-label="Pagination"><a href="/posts/page/6/">← Newer posts</a><a class="older" href="/posts/page/8/">Older posts →</a>
+        </nav>
+    </section>
+</main>
+  <footer class="bottom">
+    <a href="/">© 2026 Dirceu Pereira Tiegs</a>
+    <nav aria-label="Elsewhere">
+      <a rel="me" href="https://github.com/dirceu">GitHub</a>
+      <a rel="me" href="https://twitter.com/dirceu">Twitter</a>
+      <a rel="me" href="https://linkedin.com/in/dirceu">LinkedIn</a>
+      <a rel="alternate" href="/index.xml">RSS</a>
+    </nav>
+  </footer>
 </body>
 </html>
