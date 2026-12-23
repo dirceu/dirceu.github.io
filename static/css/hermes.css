@@ -1247,3 +1247,160 @@ kbd {
     grid-template-columns: 1fr;
   }
 }
+
+/* --- Real Blog Hero Additions & Markdown Tables --- */
+.desk-hero {
+  align-items: start;
+  grid-template-columns: 1.15fr 0.95fr;
+  margin-bottom: 2.2rem;
+}
+
+.desk-headline-link {
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.desk-headline-link:hover {
+  color: var(--sage);
+}
+
+.desk-recent-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin-top: 1.35rem;
+  padding-top: 1.15rem;
+  border-top: 1.5px dashed var(--border);
+}
+
+.desk-recent-card {
+  display: block;
+  padding: 0.72rem 0.92rem;
+  background: var(--sheet);
+  border: 1.5px solid var(--border);
+  border-radius: 6px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: border-color 0.14s ease, transform 0.12s ease;
+}
+
+.desk-recent-card:hover {
+  border-color: var(--sage);
+  transform: translateX(3px);
+  color: var(--ink);
+}
+
+.desk-recent-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.2rem;
+}
+
+.desk-recent-top strong {
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.desk-recent-card:hover .desk-recent-top strong {
+  color: var(--sage);
+}
+
+.desk-recent-top time {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.desk-recent-card p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: var(--ink-muted);
+}
+
+.desk-hero-right {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.desk-now-panel {
+  background: var(--sheet);
+  border: 1.5px solid var(--border-hard);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow-card), var(--shadow-bevel);
+}
+
+.mini-inline-btn {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  background: var(--brass-soft);
+  color: var(--walnut);
+  border: 1px solid var(--walnut);
+  border-radius: 4px;
+  padding: 0.15rem 0.48rem;
+  cursor: pointer;
+}
+
+.desk-now-body {
+  padding: 0.85rem 1rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.desk-now-body ul {
+  list-style: none;
+  margin: 0 0 0.5rem;
+  padding: 0;
+}
+
+.desk-now-body li + li {
+  margin-top: 0.32rem;
+}
+
+.desk-now-body p {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+}
+
+.sheet-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  font-size: 0.92rem;
+  border: 1.5px solid var(--border-hard);
+  background: #fff;
+}
+
+.sheet-prose th {
+  background: var(--walnut);
+  color: #fdfbf6;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  text-align: left;
+  padding: 0.65rem 0.8rem;
+}
+
+.sheet-prose td {
+  padding: 0.6rem 0.8rem;
+  border-top: 1px solid var(--border);
+  vertical-align: top;
+}
+
+.sheet-prose tr:nth-child(even) td {
+  background: var(--sheet);
+}
+
+@media (max-width: 960px) {
+  .desk-hero {
+    grid-template-columns: 1fr;
+  }
+}

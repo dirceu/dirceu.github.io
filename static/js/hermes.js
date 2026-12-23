@@ -16,14 +16,13 @@
   function updateClock() {
     if (!lcdTime) return;
     try {
-      const now = new Date();
       const fmt = new Intl.DateTimeFormat('en-CA', {
         timeZone: 'America/Toronto',
         hour: '2-digit',
         minute: '2-digit',
         hour12: false
       });
-      lcdTime.textContent = fmt.format(now);
+      lcdTime.textContent = fmt.format(new Date());
     } catch (_) {
       const d = new Date();
       lcdTime.textContent = `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
@@ -52,69 +51,73 @@
   const jhanaOverlay = document.getElementById('jhana-overlay');
   const btnGshock = document.getElementById('btn-gshock-now');
   const btnJhanaClose = document.getElementById('btn-jhana-close');
-  function openJhana() {
-    if (jhanaOverlay) jhanaOverlay.hidden = false;
-  }
-  function closeJhana() {
-    if (jhanaOverlay) jhanaOverlay.hidden = true;
-  }
+  function openJhana() { if (jhanaOverlay) jhanaOverlay.hidden = false; }
+  function closeJhana() { if (jhanaOverlay) jhanaOverlay.hidden = true; }
   if (btnGshock) btnGshock.addEventListener('click', openJhana);
   if (btnJhanaClose) btnJhanaClose.addEventListener('click', closeJhana);
 
   // --- John Romero Proof Modal ---
   const romeroModal = document.getElementById('romero-modal');
-  function openRomero() {
-    if (romeroModal) romeroModal.hidden = false;
-  }
+  function openRomero() { if (romeroModal) romeroModal.hidden = false; }
   ['hero-romero-btn', 'btn-trinket-romero', 'footer-romero-btn'].forEach((id) => {
     const el = document.getElementById(id);
     if (el) el.addEventListener('click', openRomero);
   });
 
-  // --- Rule of 3 Synchronicity Machine ---
-  const energies = [
+  // --- Rule of III: Real Archive Draws ---
+  const featuredEssays = [
     {
-      title: 'Felix Felicis',
-      body: 'An abundance of opportunities to contribute, with very few obligations to do so. Energy to spare and zero second-guessing.'
+      title: 'My AI setup',
+      body: '“TL;DR: to get 90% of the value here, use ChatGPT Plus + SuperWhisper (and if you code, Cursor Pro).”',
+      url: '/posts/2025-04-24-my-ai-setup/'
     },
     {
-      title: 'Tokyo Anonymity',
-      body: 'Walk for hours, stumble into a retro game shop, stop to read, take pictures, change your mind. A very stimulating place to be left alone.'
+      title: 'Learning with AI',
+      body: '“If ‘learning’ feels effortless, you’re probably not really learning. Real understanding comes from actively engaging with the content.”',
+      url: '/posts/2025-05-02-learning-with-llms/'
     },
     {
-      title: 'Long Bus Ride',
-      body: 'Florianópolis to Curitiba, poor Wi-Fi, rain on the glass, lo-fi playing, ten pages in the journal, and nobody expecting anything of you.'
+      title: '2024 recommendations',
+      body: '“What started as a Japanese authors rabbit hole turned into a deliberate pursuit of wholesome stories.”',
+      url: '/posts/2024-12-30-2024-recommendations/'
     },
     {
-      title: 'Invisible Craft',
-      body: 'When someone thought so carefully about what you might need that the whole experience feels effortless.'
+      title: 'I love long bus rides',
+      body: '“Available time + physical space, lack of good internet connectivity, and lack of expectations just invites me to think.”',
+      url: '/posts/2017-12-18-i-love-long-bus-rides/'
     },
     {
-      title: 'We’ll See.',
-      body: 'The farmer’s horse ran away. The neighbours kept revising their verdict. The farmer stayed calm and waited to see what happened next.'
+      title: 'Creating RSS feeds with rssifier',
+      body: '“Two of my favorite webcomics didn’t have working feeds, so I quickly wrote a very simple Ruby lib to create them.”',
+      url: '/posts/2008-10-16-creating-rss-feeds-with-rssifier/'
     }
   ];
 
-  const shortcuts = [
+  const selfAdvice = [
     {
-      title: 'Magick Eyes → Fresh Socks',
-      body: 'Tried looking at the world through “magick eyes.” First revelation: you can just buy fresh socks.'
+      title: 'Advice to myself (2017)',
+      body: '“You can’t make yourself happy; you can only let yourself be happy.”',
+      url: '/posts/2017-11-22-advice-to-myself/'
     },
     {
-      title: 'Bigger Machines, Fewer Flakes',
-      body: 'Giving a pile of unreliable tests bigger machines cut intermittent failures by 25–30%. Look for what makes the next hundred things easier.'
+      title: 'Advice to myself (2017)',
+      body: '“Everything is impermanent. Everyone will die. Nothing matters. Have fun!”',
+      url: '/posts/2017-11-22-advice-to-myself/'
     },
     {
-      title: 'Kitchen Ergonomics = Systems Design',
-      body: 'Put the dishes away so the ones you use most are the easiest to reach. I love easy. I love the right kinds of shortcuts.'
+      title: 'Am I having fun? (2018)',
+      body: '“If you’re doing something, try to check your internal state and consider the alternatives.”',
+      url: '/posts/2018-10-20-am-i-having-fun/'
     },
     {
-      title: 'Explain It Back to the LLM',
-      body: 'Keep explaining a concept back to the AI until you hear the exact hole in your own explanation.'
+      title: 'Travel light (2017)',
+      body: '“The higher you want to climb, the lighter you have to travel.” — Krishnamurti',
+      url: '/posts/2017-11-26-travel-light/'
     },
     {
-      title: 'Skip the Opening Chapters',
-      body: 'Skipped the first chapters of Sapiens, loved the book, never saw a reason to go back. Number of finished books is a vanity metric.'
+      title: 'Silly things (2018)',
+      body: '“I decided to try the opposite and only consume chill, silly content... and it works!”',
+      url: '/posts/2018-03-25-silly-things/'
     }
   ];
 
@@ -126,9 +129,8 @@
       cachedPosts = await res.json();
     } catch (_) {
       cachedPosts = [
-        { title: 'Learning with AI', url: '/posts/2025-05-02-learning-with-llms/', date: '2025-05-02', readingTime: 7 },
-        { title: 'Silly things', url: '/posts/2018-03-25-silly-things/', date: '2018-03-25', readingTime: 3 },
-        { title: 'I love long bus rides', url: '/posts/2017-12-18-i-love-long-bus-rides/', date: '2017-12-18', readingTime: 2 }
+        { title: 'Learning with AI', url: '/posts/2025-05-02-learning-with-llms/', date: '2025-05-02', readingTime: 9 },
+        { title: 'My AI setup', url: '/posts/2025-04-24-my-ai-setup/', date: '2025-04-24', readingTime: 7 }
       ];
     }
     return cachedPosts;
@@ -139,25 +141,30 @@
   async function castRuleOfThree() {
     const eTitle = document.getElementById('slot-energy-title');
     const eBody = document.getElementById('slot-energy-body');
+    const eLink = document.getElementById('slot-energy-link');
     const sTitle = document.getElementById('slot-shortcut-title');
     const sBody = document.getElementById('slot-shortcut-body');
+    const sLink = document.getElementById('slot-shortcut-link');
     const pTitle = document.getElementById('slot-post-title');
     const pMeta = document.getElementById('slot-post-meta');
     const pLink = document.getElementById('slot-post-link');
     if (!eTitle) return;
 
-    eIdx = (eIdx + 1) % energies.length;
-    sIdx = (sIdx + 1) % shortcuts.length;
-    eTitle.textContent = energies[eIdx].title;
-    eBody.textContent = energies[eIdx].body;
-    sTitle.textContent = shortcuts[sIdx].title;
-    sBody.textContent = shortcuts[sIdx].body;
+    eIdx = (eIdx + 1) % featuredEssays.length;
+    sIdx = (sIdx + 1) % selfAdvice.length;
+    eTitle.textContent = featuredEssays[eIdx].title;
+    eBody.textContent = featuredEssays[eIdx].body;
+    if (eLink) eLink.setAttribute('href', featuredEssays[eIdx].url);
+
+    sTitle.textContent = selfAdvice[sIdx].title;
+    sBody.textContent = selfAdvice[sIdx].body;
+    if (sLink) sLink.setAttribute('href', selfAdvice[sIdx].url);
 
     const posts = (await loadPosts()).filter((p) => p.title && p.title.trim().length > 0);
     if (posts.length && pTitle && pMeta && pLink) {
       const pick = posts[Math.floor(Math.random() * posts.length)];
       pTitle.textContent = pick.title;
-      pMeta.textContent = `${pick.date} · ${Math.max(1, pick.readingTime || 1)} min read · Synchronicity draw`;
+      pMeta.textContent = `${pick.date} · ${Math.max(1, pick.readingTime || 1)} min read · Archive draw`;
       pLink.setAttribute('href', pick.url);
     }
   }
@@ -175,11 +182,11 @@
 
   // --- Skyrim Ownership Counter ---
   const skyrimNotes = [
-    'Wrote an essay breaking up with it in 2017. Still in my top 3 games in 2025.',
-    'Copy #5 (Smart Fridge Edition): “Just checking how the intro carriage looks.”',
+    '“A few weeks ago I bought Skyrim for the fourth time, now on the Switch, and was immediately hooked.”',
+    'Copy #5: “It’s convenient. It’s safe. It has a reward loop.”',
     'Copy #6: Wait, didn’t I write a whole blog post breaking up with this game?',
-    'Copy #7: Playing 2 hours to feel productive instead of trying anything new.',
-    'Copy #8: Okay, deleting all Switch games except one unplayed game again. We’ll see.'
+    'Copy #7: “It was actively preventing me from trying new things.”',
+    'Copy #8: Deleted all Switch games except one unplayed game again. Let’s see how that goes!'
   ];
   let skyrimCount = 4;
   const btnSkyrim = document.getElementById('btn-buy-skyrim');
@@ -200,12 +207,12 @@
   let paletteActiveIdx = 0;
 
   const quickActions = [
-    { type: 'action', title: '✦ Cast the Rule of 3 (Synchronicity)', meta: 'ACTION', run: () => { closePalette(); castRuleOfThree(); } },
-    { type: 'action', title: '✓ Inspect John Romero Verdict (“you’re right”)', meta: 'PROOF', run: () => { closePalette(); openRomero(); } },
-    { type: 'action', title: '⌚ Open “now.” Face-Relaxation Pause', meta: 'JHĀNA', run: () => { closePalette(); openJhana(); } },
+    { type: 'action', title: '✦ Draw 3 from the Archive', meta: 'ACTION', run: () => { closePalette(); castRuleOfThree(); } },
+    { type: 'action', title: '✓ Inspect John Romero Verdict (“you’re right”)', meta: 'ABOUT', run: () => { closePalette(); openRomero(); } },
+    { type: 'action', title: '⌚ Open “now.” Pause Screen', meta: 'NOW', run: () => { closePalette(); openJhana(); } },
     { type: 'action', title: '🧹 Toggle Clear Desk Mode', meta: 'DESK', run: () => { closePalette(); setClearDesk(!document.body.classList.contains('clear-desk')); } },
     { type: 'link', title: 'Who? — About Dirceu', url: '/about/', meta: 'PAGE' },
-    { type: 'link', title: 'Now — What I’m doing in 2026', url: '/now/', meta: 'PAGE' }
+    { type: 'link', title: 'Now — What I’m doing now', url: '/now/', meta: 'PAGE' }
   ];
 
   async function renderPalette(query = '') {
@@ -223,19 +230,15 @@
     paletteResults.innerHTML = '';
 
     if (!list.length) {
-      paletteResults.innerHTML = '<div style="padding:1rem;font-style:italic;color:#5d574c;">No matches. The farmer says: We’ll see.</div>';
+      paletteResults.innerHTML = '<div style="padding:1rem;font-style:italic;color:#5d574c;">No matching posts.</div>';
       return;
     }
 
     list.forEach((item, i) => {
       const el = item.type === 'link' ? document.createElement('a') : document.createElement('button');
       el.className = 'palette-item' + (i === 0 ? ' is-active' : '');
-      if (item.type === 'link') {
-        el.href = item.url;
-      } else {
-        el.type = 'button';
-        el.addEventListener('click', item.run);
-      }
+      if (item.type === 'link') el.href = item.url;
+      else { el.type = 'button'; el.addEventListener('click', item.run); }
       el.innerHTML = `<span>${item.title}</span><span class="palette-item-meta">${item.meta}</span>`;
       el.addEventListener('mouseenter', () => {
         paletteResults.querySelectorAll('.palette-item').forEach((n, idx) => n.classList.toggle('is-active', idx === i));
@@ -248,16 +251,10 @@
   function openPalette() {
     if (!paletteModal) return;
     paletteModal.hidden = false;
-    if (paletteInput) {
-      paletteInput.value = '';
-      paletteInput.focus();
-    }
+    if (paletteInput) { paletteInput.value = ''; paletteInput.focus(); }
     renderPalette('');
   }
-
-  function closePalette() {
-    if (paletteModal) paletteModal.hidden = true;
-  }
+  function closePalette() { if (paletteModal) paletteModal.hidden = true; }
 
   ['btn-open-palette', 'hero-palette-btn'].forEach((id) => {
     const el = document.getElementById(id);
@@ -293,7 +290,6 @@
     });
   });
 
-  // Global Keyboard Shortcuts (⌘K / Ctrl+K, /, Esc)
   document.addEventListener('keydown', (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
       e.preventDefault();
@@ -309,10 +305,7 @@
     }
     const tag = document.activeElement && document.activeElement.tagName;
     if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-    if (e.key === '/') {
-      e.preventDefault();
-      openPalette();
-    }
+    if (e.key === '/') { e.preventDefault(); openPalette(); }
   });
 
   // --- Papers Archive Filter ---
@@ -332,7 +325,6 @@
     });
     if (emptyEl) emptyEl.hidden = count > 0;
   }
-
   if (filterInput) filterInput.addEventListener('input', filterPapers);
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
